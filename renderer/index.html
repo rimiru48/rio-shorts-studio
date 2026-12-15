@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Rio Shorts Studio — MapLibre Sync Renderer</title>
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.css" />
+  <script src="https://unpkg.com/maplibre-gl@5.1.0/dist/maplibre-gl.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #030712;
+      font-family: "Yu Gothic UI", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, #0c1a38 0%, #050b18 65%, #02040a 100%);
+    }
+
+    #map {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+    }
+
+    /* Subtle dark top & bottom gradients so UI/captions are effortless to read without heavy boxes */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(2, 6, 23, 0.78) 0%, rgba(2, 6, 23, 0.18) 16%, rgba(2, 6, 23, 0) 32%, rgba(2, 6, 23, 0) 64%, rgba(2, 6, 23, 0.52) 78%, rgba(2, 6, 23, 0.88) 100%);
+    }
+
+    #overlay-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      pointer-events: none;
+    }
+
+    /* Top bar (safe area) */
+    #top-bar {
+      position: absolute;
+      top: 54px;
+      left: 48px;
+      right: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24, #ff4d4f);
+    }
+
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .topic-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
+      backdrop-filter: blur(12px);
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #e0f2fe;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .topic-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    .section-pill {
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      font-size: 24px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    /* Data card (metricCard or bar chart) */
+    #data-panel {
+      position: absolute;
+      left: 52px;
+      right: 112px; /* Leave room for YouTube Shorts right-side buttons */
+      bottom: 530px;
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    .glass-card {
+      background: rgba(9, 15, 30, 0.80);
+      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      border-radius: 26px;
+      padding: 26px 30px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+
+    .card-title {
+      font-size: 30px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+
+    .card-subtitle {
+      font-size: 22px;
+      font-weight: 600;
+      color: #94a3b8;
+      margin-bottom: 18px;
+    }
+
+    .metric-grid {
+      display: flex;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .metric-item {
+      flex: 1;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 18px;
+      padding: 16px 18px;
+      border-top: 4px solid #38bdf8;
+    }
+
+    .metric-label {
+      font-size: 22px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .metric-value {
+      font-size: 26px;
+      line-height: 1.25;
+      font-weight: 900;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-row {
+      margin-bottom: 16px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 8px;
+    }
+
+    .bar-city {
+      font-size: 26px;
+      font-weight: 800;
+      color: #f8fafc;
+    }
+
+    .bar-stats {
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bar-bg {
+      width: 100%;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+
+    .bar-fg {
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    /* Caption zone (above YouTube Shorts bottom 260px UI overlay) */
+    #caption-wrap {
+      position: absolute;
+      left: 52px;
+      right: 112px;
+      bottom: 278px;
+      min-height: 195px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #speaker-tag {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e2e8f0;
+    }
+
+    #caption-text {
+      font-size: 52px;
+      line-height: 1.32;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      white-space: pre-line;
+      color: #ffffff;
+      -webkit-text-stroke: 2.5px rgba(2, 6, 23, 0.92);
+      paint-order: stroke fill;
+      text-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.92),
+        0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    .accent-amber { color: #fbbf24; }
+    .accent-cyan { color: #38bdf8; }
+    .accent-emerald { color: #34d399; }
+
+    /* Attribution tucked subtly in top-right below top bar */
+    #attribution {
+      position: absolute;
+      top: 146px;
+      right: 48px;
+      font-size: 16px;
+      font-weight: 600;
+      color: rgba(226, 232, 240, 0.62);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+      pointer-events: none;
+    }
+
+    .maplibregl-ctrl-bottom-right,
+    .maplibregl-ctrl-bottom-left {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div id="map"></div>
+    <div id="vignette"></div>
+    <canvas id="overlay-canvas" width="1080" height="1920"></canvas>
+
+    <div id="top-bar">
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="top-meta-row">
+        <div class="topic-pill"><span class="topic-dot"></span><span id="topic-badge">地理パラドックス検証</span></div>
+        <div class="section-pill" id="section-label"></div>
+      </div>
+    </div>
+
+    <div id="attribution">Map: Sentinel-2 cloudless by EOX (CC BY 4.0)</div>
+
+    <div id="data-panel"></div>
+
+    <div id="caption-wrap">
+      <div id="speaker-tag"></div>
+      <div id="caption-text"></div>
+    </div>
+  </div>
+
+  <script>
+    const DEG2RAD = Math.PI / 180;
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const lerp = (a, b, t) => a + (b - a) * t;
+
+    function lerpLng(a, b, t) {
+      let diff = b - a;
+      if (diff > 180) diff -= 360;
+      if (diff < -180) diff += 360;
+      return a + diff * t;
+    }
+
+    // Check whether a [lng, lat] point is on the front hemisphere of the globe
+    function isFrontHemisphere(lng, lat, centerLng, centerLat, maxDeg = 80) {
+      const phi1 = lat * DEG2RAD;
+      const phi2 = centerLat * DEG2RAD;
+      const dLam = (lng - centerLng) * DEG2RAD;
+      const cosAngle = Math.sin(phi1) * Math.sin(phi2) + Math.cos(phi1) * Math.cos(phi2) * Math.cos(dLam);
+      return cosAngle > Math.cos(maxDeg * DEG2RAD);
+    }
+
+    let map = null;
+    let episodeData = null;
+    let timeline = null;
+    let lastRenderedBeatId = null;
+
+    const canvas = document.getElementById("overlay-canvas");
+    const ctx = canvas.getContext("2d");
+
+    window.initScene = async function (ep, tl) {
+      episodeData = ep;
+      timeline = tl;
+      document.getElementById("topic-badge").textContent = ep.topicBadge || "地理検証";
+
+      // Real cloudless satellite earth (EOX Sentinel-2 Cloudless 2021 - CC BY 4.0) + clean vector-like bright overlay labels/borders
+      const style = {
+        version: 8,
+        projection: { type: "globe" },
+        sources: {
+          "eox-s2": {
+            type: "raster",
+            tiles: [
+              "https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2021_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.jpg"
+            ],
+            tileSize: 256,
+            maxzoom: 13
+          },
+          "eox-overlay": {
+            type: "raster",
+            tiles: [
+              "https://tiles.maps.eox.at/wmts/1.0.0/overlay_base_bright_3857/default/GoogleMapsCompatible/{z}/{y}/{x}.png"
+            ],
+            tileSize: 256,
+            maxzoom: 13
+          }
+        },
+        layers: [
+          {
+            id: "space-bg",
+            type: "background",
+            paint: { "background-color": "#030712" }
+          },
+          {
+            id: "satellite",
+            type: "raster",
+            source: "eox-s2",
+            paint: {
+              "raster-brightness-min": 0.04,
+              "raster-contrast": 0.12,
+              "raster-saturation": 0.08
+            }
+          },
+          {
+            id: "borders-overlay",
+            type: "raster",
+            source: "eox-overlay",
+            paint: {
+              "raster-opacity": 0.62
+            }
+          }
+        ]
+      };
+
+      const firstCam = ep.beats[0].cameraStart;
+      map = new maplibregl.Map({
+        container: "map",
+        style,
+        center: firstCam.center,
+        zoom: firstCam.zoom,
+        pitch: firstCam.pitch,
+        bearing: firstCam.bearing,
+        interactive: false,
+        attributionControl: false,
+        fadeDuration: 0,
+        preserveDrawingBuffer: true
+      });
+
+      await new Promise((resolve) => {
+        map.on("load", () => {
+          try {
+            map.setProjection({ type: "globe" });
+          } catch (e) {}
+          resolve();
+        });
+      });
+
+      await window.waitForTilesReady(4500);
+      return true;
+    };
+
+    window.waitForTilesReady = function (timeoutMs = 2500) {
+      return new Promise((resolve) => {
+        if (!map) return resolve();
+        if (map.areTilesLoaded()) return resolve();
+        let done = false;
+        const finish = () => {
+          if (done) return;
+          done = true;
+          map.off("idle", finish);
+          map.off("render", check);
+          resolve();
+        };
+        const check = () => {
+          if (map.areTilesLoaded()) finish();
+        };
+        map.on("idle", finish);
+        map.on("render", check);
+        setTimeout(finish, timeoutMs);
+      });
+    };
+
+    function updateBeatDOM(beat, beatProgress) {
+      const progressFill = document.getElementById("progress-fill");
+      const sectionLabel = document.getElementById("section-label");
+      const speakerTag = document.getElementById("speaker-tag");
+      const captionEl = document.getElementById("caption-text");
+      const panelEl = document.getElementById("data-panel");
+
+      if (lastRenderedBeatId !== beat.id) {
+        lastRenderedBeatId = beat.id;
+        sectionLabel.textContent = beat.sectionLabel || "";
+
+        const sp = episodeData.tts.speakers[beat.speaker];
+        speakerTag.textContent = sp ? sp.label : "";
+        speakerTag.style.borderColor = beat.speaker === "host" ? "rgba(251, 191, 36, 0.65)" : "rgba(56, 189, 248, 0.65)";
+        speakerTag.style.color = beat.speaker === "host" ? "#fde68a" : "#bae6fd";
+
+        captionEl.innerHTML = "";
+        for (const seg of beat.caption) {
+          const span = document.createElement("span");
+          span.textContent = seg.text;
+          if (seg.accent === "amber") span.className = "accent-amber";
+          else if (seg.accent === "cyan") span.className = "accent-cyan";
+          else if (seg.accent === "emerald") span.className = "accent-emerald";
+          captionEl.appendChild(span);
+        }
+
+        // Build data panel HTML if needed
+        if (beat.chart) {
+          const maxSnow = Math.max(...beat.chart.bars.map((b) => b.snowCm), 1);
+          const rowsHtml = beat.chart.bars
+            .map((b, idx) => `
+              <div class="bar-row">
+                <div class="bar-head">
+                  <span class="bar-city">${b.city}</span>
+                  <span class="bar-stats" style="color:${b.color}">雪 ${b.snowCm <= 2 ? "ほぼ0cm" : b.snowCm + "cm"} ／ 1月 ${b.temp}</span>
+                </div>
+                <div class="bar-bg">
+                  <div class="bar-fg" id="bar-fg-${idx}" data-target="${Math.max(4, (b.snowCm / maxSnow) * 100)}" style="width:0%; background:${b.color}; box-shadow: 0 0 18px ${b.color}88;"></div>
+                </div>
+              </div>
+            `)
+            .join("");
+          panelEl.innerHTML = `
+            <div class="glass-card">
+              <div class="card-title">${beat.chart.title}</div>
+              <div class="card-subtitle">${beat.chart.subtitle}</div>
+              ${rowsHtml}
+            </div>
+          `;
+        } else if (beat.metricCard) {
+          const itemsHtml = beat.metricCard.items
+            .map((it) => `
+              <div class="metric-item" style="border-top-color:${it.color}">
+                <div class="metric-label">${it.label}</div>
+                <div class="metric-value">${it.value}</div>
+              </div>
+            `)
+            .join("");
+          panelEl.innerHTML = `
+            <div class="glass-card">
+              <div class="card-title">${beat.metricCard.title}</div>
+              <div class="metric-grid">${itemsHtml}</div>
+            </div>
+          `;
+        } else {
+          panelEl.innerHTML = "";
+        }
+      }
+
+      // Animate panel entrance & bars smoothly
+      if (beat.chart || beat.metricCard) {
+        const enter = easeOutCubic(clamp01(beatProgress / 0.16));
+        const exit = beatProgress > 0.92 ? 1 - (beatProgress - 0.92) / 0.08 : 1;
+        panelEl.style.opacity = String(enter * clamp01(exit));
+        panelEl.style.transform = `translateY(${(1 - enter) * 26}px)`;
+
+        if (beat.chart) {
+          const barProg = easeOutCubic(clamp01((beatProgress - 0.08) / 0.42));
+          beat.chart.bars.forEach((_, idx) => {
+            const el = document.getElementById(`bar-fg-${idx}`);
+            if (el) {
+              const target = parseFloat(el.dataset.target);
+              el.style.width = `${target * barProg}%`;
+            }
+          });
+        }
+      } else {
+        panelEl.style.opacity = "0";
+      }
+
+      // Caption pop-in
+      const capEnter = easeOutCubic(clamp01(beatProgress / 0.09));
+      const capWrap = document.getElementById("caption-wrap");
+      capWrap.style.opacity = String(capEnter);
+      capWrap.style.transform = `translateY(${(1 - capEnter) * 14}px)`;
+
+      return progressFill;
+    }
+
+    function drawOverlay(beat, beatProgress, globalTime, centerLng, centerLat) {
+      ctx.clearRect(0, 0, 1080, 1920);
+
+      // 1. Animated latitude line
+      if (beat.latitudeLine) {
+        const { lat, startLng, endLng, label } = beat.latitudeLine;
+        const drawT = easeInOutCubic(clamp01(beatProgress / 0.72));
+        const steps = 90;
+        const activeSteps = Math.max(2, Math.floor(steps * drawT));
+        const pts = [];
+
+        for (let i = 0; i <= activeSteps; i++) {
+          const frac = i / steps;
+          const lng = lerp(startLng, endLng, frac);
+          if (!isFrontHemisphere(lng, lat, centerLng, centerLat, 78)) {
+            pts.push(null);
+            continue;
+          }
+          const p = map.project([lng, lat]);
+          pts.push([p.x, p.y]);
+        }
+
+        // Outer glow
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "rgba(255, 77, 79, 0.45)";
+        ctx.lineWidth = 18;
+        ctx.beginPath();
+        let started = false;
+        for (const p of pts) {
+          if (!p) { started = false; continue; }
+          if (!started) { ctx.moveTo(p[0], p[1]); started = true; }
+          else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+
+        // Crisp core line
+        ctx.strokeStyle = "#ff5c5c";
+        ctx.lineWidth = 6;
+        ctx.setLineDash([22, 12]);
+        ctx.lineDashOffset = -globalTime * 80;
+        ctx.stroke();
+        ctx.restore();
+
+        // Moving tip dot + floating label
+        const lastValid = [...pts].reverse().find(Boolean);
+        if (lastValid) {
+          ctx.save();
+          ctx.fillStyle = "#fff1f2";
+          ctx.shadowColor = "#ff4d4f";
+          ctx.shadowBlur = 18;
+          ctx.beginPath();
+          ctx.arc(lastValid[0], lastValid[1], 10, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (label && !beat.chart) {
+            ctx.shadowBlur = 0;
+            ctx.font = '800 24px "Yu Gothic UI", "Meiryo", sans-serif';
+            const tw = ctx.measureText(label).width;
+            const bx = Math.max(40, Math.min(1080 - tw - 80, lastValid[0] - tw / 2 - 16));
+            // Place latitude pill BELOW the line so it never collides with city pin badges above
+            const by = Math.max(220, Math.min(1060, lastValid[1] + 24));
+            ctx.fillStyle = "rgba(127, 29, 29, 0.90)";
+            ctx.strokeStyle = "rgba(252, 165, 165, 0.85)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.roundRect(bx, by, tw + 32, 42, 999);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = "#ffffff";
+            ctx.fillText(label, bx + 16, by + 29);
+          }
+          ctx.restore();
+        }
+      }
+
+      // 2. Animated wind/moisture flow arrows (Siberia -> Sea of Japan -> Sapporo)
+      if (beat.windFlow) {
+        const { from, via, to, label } = beat.windFlow;
+        const drawT = easeOutCubic(clamp01(beatProgress / 0.65));
+        const offsets = [-1.4, 0, 1.4];
+
+        offsets.forEach((latOffset, idx) => {
+          const p0 = map.project([from[0], from[1] + latOffset]);
+          const p1 = map.project([via[0], via[1] + latOffset * 0.7]);
+          const p2 = map.project([to[0], to[1] + latOffset * 0.35]);
+
+          const segs = 40;
+          const maxI = Math.max(2, Math.floor(segs * drawT));
+          const curvePts = [];
+          for (let i = 0; i <= maxI; i++) {
+            const t = i / segs;
+            const x = (1 - t) * (1 - t) * p0.x + 2 * (1 - t) * t * p1.x + t * t * p2.x;
+            const y = (1 - t) * (1 - t) * p0.y + 2 * (1 - t) * t * p1.y + t * t * p2.y;
+            curvePts.push([x, y]);
+          }
+
+          ctx.save();
+          const grad = ctx.createLinearGradient(p0.x, p0.y, p2.x, p2.y);
+          grad.addColorStop(0, "#60a5fa");
+          grad.addColorStop(0.55, "#f59e0b");
+          grad.addColorStop(1, "#ff4d4f");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = idx === 1 ? 10 : 6;
+          ctx.lineCap = "round";
+          ctx.globalAlpha = idx === 1 ? 0.95 : 0.62;
+          ctx.setLineDash([24, 14]);
+          ctx.lineDashOffset = -globalTime * 110;
+          ctx.beginPath();
+          curvePts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])));
+          ctx.stroke();
+
+          // Arrowhead at tip
+          if (curvePts.length >= 2) {
+            const [tx, ty] = curvePts[curvePts.length - 1];
+            const [px, py] = curvePts[curvePts.length - 2];
+            const ang = Math.atan2(ty - py, tx - px);
+            const headLen = idx === 1 ? 26 : 18;
+            ctx.setLineDash([]);
+            ctx.fillStyle = "#ff4d4f";
+            ctx.beginPath();
+            ctx.moveTo(tx, ty);
+            ctx.lineTo(tx - headLen * Math.cos(ang - 0.45), ty - headLen * Math.sin(ang - 0.45));
+            ctx.lineTo(tx - headLen * Math.cos(ang + 0.45), ty - headLen * Math.sin(ang + 0.45));
+            ctx.closePath();
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        if (label) {
+          const mid = map.project(via);
+          ctx.save();
+          ctx.font = '800 24px "Yu Gothic UI", "Meiryo", sans-serif';
+          const tw = ctx.measureText(label).width;
+          const bx = Math.max(40, Math.min(1080 - tw - 80, mid.x - tw / 2 - 18));
+          // Place wind label well below the via pin dot to prevent overlap
+          const by = Math.max(240, Math.min(1050, mid.y + 84));
+          ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
+          ctx.strokeStyle = "#f59e0b";
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw + 36, 46, 14);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#fef3c7";
+          ctx.fillText(label, bx + 18, by + 31);
+          ctx.restore();
+        }
+      }
+
+      // 2.5. Animated geodesic route arc between two cities (e.g., canal shortcut, flight route, distance)
+      if (beat.routeArc) {
+        const { from, to, color = "#38bdf8", label } = beat.routeArc;
+        const drawT = easeInOutCubic(clamp01(beatProgress / 0.72));
+        const steps = 64;
+        const activeSteps = Math.max(2, Math.floor(steps * drawT));
+        const pts = [];
+
+        for (let i = 0; i <= activeSteps; i++) {
+          const frac = i / steps;
+          const lng = lerpLng(from[0], to[0], frac);
+          const lat = lerp(from[1], to[1], frac) + Math.sin(frac * Math.PI) * (beat.routeArc.arcLiftDeg ?? 6);
+          if (!isFrontHemisphere(lng, lat, centerLng, centerLat, 78)) {
+            pts.push(null);
+            continue;
+          }
+          const p = map.project([lng, lat]);
+          pts.push([p.x, p.y]);
+        }
+
+        ctx.save();
+        ctx.lineCap = "round";
+        ctx.strokeStyle = color + "55";
+        ctx.lineWidth = 16;
+        ctx.beginPath();
+        let started = false;
+        for (const p of pts) {
+          if (!p) { started = false; continue; }
+          if (!started) { ctx.moveTo(p[0], p[1]); started = true; }
+          else ctx.lineTo(p[0], p[1]);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 6;
+        ctx.setLineDash([20, 10]);
+        ctx.lineDashOffset = -globalTime * 90;
+        ctx.stroke();
+        ctx.restore();
+
+        const midValid = pts[Math.floor(pts.length / 2)] || [...pts].reverse().find(Boolean);
+        if (label && midValid && !beat.chart) {
+          ctx.save();
+          ctx.font = '800 24px "Yu Gothic UI", "Meiryo", sans-serif';
+          const tw = ctx.measureText(label).width;
+          const bx = Math.max(40, Math.min(1080 - tw - 80, midValid[0] - tw / 2 - 16));
+          const by = Math.max(220, Math.min(1060, midValid[1] + 24));
+          ctx.fillStyle = "rgba(15, 23, 42, 0.90)";
+          ctx.strokeStyle = color;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, tw + 32, 44, 999);
+          ctx.fill();
+          ctx.stroke();
+          ctx.fillStyle = "#ffffff";
+          ctx.fillText(label, bx + 16, by + 30);
+          ctx.restore();
+        }
+      }
+
+      // 3. Real-coordinate GPS Pins with pulsing rings & crisp glass labels
+      if (beat.pins && beat.pins.length > 0) {
+        const pinScale = easeOutCubic(clamp01(beatProgress / 0.18));
+        beat.pins.forEach((pin, idx) => {
+          if (!isFrontHemisphere(pin.lng, pin.lat, centerLng, centerLat, 78)) return;
+          const pt = map.project([pin.lng, pin.lat]);
+          if (pt.x < -80 || pt.x > 1160 || pt.y < 140 || pt.y > 1520) return;
+
+          const pulse = (globalTime * 1.4 + idx * 0.33) % 1;
+          ctx.save();
+
+          // Expanding radar ring
+          ctx.strokeStyle = pin.color;
+          ctx.globalAlpha = (1 - pulse) * 0.85 * pinScale;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, (14 + pulse * 42) * pinScale, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // Core dot
+          ctx.globalAlpha = pinScale;
+          ctx.fillStyle = pin.color;
+          ctx.shadowColor = pin.color;
+          ctx.shadowBlur = 16;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 13 * pinScale, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, 5.5 * pinScale, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Label badge above pin
+          ctx.font = '900 30px "Yu Gothic UI", "Meiryo", sans-serif';
+          const nameW = ctx.measureText(pin.name).width;
+          ctx.font = '700 22px "Yu Gothic UI", "Meiryo", sans-serif';
+          const subW = pin.sub ? ctx.measureText(pin.sub).width : 0;
+          const boxW = Math.max(nameW, subW) + 34;
+          const boxH = pin.sub ? 78 : 50;
+
+          const bx = Math.max(36, Math.min(1080 - boxW - 36, pt.x - boxW / 2));
+          const by = Math.max(195, pt.y - boxH - 26);
+
+          // Stem connector
+          ctx.strokeStyle = "rgba(255,255,255,0.75)";
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.moveTo(pt.x, pt.y - 14);
+          ctx.lineTo(pt.x, by + boxH);
+          ctx.stroke();
+
+          // Badge bg
+          ctx.fillStyle = "rgba(9, 15, 30, 0.88)";
+          ctx.strokeStyle = pin.color;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          ctx.roundRect(bx, by, boxW, boxH, 16);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#ffffff";
+          ctx.font = '900 30px "Yu Gothic UI", "Meiryo", sans-serif';
+          ctx.fillText(pin.name, bx + 17, by + 36);
+
+          if (pin.sub) {
+            ctx.fillStyle = "#cbd5e1";
+            ctx.font = '700 22px "Yu Gothic UI", "Meiryo", sans-serif';
+            ctx.fillText(pin.sub, bx + 17, by + 64);
+          }
+
+          ctx.restore();
+        });
+      }
+    }
+
+    window.renderAt = async function (timeSec) {
+      const totalDuration = timeline.totalDurationSec;
+      const t = Math.max(0, Math.min(totalDuration - 0.001, timeSec));
+
+      // Find active beat
+      let beatIdx = timeline.beats.findIndex((b) => t >= b.startSec && t < b.endSec);
+      if (beatIdx === -1) beatIdx = timeline.beats.length - 1;
+
+      const tlBeat = timeline.beats[beatIdx];
+      const epBeat = episodeData.beats[beatIdx];
+      const beatProg = clamp01((t - tlBeat.startSec) / Math.max(0.05, tlBeat.durationSec));
+      const camT = easeInOutCubic(beatProg);
+
+      const centerLng = lerpLng(epBeat.cameraStart.center[0], epBeat.cameraEnd.center[0], camT);
+      const centerLat = lerp(epBeat.cameraStart.center[1], epBeat.cameraEnd.center[1], camT);
+      const zoom = lerp(epBeat.cameraStart.zoom, epBeat.cameraEnd.zoom, camT);
+      const pitch = lerp(epBeat.cameraStart.pitch, epBeat.cameraEnd.pitch, camT);
+      const bearing = lerp(epBeat.cameraStart.bearing, epBeat.cameraEnd.bearing, camT);
+
+      map.jumpTo({
+        center: [centerLng, centerLat],
+        zoom,
+        pitch,
+        bearing
+      });
+
+      await window.waitForTilesReady(1800);
+      // Wait 1 rAF so MapLibre commits the WebGL frame cleanly
+      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+      const progressFill = updateBeatDOM(epBeat, beatProg);
+      progressFill.style.width = `${clamp01(t / totalDuration) * 100}%`;
+
+      drawOverlay(epBeat, beatProg, t, centerLng, centerLat);
+    };
+  </script>
+</body>
+</html>

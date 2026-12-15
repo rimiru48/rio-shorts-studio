@@ -1,0 +1,348 @@
+import fs from "node:fs";
+import path from "node:path";
+
+const STUDIO_ROOT = path.resolve(
+  path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1")),
+  ".."
+);
+
+const CATEGORIES = [
+  "緯度・経度パラドックス（例：同じ緯度なのに気候が激変、南米が北米よりずっと東にある等）",
+  "気候・海流・地形の奇跡（例：メキシコ湾流と欧州の暖かさ、アタカマ砂漠、チベット高原の雨陰等）",
+  "海峡・運河・世界のチョークポイント（例：パナマ運河のショートカット、スエズ運河、ジブラルタル海峡、マラッカ海峡等）",
+  "国境・飛地・時差の不思議（例：フランスの最長国境はブラジル、中国全土1タイムゾーン、国際日付変更線の歪み等）",
+  "地球スケール・海洋・火山（例：ポイント・ネモ、マリアナ海溝、リング・オブ・ファイア、アフリカ大地溝帯等）"
+];
+
+function nowJstStamp() {
+  const jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+  const y = jst.getUTCFullYear();
+  const m = String(jst.getUTCMonth() + 1).padStart(2, "0");
+  const d = String(jst.getUTCDate()).padStart(2, "0");
+  const h = String(jst.getUTCHours()).padStart(2, "0");
+  return `${y}${m}${d}_${h}`;
+}
+
+function clamp(n, min, max, fallback) {
+  const num = Number(n);
+  if (!Number.isFinite(num)) return fallback;
+  return Math.max(min, Math.min(max, num));
+}
+
+function sanitizeCam(cam) {
+  const lng = clamp(cam?.center?.[0], -180, 180, 139.7);
+  const lat = clamp(cam?.center?.[1], -80, 80, 35.7);
+  return {
+    center: [lng, lat],
+    zoom: clamp(cam?.zoom, 1.4, 8.5, 3.2),
+    pitch: clamp(cam?.pitch, 0, 55, 28),
+    bearing: clamp(cam?.bearing, -60, 60, 0)
+  };
+}
+
+function validateAndNormalize(raw, slugFallback) {
+  if (!raw || !Array.isArray(raw.beats) || raw.beats.length < 5 || raw.beats.length > 9) {
+    throw new Error(`Invalid beat count: ${raw?.beats?.length}`);
+  }
+
+  const slug = String(raw.slug || slugFallback)
+    .toLowerCase()
+    .replace(/[^a-z0-9_]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 40) || "geo_trivia";
+
+  const id = `${nowJstStamp()}_${slug}`;
+  const validAccents = new Set(["amber", "cyan", "emerald", false]);
+
+  const beats = raw.beats.map((b, idx) => {
+    const speaker = idx % 2 === 0 ? "host" : "partner";
+    const text = String(b.text || "").trim();
+    if (text.length < 12) throw new Error(`Beat ${idx + 1} text too short`);
+
+    const caption = Array.isArray(b.caption) && b.caption.length > 0
+      ? b.caption.map((c) => ({
+          text: String(c.text || ""),
+          accent: validAccents.has(c.accent) ? c.accent : false
+        }))
+      : [{ text: text.slice(0, 26), accent: false }];
+
+    const pins = Array.isArray(b.pins)
+      ? b.pins.slice(0, 3).map((p, pIdx) => ({
+          id: String(p.id || `p${pIdx}`),
+          name: String(p.name || "").slice(0, 16),
+          sub: String(p.sub || "").slice(0, 22),
+          lng: clamp(p.lng, -180, 180, 139.7),
+          lat: clamp(p.lat, -80, 80, 35.7),
+          color: /^#[0-9a-fA-F]{6}$/.test(p.color || "") ? p.color : ["#FF4D4F", "#38BDF8", "#34D399"][pIdx % 3]
+        }))
+      : [];
+
+    const latitudeLine = b.latitudeLine && Number.isFinite(Number(b.latitudeLine.lat))
+      ? {
+          lat: clamp(b.latitudeLine.lat, -75, 75, 35),
+          startLng: clamp(b.latitudeLine.startLng, -180, 180, 0),
+          endLng: clamp(b.latitudeLine.endLng, -180, 180, 140),
+          label: String(b.latitudeLine.label || "").slice(0, 24)
+        }
+      : null;
+
+    const windFlow = b.windFlow && Array.isArray(b.windFlow.from) && Array.isArray(b.windFlow.via) && Array.isArray(b.windFlow.to)
+      ? {
+          from: [clamp(b.windFlow.from[0], -180, 180, 120), clamp(b.windFlow.from[1], -75, 75, 50)],
+          via: [clamp(b.windFlow.via[0], -180, 180, 135), clamp(b.windFlow.via[1], -75, 75, 42)],
+          to: [clamp(b.windFlow.to[0], -180, 180, 141), clamp(b.windFlow.to[1], -75, 75, 43)],
+          label: String(b.windFlow.label || "").slice(0, 28)
+        }
+      : null;
+
+    const routeArc = b.routeArc && Array.isArray(b.routeArc.from) && Array.isArray(b.routeArc.to)
+      ? {
+          from: [clamp(b.routeArc.from[0], -180, 180, 139), clamp(b.routeArc.from[1], -75, 75, 35)],
+          to: [clamp(b.routeArc.to[0], -180, 180, -74), clamp(b.routeArc.to[1], -75, 75, 40)],
+          color: /^#[0-9a-fA-F]{6}$/.test(b.routeArc.color || "") ? b.routeArc.color : "#38BDF8",
+          arcLiftDeg: clamp(b.routeArc.arcLiftDeg, 0, 18, 6),
+          label: String(b.routeArc.label || "").slice(0, 26)
+        }
+      : null;
+
+    const metricCard = b.metricCard && Array.isArray(b.metricCard.items) && b.metricCard.items.length > 0
+      ? {
+          title: String(b.metricCard.title || "").slice(0, 26),
+          items: b.metricCard.items.slice(0, 3).map((it, i) => ({
+            label: String(it.label || "").slice(0, 14),
+            value: String(it.value || "").slice(0, 18),
+            color: /^#[0-9a-fA-F]{6}$/.test(it.color || "") ? it.color : ["#FF4D4F", "#38BDF8", "#34D399"][i % 3]
+          }))
+        }
+      : null;
+
+    const chart = b.chart && Array.isArray(b.chart.bars) && b.chart.bars.length >= 2
+      ? {
+          title: String(b.chart.title || "").slice(0, 28),
+          subtitle: String(b.chart.subtitle || "").slice(0, 34),
+          bars: b.chart.bars.slice(0, 3).map((bar, i) => ({
+            city: String(bar.city || "").slice(0, 16),
+            snowCm: Math.max(1, Number(bar.value ?? bar.snowCm ?? 10)),
+            temp: String(bar.unitLabel || bar.temp || "").slice(0, 14),
+            color: /^#[0-9a-fA-F]{6}$/.test(bar.color || "") ? bar.color : ["#FF4D4F", "#34D399", "#38BDF8"][i % 3]
+          }))
+        }
+      : null;
+
+    return {
+      id: `b${String(idx + 1).padStart(2, "0")}`,
+      speaker,
+      text,
+      caption,
+      sectionLabel: String(b.sectionLabel || "").slice(0, 16),
+      cameraStart: sanitizeCam(b.cameraStart),
+      cameraEnd: sanitizeCam(b.cameraEnd),
+      projection: "globe",
+      latitudeLine,
+      windFlow,
+      routeArc,
+      pins,
+      metricCard: chart ? null : metricCard,
+      chart
+    };
+  });
+
+  const tags = Array.isArray(raw.tags) && raw.tags.length > 0
+    ? [...new Set([...raw.tags.map((t) => String(t).replace(/^#/, "")), "雑学", "地理", "Shorts"])].slice(0, 10)
+    : ["雑学", "地理", "世界地図", "豆知識", "Shorts"];
+
+  const extraSources = Array.isArray(raw.dataSources)
+    ? raw.dataSources.slice(0, 3).map((s) => ({
+        asset: String(s.name || "公的統計・地理データ"),
+        url: String(s.url || "https://www.openstreetmap.org"),
+        license: String(s.license || "公的オープンデータ / 事実データ"),
+        attribution: String(s.attribution || s.name || "公的地理データ")
+      }))
+    : [];
+
+  return {
+    id,
+    title: String(raw.title || "地図で見る世界の雑学 #雑学 #地理 #Shorts").slice(0, 95),
+    topicBadge: String(raw.topicBadge || "世界地図トリビア検証").slice(0, 14),
+    tags,
+    tts: {
+      provider: "auto",
+      speakers: {
+        host: {
+          voicevoxSpeakerId: 3,
+          voicevoxName: "VOICEVOX:ずんだもん",
+          edgeVoice: "ja-JP-NanamiNeural",
+          edgeRate: "+14%",
+          edgePitch: "+2Hz",
+          label: "ナレーター"
+        },
+        partner: {
+          voicevoxSpeakerId: 10,
+          voicevoxName: "VOICEVOX:雨晴はう",
+          edgeVoice: "ja-JP-KeitaNeural",
+          edgeRate: "+12%",
+          edgePitch: "+0Hz",
+          label: "解説"
+        }
+      },
+      pauseBetweenBeatsSec: 0.16
+    },
+    video: { width: 1080, height: 1920, fps: 30 },
+    licenses: [
+      {
+        asset: "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+        url: "https://s2maps.eu",
+        license: "CC BY 4.0",
+        attribution: "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+      },
+      {
+        asset: "MapLibre GL JS",
+        url: "https://maplibre.org",
+        license: "BSD-3-Clause",
+        attribution: "MapLibre GL JS"
+      },
+      ...extraSources
+    ],
+    beats
+  };
+}
+
+async function callGemini(prompt, apiKey, model) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      contents: [{ role: "user", parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.7,
+        responseMimeType: "application/json"
+      }
+    })
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Gemini API HTTP ${res.status}: ${body.slice(0, 400)}`);
+  }
+  const data = await res.json();
+  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+  if (!text) throw new Error("Empty Gemini response");
+  return JSON.parse(text);
+}
+
+async function main() {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("GEMINI_API_KEY environment variable is required.");
+  }
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const customTopic = (process.env.TOPIC || process.argv[2] || "").trim();
+
+  const historyPath = path.join(STUDIO_ROOT, "episodes", "history.json");
+  const history = fs.existsSync(historyPath)
+    ? JSON.parse(fs.readFileSync(historyPath, "utf8"))
+    : { episodes: [] };
+
+  const pastTitles = history.episodes.map((e) => `- ${e.title} (${e.slug})`).join("\n") || "なし";
+  const category = CATEGORIES[history.episodes.length % CATEGORIES.length];
+
+  const prompt = `あなたはYouTube Shortsで高維持率を出す「地図×データ検証型」雑学ディレクターです。
+本物の3D衛星地球儀（MapLibre GL JS）上でカメラ・実座標ピン・緯度線・ルートアーク・数値カードがナレーションの1文ごとに完全同期する45〜52秒の日本語ショート動画用JSONを1本生成してください。
+
+【今回のテーマ指定】
+${customTopic ? `指定テーマ: ${customTopic}` : `カテゴリ枠: ${category}\n※日本人の視聴者が「マジで！？地図で見るとわかりやすい！」と思わず最後まで見る、事実確認が確実な地理・世界データの雑学を1つ選んでください。`}
+
+【すでに制作済みのネタ（絶対にかぶらせないこと）】
+${pastTitles}
+
+【厳守ルール】
+1. 座標 [lng, lat] は必ず実在の正確な経度・緯度を使うこと（例: 東京 [139.69, 35.69], 札幌 [141.35, 43.06], ローマ [12.50, 41.90], NY [-74.01, 40.71]）。
+2. 不確かな数値・都市伝説・誇張は禁止。確かな地理・気象・統計事実のみを使うこと。
+3. ビート数は必ず 7ビート（各セリフ35〜65文字、全体で45〜52秒になるテンポ）。
+4. 1ビートごとに「話している場所・仕組み」とカメラ・ピン・線（latitudeLine / routeArc / windFlow）を完全一致させること。
+5. caption は2〜3行（合計22〜32文字以内）、重要語だけ accent を "amber" / "cyan" / "emerald" にする。改行 \\n を適切に入れる。
+6. title は45文字前後の引きの強い日本語タイトル（末尾に #雑学 #地理 等を含める）。
+7. metricCard は最大2〜3ビートで使用し、各項目 value は短く（12文字以内）。chart を使う場合は全7ビート中1ビートまで（bars の value は正の数値、unitLabel は数値＋単位の短い表示）。
+
+【出力JSONフォーマット（この構造に厳密準拠）】
+{
+  "slug": "english_snake_case_slug",
+  "title": "YouTubeショート用タイトル #雑学 #地理",
+  "topicBadge": "左上の短いバッジ(10文字以内)",
+  "tags": ["雑学", "地理", "世界地図", "..."],
+  "dataSources": [
+    { "name": "出典名", "url": "https://...", "license": "公的オープンデータ", "attribution": "出典：〇〇" }
+  ],
+  "beats": [
+    {
+      "text": "ナレーション読み上げ文（自然な話し言葉・句読点付き）",
+      "caption": [
+        { "text": "短いフレーズ", "accent": false },
+        { "text": "強調語", "accent": "amber" },
+        { "text": "\\n2行目", "accent": "cyan" }
+      ],
+      "sectionLabel": "右上の小見出し(12文字以内)",
+      "cameraStart": { "center": [139.69, 35.69], "zoom": 4.2, "pitch": 30, "bearing": 0 },
+      "cameraEnd": { "center": [139.69, 35.69], "zoom": 5.4, "pitch": 38, "bearing": 8 },
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": { "from": [139.69, 35.69], "to": [-74.01, 40.71], "color": "#38BDF8", "arcLiftDeg": 8, "label": "距離 約10,850km" },
+      "pins": [
+        { "id": "p1", "name": "都市名", "sub": "短い補足", "lng": 139.69, "lat": 35.69, "color": "#FF4D4F" }
+      ],
+      "metricCard": {
+        "title": "カードのタイトル",
+        "items": [
+          { "label": "項目1", "value": "短い値", "color": "#FF4D4F" },
+          { "label": "項目2", "value": "短い値", "color": "#38BDF8" }
+        ]
+      },
+      "chart": null
+    }
+  ]
+}`;
+
+  let episode = null;
+  let lastErr = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      console.log(`[Generate] Calling Gemini (${model}), attempt ${attempt}/3...`);
+      const raw = await callGemini(prompt, apiKey, model);
+      episode = validateAndNormalize(raw, `geo_${Date.now()}`);
+      break;
+    } catch (err) {
+      lastErr = err;
+      console.warn(`[Generate] Attempt ${attempt} failed: ${err.message}`);
+    }
+  }
+  if (!episode) {
+    throw new Error(`Failed to generate valid episode after 3 attempts: ${lastErr?.message}`);
+  }
+
+  const genDir = path.join(STUDIO_ROOT, "episodes", "generated");
+  fs.mkdirSync(genDir, { recursive: true });
+  const outEpisodePath = path.join(genDir, `${episode.id}.json`);
+  fs.writeFileSync(outEpisodePath, JSON.stringify(episode, null, 2), "utf8");
+
+  history.episodes.push({
+    id: episode.id,
+    slug: episode.id.replace(/^\d{8}_\d{2}_/, ""),
+    title: episode.title,
+    topicBadge: episode.topicBadge,
+    generatedAt: new Date().toISOString()
+  });
+  fs.writeFileSync(historyPath, JSON.stringify(history, null, 2), "utf8");
+
+  // Write latest pointer for CI workflow
+  const latestPath = path.join(STUDIO_ROOT, "build", "latest_episode.txt");
+  fs.mkdirSync(path.dirname(latestPath), { recursive: true });
+  fs.writeFileSync(latestPath, outEpisodePath, "utf8");
+
+  console.log(`[Generate] Saved episode: ${outEpisodePath}`);
+  console.log(`[Generate] Title: ${episode.title}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

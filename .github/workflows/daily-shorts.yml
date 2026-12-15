@@ -1,0 +1,94 @@
+name: Daily Synced Map Shorts -> Google Drive Queue
+
+on:
+  schedule:
+    # 毎日 09:00 JST (= 00:00 UTC) と 18:00 JST (= 09:00 UTC) の1日2本を自動生成（PC電源OFFで動作）
+    - cron: "0 0,9 * * *"
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "任意テーマ指定（空欄ならGeminiが重複なしで自動選定）"
+        required: false
+        default: ""
+      episode_file:
+        description: "既存JSONをそのまま描画したい場合のパス（例: episodes/sapporo-latitude.json）"
+        required: false
+        default: ""
+      skip_upload:
+        description: "テスト実行用：Googleドライブへアップロードしない"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  generate-render-upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg & Japanese Fonts (Noto Sans CJK)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg fonts-noto-cjk
+
+      - name: Install npm dependencies
+        run: npm install --ignore-scripts --no-audit --no-fund
+
+      - name: Select or Generate Episode JSON (Gemini API)
+        id: ep
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+          TOPIC: ${{ github.event.inputs.topic }}
+        run: |
+          if [ -n "${{ github.event.inputs.episode_file }}" ]; then
+            EP_PATH="${{ github.event.inputs.episode_file }}"
+            echo "Using specified episode: $EP_PATH"
+          else
+            node scripts/generate_episode.mjs
+            EP_PATH="$(cat build/latest_episode.txt)"
+          fi
+          EP_ID="$(node -e "const fs=require('fs'); console.log(JSON.parse(fs.readFileSync(process.argv[1],'utf8')).id)" "$EP_PATH")"
+          echo "episode_path=$EP_PATH" >> "$GITHUB_OUTPUT"
+          echo "episode_id=$EP_ID" >> "$GITHUB_OUTPUT"
+
+      - name: Render Beat-Synced MapLibre 3D Globe Short (1080x1920 MP4 <45MB)
+        run: node scripts/build.mjs "${{ steps.ep.outputs.episode_path }}"
+
+      - name: Upload MP4 + JSON to Google Drive 投稿待ち (for existing GAS)
+        if: ${{ !github.event.inputs.skip_upload }}
+        env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_QUEUE_FOLDER_ID: ${{ vars.GDRIVE_QUEUE_FOLDER_ID || '1eZTzWHzJX8wAxNVJmv151A7NpfLllEaV' }}
+        run: node scripts/upload_gdrive.mjs "output/${{ steps.ep.outputs.episode_id }}"
+
+      - name: Commit updated history & Content ID license log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes/history.json episodes/generated output/license_log.jsonl
+          git diff --cached --quiet || git commit -m "chore: log generated short ${{ steps.ep.outputs.episode_id }}"
+          git push
+
+      - name: Archive MP4 + JSON artifact (7 days backup)
+        uses: actions/upload-artifact@v4
+        with:
+          name: short-${{ steps.ep.outputs.episode_id }}
+          path: |
+            output/${{ steps.ep.outputs.episode_id }}.mp4
+            output/${{ steps.ep.outputs.episode_id }}.json
+            output/license_log.jsonl
+          retention-days: 7

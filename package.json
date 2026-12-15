@@ -1,0 +1,17 @@
+{
+  "name": "rio-shorts-studio",
+  "version": "1.1.0",
+  "type": "module",
+  "description": "24/7 automated beat-synced YouTube Shorts generator with real MapLibre 3D globe/satellite imagery, GAS-compatible Drive upload, and Content ID provenance logging",
+  "scripts": {
+    "generate": "node scripts/generate_episode.mjs",
+    "build": "node scripts/build.mjs",
+    "build:sapporo": "node scripts/build.mjs episodes/sapporo-latitude.json",
+    "upload": "node scripts/upload_gdrive.mjs",
+    "oauth": "node scripts/setup_gdrive_oauth.mjs"
+  },
+  "dependencies": {
+    "msedge-tts": "^2.0.4",
+    "playwright-core": "^1.52.0"
+  }
+}

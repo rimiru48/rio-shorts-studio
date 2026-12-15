@@ -1,0 +1,260 @@
+{
+  "id": "2026-12-16_sapporo_latitude",
+  "title": "実は『札幌』、ローマやニューヨークとほぼ同じ緯度なのに雪が5m降る理由 #雑学 #地理 #札幌",
+  "topicBadge": "地理パラドックス検証",
+  "tags": ["雑学", "地理", "札幌", "世界地図", "豆知識", "科学", "Shorts"],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    },
+    {
+      "asset": "気象庁 過去の気象データ（1991-2020 平年値：札幌）",
+      "url": "https://www.data.jma.go.jp/",
+      "license": "政府標準利用規約（CC BY 4.0互換）",
+      "attribution": "出典：気象庁 平年値（1991-2020）"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "実は日本の札幌って、イタリアのローマやニューヨークとほぼ同じ緯度だって知ってましたか？",
+      "caption": [
+        { "text": "実は", "accent": false },
+        { "text": "札幌", "accent": "amber" },
+        { "text": "は", "accent": false },
+        { "text": "ローマ・NY", "accent": "cyan" },
+        { "text": "と\nほぼ同じ緯度！？", "accent": false }
+      ],
+      "sectionLabel": "世界の緯度トリック",
+      "cameraStart": { "center": [141.35, 43.06], "zoom": 5.2, "pitch": 35, "bearing": -8 },
+      "cameraEnd": { "center": [141.35, 43.06], "zoom": 6.4, "pitch": 42, "bearing": 4 },
+      "projection": "globe",
+      "latitudeLine": { "lat": 43.06, "startLng": 141.35, "endLng": 125.0, "label": "北緯 43.1°" },
+      "pins": [
+        { "id": "sapporo", "name": "札幌", "sub": "北緯 43.1°", "lng": 141.35, "lat": 43.06, "color": "#FF4D4F" }
+      ],
+      "metricCard": null,
+      "windFlow": null,
+      "chart": null
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "えっ、札幌は北緯43度。地球儀のまま真西へ線を伸ばしていくと、なんとイタリアのローマを通過します。",
+      "caption": [
+        { "text": "北緯43°", "accent": "amber" },
+        { "text": "を真西へ伸ばすと\n", "accent": false },
+        { "text": "ローマ（北緯41.9°）", "accent": "cyan" },
+        { "text": "を通過！", "accent": false }
+      ],
+      "sectionLabel": "地球儀で真西へ追跡",
+      "cameraStart": { "center": [120.0, 43.0], "zoom": 2.4, "pitch": 18, "bearing": 0 },
+      "cameraEnd": { "center": [12.50, 41.90], "zoom": 4.5, "pitch": 30, "bearing": 0 },
+      "projection": "globe",
+      "latitudeLine": { "lat": 42.5, "startLng": 141.35, "endLng": 12.50, "label": "ほぼ同緯度ライン（42〜43°N）" },
+      "pins": [
+        { "id": "sapporo", "name": "札幌", "sub": "43.1°N", "lng": 141.35, "lat": 43.06, "color": "#FF4D4F" },
+        { "id": "rome", "name": "ローマ", "sub": "北緯 41.9°", "lng": 12.50, "lat": 41.90, "color": "#38BDF8" }
+      ],
+      "metricCard": {
+        "title": "緯度の差はわずか 1.2°",
+        "items": [
+          { "label": "札幌", "value": "北緯 43.1°", "color": "#FF4D4F" },
+          { "label": "ローマ", "value": "北緯 41.9°", "color": "#38BDF8" }
+        ]
+      },
+      "windFlow": null,
+      "chart": null
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "さらに大西洋を越えて西へ進むと、アメリカのニューヨークともたった2度ちょっとしか変わりません。",
+      "caption": [
+        { "text": "さらに西へ進むと\n", "accent": false },
+        { "text": "ニューヨーク（40.7°N）", "accent": "emerald" },
+        { "text": "とも\nほぼ同じ高さ！", "accent": false }
+      ],
+      "sectionLabel": "大西洋を越えてNYへ",
+      "cameraStart": { "center": [-20.0, 41.5], "zoom": 2.3, "pitch": 15, "bearing": 0 },
+      "cameraEnd": { "center": [-74.01, 40.71], "zoom": 4.6, "pitch": 32, "bearing": -5 },
+      "projection": "globe",
+      "latitudeLine": { "lat": 41.9, "startLng": 12.50, "endLng": -74.01, "label": "大西洋を横断 → NY 40.7°N" },
+      "pins": [
+        { "id": "rome", "name": "ローマ", "sub": "41.9°N", "lng": 12.50, "lat": 41.90, "color": "#38BDF8" },
+        { "id": "ny", "name": "ニューヨーク", "sub": "北緯 40.7°", "lng": -74.01, "lat": 40.71, "color": "#34D399" }
+      ],
+      "metricCard": {
+        "title": "3都市はすべて「北緯40〜43°帯」",
+        "items": [
+          { "label": "札幌", "value": "43.1°N", "color": "#FF4D4F" },
+          { "label": "ローマ", "value": "41.9°N", "color": "#38BDF8" },
+          { "label": "NY", "value": "40.7°N", "color": "#34D399" }
+        ]
+      },
+      "windFlow": null,
+      "chart": null
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "なのに冬の気候はまるで別世界。ローマの1月は平均プラス7.5度で雪はほぼゼロなのに、札幌はマイナス3.2度で年間およそ4.8メートルも降ります。",
+      "caption": [
+        { "text": "同じ緯度なのに別世界！\nローマ", "accent": false },
+        { "text": "雪ほぼ0cm", "accent": "cyan" },
+        { "text": " vs 札幌", "accent": false },
+        { "text": "年間479cm", "accent": "amber" }
+      ],
+      "sectionLabel": "1月平均気温 & 年間降雪量",
+      "cameraStart": { "center": [60.0, 42.0], "zoom": 1.65, "pitch": 10, "bearing": 0 },
+      "cameraEnd": { "center": [135.0, 43.0], "zoom": 2.4, "pitch": 20, "bearing": 0 },
+      "projection": "globe",
+      "latitudeLine": { "lat": 42.5, "startLng": -74.01, "endLng": 141.35, "label": "北緯40〜43° 気候比較" },
+      "pins": [
+        { "id": "sapporo", "name": "札幌", "sub": "-3.2℃ / 479cm", "lng": 141.35, "lat": 43.06, "color": "#FF4D4F" },
+        { "id": "rome", "name": "ローマ", "sub": "+7.5℃ / ≈0cm", "lng": 12.50, "lat": 41.90, "color": "#38BDF8" },
+        { "id": "ny", "name": "NY", "sub": "+0.6℃ / 76cm", "lng": -74.01, "lat": 40.71, "color": "#34D399" }
+      ],
+      "metricCard": null,
+      "windFlow": null,
+      "chart": {
+        "title": "年間降雪量 & 1月平均気温の比較",
+        "subtitle": "ほぼ同じ緯度なのに札幌だけ桁違いの豪雪",
+        "bars": [
+          { "city": "札幌 (43.1°N)", "snowCm": 479, "temp": "-3.2℃", "color": "#FF4D4F" },
+          { "city": "NY (40.7°N)", "snowCm": 76, "temp": "+0.6℃", "color": "#34D399" },
+          { "city": "ローマ (41.9°N)", "snowCm": 2, "temp": "+7.5℃", "color": "#38BDF8" }
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "なぜ札幌だけこんなに雪が降るのか？鍵はシベリアからの極寒の風と、暖かい日本海の組み合わせです。",
+      "caption": [
+        { "text": "原因は", "accent": false },
+        { "text": "シベリアの極寒風", "accent": "cyan" },
+        { "text": " × ", "accent": false },
+        { "text": "暖かい日本海", "accent": "amber" },
+        { "text": "の直撃！", "accent": false }
+      ],
+      "sectionLabel": "豪雪メカニズムを地図で見る",
+      "cameraStart": { "center": [132.0, 46.5], "zoom": 3.5, "pitch": 36, "bearing": 8 },
+      "cameraEnd": { "center": [137.5, 43.5], "zoom": 4.7, "pitch": 46, "bearing": 14 },
+      "projection": "globe",
+      "latitudeLine": null,
+      "pins": [
+        { "id": "siberia", "name": "シベリア寒気", "sub": "-20℃以下の乾燥寒気", "lng": 124.0, "lat": 51.0, "color": "#60A5FA" },
+        { "id": "seaofjapan", "name": "暖かい日本海", "sub": "対馬暖流で大量蒸発", "lng": 135.5, "lat": 41.2, "color": "#F59E0B" },
+        { "id": "sapporo", "name": "札幌へ直撃", "sub": "雪雲が次々発達", "lng": 141.35, "lat": 43.06, "color": "#FF4D4F" }
+      ],
+      "metricCard": null,
+      "windFlow": {
+        "from": [123.5, 51.5],
+        "via": [135.5, 43.5],
+        "to": [141.35, 43.06],
+        "label": "極寒の北西季節風 → 水蒸気を吸収 → 豪雪"
+      },
+      "chart": null
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "乾いた寒気が暖かい日本海の上で大量の水蒸気を吸い上げ、そのまま北海道の山にぶつかってドカ雪になるんです。",
+      "caption": [
+        { "text": "日本海で", "accent": false },
+        { "text": "大量の水蒸気", "accent": "amber" },
+        { "text": "を吸い上げ\n北海道の山にぶつかり", "accent": false },
+        { "text": "ドカ雪に！", "accent": "cyan" }
+      ],
+      "sectionLabel": "地形×海流の雪製造マシン",
+      "cameraStart": { "center": [137.5, 43.5], "zoom": 4.7, "pitch": 46, "bearing": 14 },
+      "cameraEnd": { "center": [141.35, 43.06], "zoom": 6.8, "pitch": 52, "bearing": 22 },
+      "projection": "globe",
+      "latitudeLine": null,
+      "pins": [
+        { "id": "seaofjapan", "name": "水蒸気チャージ", "sub": "筋状の雪雲が発生", "lng": 138.2, "lat": 43.1, "color": "#F59E0B" },
+        { "id": "sapporo", "name": "札幌（人口197万人）", "sub": "世界屈指の豪雪大都市", "lng": 141.35, "lat": 43.06, "color": "#FF4D4F" }
+      ],
+      "metricCard": {
+        "title": "雪が生まれる3ステップ",
+        "items": [
+          { "label": "① 寒気", "value": "シベリアから南下", "color": "#60A5FA" },
+          { "label": "② 水蒸気", "value": "暖かい日本海で補給", "color": "#F59E0B" },
+          { "label": "③ 上昇気流", "value": "山脈で一気に降雪", "color": "#FF4D4F" }
+        ]
+      },
+      "windFlow": {
+        "from": [130.0, 47.0],
+        "via": [138.0, 43.4],
+        "to": [141.35, 43.06],
+        "label": "雪雲の連続供給"
+      },
+      "chart": null
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "人口200万人近い大都市でこれだけ雪が降る場所は世界でも超レア。日本の冬の地形が生んだ奇跡なんですね。",
+      "caption": [
+        { "text": "人口約200万人×雪5mは\n", "accent": false },
+        { "text": "世界でも超レア！", "accent": "amber" },
+        { "text": "\nあなたは知ってた？", "accent": "cyan" }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": { "center": [141.35, 43.06], "zoom": 6.8, "pitch": 52, "bearing": 22 },
+      "cameraEnd": { "center": [139.0, 40.0], "zoom": 3.8, "pitch": 25, "bearing": 0 },
+      "projection": "globe",
+      "latitudeLine": { "lat": 43.06, "startLng": 120.0, "endLng": 155.0, "label": "北緯 43.1° 札幌" },
+      "pins": [
+        { "id": "sapporo", "name": "札幌", "sub": "世界屈指の豪雪大都市", "lng": 141.35, "lat": 43.06, "color": "#FF4D4F" }
+      ],
+      "metricCard": {
+        "title": "今日のまとめ",
+        "items": [
+          { "label": "緯度", "value": "ローマ・NYとほぼ同じ", "color": "#38BDF8" },
+          { "label": "秘密", "value": "シベリア寒気×暖かい日本海", "color": "#F59E0B" }
+        ]
+      },
+      "windFlow": null,
+      "chart": null
+    }
+  ]
+}

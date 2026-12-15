@@ -1,0 +1,7 @@
+node_modules/
+build/
+output/*.mp4
+output/*.json
+!output/license_log.jsonl
+.env
+*.log
