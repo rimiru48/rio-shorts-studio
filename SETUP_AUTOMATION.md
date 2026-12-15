@@ -4,7 +4,7 @@
 
 ---
 
-## 自動化の流れ（毎日 09:00 / 18:00 JST に自動実行）
+## 自動化の流れ（毎日 09:00 / 15:00 / 20:00 JST・1日3本を自動実行）
 1. **GitHub Actions（無料クラウド）** が自動起動（PC電源OFFでOK）
 2. **Gemini API**（`scripts/generate_episode.mjs`）が `episodes/history.json` と被らない地理・データ雑学の7ビート台本＆実座標JSONを生成
 3. **MapLibre 3D地球儀 ＋ FFmpeg**（`scripts/build.mjs`）が `1080×1920` MP4（既存GASの50MB制限に収まるよう自動で45MB未満に最適化）とGAS用JSONを生成
