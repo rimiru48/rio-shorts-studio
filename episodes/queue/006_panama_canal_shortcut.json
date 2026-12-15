@@ -1,0 +1,537 @@
+{
+  "slug": "panama_canal_shortcut",
+  "title": "たった80km掘っただけで世界航路を1万4,000km縮めた『パナマ運河』が凄すぎる #雑学 #地理",
+  "topicBadge": "世界航路マップ検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "パナマ運河",
+    "世界地図",
+    "歴史",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "panama",
+          "name": "パナマ運河",
+          "sub": "全長 約80km",
+          "lng": -79.68,
+          "lat": 9.08,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "わずか80キロ掘っただけで、世界中の船のルートを1万4,000キロも短縮した場所。それがパナマ運河です。",
+      "caption": [
+        {
+          "text": "たった",
+          "accent": false
+        },
+        {
+          "text": "80km",
+          "accent": "amber"
+        },
+        {
+          "text": "の運河で\n世界航路を",
+          "accent": false
+        },
+        {
+          "text": "14,000km短縮！",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "地球最強の近道",
+      "cameraStart": {
+        "center": [
+          -79.68,
+          9.08
+        ],
+        "zoom": 4.5,
+        "pitch": 35,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -79.68,
+          9.08
+        ],
+        "zoom": 6.4,
+        "pitch": 45,
+        "bearing": 10
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -74.01,
+          40.71
+        ],
+        "to": [
+          -67.27,
+          -55.98
+        ],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 8,
+        "label": "南米最南端へ大迂回（約24,000km）"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "ny",
+          "name": "ニューヨーク",
+          "sub": "出発",
+          "lng": -74.01,
+          "lat": 40.71,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "horn",
+          "name": "ホーン岬",
+          "sub": "世界屈指の荒海",
+          "lng": -67.27,
+          "lat": -55.98,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "運河がなかった1914年以前、ニューヨークからサンフランシスコへ船で行くには、南米の一番南『ホーン岬』を大回りしていました。",
+      "caption": [
+        {
+          "text": "昔は南米最南端の\n",
+          "accent": false
+        },
+        {
+          "text": "ホーン岬を大回り！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n嵐の海を約24,000km",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "かつての命がけ航路",
+      "cameraStart": {
+        "center": [
+          -70,
+          5
+        ],
+        "zoom": 1.8,
+        "pitch": 12,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -67.27,
+          -45
+        ],
+        "zoom": 2.2,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -79.68,
+          9.08
+        ],
+        "to": [
+          -122.42,
+          37.77
+        ],
+        "color": "#34D399",
+        "arcLiftDeg": 4,
+        "label": "パナマ経由 約9,500km"
+      },
+      "metricCard": null,
+      "chart": {
+        "title": "NY → サンフランシスコ航路距離",
+        "subtitle": "80kmの運河が14,500kmをカット",
+        "bars": [
+          {
+            "city": "ホーン岬まわり（旧）",
+            "value": 24000,
+            "statText": "約 24,000 km",
+            "color": "#FF4D4F"
+          },
+          {
+            "city": "パナマ運河（新）",
+            "value": 9500,
+            "statText": "約 9,500 km",
+            "color": "#34D399"
+          }
+        ]
+      },
+      "pins": [
+        {
+          "id": "panama",
+          "name": "パナマ運河",
+          "sub": "約14,500km短縮",
+          "lng": -79.68,
+          "lat": 9.08,
+          "color": "#34D399"
+        },
+        {
+          "id": "sf",
+          "name": "サンフランシスコ",
+          "sub": "西海岸の玄関口",
+          "lng": -122.42,
+          "lat": 37.77,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "それがパナマ運河の開通で一気に激変！同じNYからサンフランシスコが約9,500キロまで縮まったんです。",
+      "caption": [
+        {
+          "text": "パナマ運河なら\n",
+          "accent": false
+        },
+        {
+          "text": "24,000km → 9,500km！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\n日数も約半分に",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "劇的な距離短縮",
+      "cameraStart": {
+        "center": [
+          -90,
+          20
+        ],
+        "zoom": 2.1,
+        "pitch": 16,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -96,
+          22
+        ],
+        "zoom": 2.4,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -79.92,
+          9.35
+        ],
+        "to": [
+          -79.55,
+          8.95
+        ],
+        "color": "#F59E0B",
+        "arcLiftDeg": 0,
+        "label": "太平洋側の出口の方が東にある！"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "atl",
+          "name": "大西洋側（北西）",
+          "sub": "コロン",
+          "lng": -79.92,
+          "lat": 9.35,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "pac",
+          "name": "太平洋側（南東）",
+          "sub": "パナマシティ",
+          "lng": -79.55,
+          "lat": 8.95,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "しかも意外なことに、パナマ運河は大西洋から太平洋へ『西』ではなく、南東方向へ抜ける向きになっています。",
+      "caption": [
+        {
+          "text": "実はパナマ運河は\n大西洋から太平洋へ\n",
+          "accent": false
+        },
+        {
+          "text": "『東』に進む！？",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "地図で気づく逆転トリビア",
+      "cameraStart": {
+        "center": [
+          -79.68,
+          9.08
+        ],
+        "zoom": 6.2,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -79.68,
+          9.08
+        ],
+        "zoom": 7.5,
+        "pitch": 44,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "パナマ運河のスケール",
+        "items": [
+          {
+            "label": "1隻の水量",
+            "value": "約2億リットル",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "通過時間",
+            "value": "約8〜10時間",
+            "color": "#F59E0B"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "gatun",
+          "name": "ガトゥン湖",
+          "sub": "海抜26mの巨大人工湖",
+          "lng": -79.88,
+          "lat": 9.17,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "さらに途中に標高26メートルのガトゥン湖があるため、巨大な水のエレベーター『閘門』で船を持ち上げて通しています。",
+      "caption": [
+        {
+          "text": "船を標高26mまで\n",
+          "accent": false
+        },
+        {
+          "text": "水のエレベーター",
+          "accent": "cyan"
+        },
+        {
+          "text": "で\n持ち上げて通過！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "運河のハイテク構造",
+      "cameraStart": {
+        "center": [
+          -79.85,
+          9.18
+        ],
+        "zoom": 7.2,
+        "pitch": 48,
+        "bearing": 10
+      },
+      "cameraEnd": {
+        "center": [
+          -79.75,
+          9.1
+        ],
+        "zoom": 7.8,
+        "pitch": 52,
+        "bearing": 20
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          139.69,
+          35.69
+        ],
+        "to": [
+          -79.68,
+          9.08
+        ],
+        "color": "#38BDF8",
+        "arcLiftDeg": 8,
+        "label": "アジア ↔ パナマ ↔ 米国東海岸"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "panama",
+          "name": "パナマ運河",
+          "sub": "世界物流の要所",
+          "lng": -79.68,
+          "lat": 9.08,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "現在でも世界貿易の重要な大動脈で、日本とアメリカ東海岸を結ぶ船の多くもここを通過しています。",
+      "caption": [
+        {
+          "text": "日本〜米国東海岸の\n",
+          "accent": false
+        },
+        {
+          "text": "貿易の大動脈！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\n毎日約30〜40隻が通過",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "世界の物流インフラ",
+      "cameraStart": {
+        "center": [
+          -110,
+          20
+        ],
+        "zoom": 2.2,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -85,
+          14
+        ],
+        "zoom": 2.6,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "panama",
+          "name": "パナマ運河",
+          "sub": "1914年開通・80km",
+          "lng": -79.68,
+          "lat": 9.08,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "たった80キロの水路が地球の物流地図を丸ごと塗り替えたんですね。あなたは知ってましたか？",
+      "caption": [
+        {
+          "text": "80kmで14,500km短縮\n",
+          "accent": false
+        },
+        {
+          "text": "パナマ運河の威力！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          -79.68,
+          9.08
+        ],
+        "zoom": 4,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -80,
+          12
+        ],
+        "zoom": 2.3,
+        "pitch": 16,
+        "bearing": 0
+      }
+    }
+  ]
+}

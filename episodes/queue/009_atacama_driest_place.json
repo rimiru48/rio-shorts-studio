@@ -1,0 +1,518 @@
+{
+  "slug": "atacama_driest_place",
+  "title": "海のすぐ隣なのに雨が降らない！？地球で一番乾いた場所『アタカマ砂漠』の秘密 #雑学 #地理",
+  "topicBadge": "極限気候マップ検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "科学",
+    "アタカマ砂漠",
+    "宇宙",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "atacama",
+          "name": "アタカマ砂漠",
+          "sub": "チリ北部・太平洋沿い",
+          "lng": -69.13,
+          "lat": -23.86,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "海が目の前にあるのに、地球で一番雨が降らない場所があるって知ってましたか？それが南米チリの『アタカマ砂漠』です。",
+      "caption": [
+        {
+          "text": "海のすぐ隣なのに\n",
+          "accent": false
+        },
+        {
+          "text": "地球で一番雨が降らない！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n『アタカマ砂漠』",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "火星に一番近い地球",
+      "cameraStart": {
+        "center": [
+          -69.13,
+          -23.86
+        ],
+        "zoom": 3.5,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -69.13,
+          -23.86
+        ],
+        "zoom": 5.2,
+        "pitch": 40,
+        "bearing": 8
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "年間降水量の比較（mm）",
+        "subtitle": "サハラ砂漠よりもはるかに乾燥している",
+        "bars": [
+          {
+            "city": "東京",
+            "value": 1598,
+            "statText": "約 1,598 mm",
+            "color": "#38BDF8"
+          },
+          {
+            "city": "サハラ砂漠（平均）",
+            "value": 76,
+            "statText": "約 76 mm",
+            "color": "#F59E0B"
+          },
+          {
+            "city": "アタカマ中心部",
+            "value": 15,
+            "statText": "1〜15 mm以下！",
+            "color": "#FF4D4F"
+          }
+        ]
+      },
+      "pins": [],
+      "text": "東京の年間降水量は約1,600ミリ。ところがアタカマ砂漠の中心部は、なんと年間わずか数ミリ以下。場所によっては数百年もまとまった雨が降っていません。",
+      "caption": [
+        {
+          "text": "東京：",
+          "accent": false
+        },
+        {
+          "text": "年1,600mm",
+          "accent": "cyan"
+        },
+        {
+          "text": "\nアタカマ：",
+          "accent": false
+        },
+        {
+          "text": "年数mm以下！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "桁違いの超乾燥",
+      "cameraStart": {
+        "center": [
+          -69.13,
+          -23.86
+        ],
+        "zoom": 5,
+        "pitch": 38,
+        "bearing": 8
+      },
+      "cameraEnd": {
+        "center": [
+          -69.13,
+          -23.86
+        ],
+        "zoom": 4.5,
+        "pitch": 32,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": {
+        "from": [
+          -76,
+          -38
+        ],
+        "via": [
+          -73,
+          -28
+        ],
+        "to": [
+          -71.5,
+          -20
+        ],
+        "label": "南極からのフンボルト寒流"
+      },
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "humboldt",
+          "name": "フンボルト寒流",
+          "sub": "海が冷たく蒸発しない",
+          "lng": -73,
+          "lat": -26,
+          "color": "#60A5FA"
+        },
+        {
+          "id": "andes",
+          "name": "アンデス山脈",
+          "sub": "東からの雨雲を遮断",
+          "lng": -67.5,
+          "lat": -23.5,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "すぐ隣に広大な太平洋があるのに、なぜ雲ができないのか？理由は『冷たい海』と『高すぎる山脈』のダブルブロックです。",
+      "caption": [
+        {
+          "text": "原因は",
+          "accent": false
+        },
+        {
+          "text": "冷たい海流",
+          "accent": "cyan"
+        },
+        {
+          "text": " ×\n",
+          "accent": false
+        },
+        {
+          "text": "標高6,000mの山脈",
+          "accent": "amber"
+        },
+        {
+          "text": "の\nダブルブロック！",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "雨を封じる2つの壁",
+      "cameraStart": {
+        "center": [
+          -71,
+          -24
+        ],
+        "zoom": 3.6,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -70,
+          -23
+        ],
+        "zoom": 4.4,
+        "pitch": 40,
+        "bearing": -8
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": {
+        "from": [
+          -75.5,
+          -34
+        ],
+        "via": [
+          -72.5,
+          -26.5
+        ],
+        "to": [
+          -71.2,
+          -19.5
+        ],
+        "label": "冷たい海水 → 上昇気流が起きない"
+      },
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "humboldt",
+          "name": "冷たい太平洋",
+          "sub": "霧は出ても雨にならない",
+          "lng": -72,
+          "lat": -24,
+          "color": "#60A5FA"
+        }
+      ],
+      "text": "西側の海には南極からの冷たい『フンボルト寒流』が流れ、海水が冷えすぎて雨雲になるほど蒸発できません。",
+      "caption": [
+        {
+          "text": "西の海は",
+          "accent": false
+        },
+        {
+          "text": "フンボルト寒流",
+          "accent": "cyan"
+        },
+        {
+          "text": "で\n冷えすぎて雲ができない！",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "ブロック①：冷たい海",
+      "cameraStart": {
+        "center": [
+          -73,
+          -27
+        ],
+        "zoom": 4.4,
+        "pitch": 38,
+        "bearing": -8
+      },
+      "cameraEnd": {
+        "center": [
+          -72,
+          -23.5
+        ],
+        "zoom": 5.2,
+        "pitch": 44,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "amazon",
+          "name": "アマゾン側の湿気",
+          "sub": "山にぶつかり東側で雨",
+          "lng": -63,
+          "lat": -20,
+          "color": "#34D399"
+        },
+        {
+          "id": "andes",
+          "name": "アンデス山脈の壁",
+          "sub": "西のアタカマへ届かない",
+          "lng": -67.8,
+          "lat": -23.5,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "さらに東側には標高6,000メートル級のアンデス山脈がそびえ、アマゾン側からの湿った風を完全に壁のように遮断します。",
+      "caption": [
+        {
+          "text": "東の",
+          "accent": false
+        },
+        {
+          "text": "アンデス山脈",
+          "accent": "amber"
+        },
+        {
+          "text": "が\nアマゾンの雨雲を完全遮断！",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "ブロック②：巨大な壁",
+      "cameraStart": {
+        "center": [
+          -65,
+          -22
+        ],
+        "zoom": 4.4,
+        "pitch": 40,
+        "bearing": 10
+      },
+      "cameraEnd": {
+        "center": [
+          -68,
+          -23.5
+        ],
+        "zoom": 5.5,
+        "pitch": 48,
+        "bearing": 16
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "アタカマ砂漠のすごい用途",
+        "items": [
+          {
+            "label": "天体観測",
+            "value": "ALMA望遠鏡",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "NASA実験",
+            "value": "火星探査車テスト",
+            "color": "#F59E0B"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "alma",
+          "name": "アルマ望遠鏡（標高5,000m）",
+          "sub": "日本も参加する国際天文台",
+          "lng": -67.75,
+          "lat": -23.02,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "雲がほとんど出ないおかげで、ここは世界一の天体観測地。日本も参加する巨大電波望遠鏡『アルマ』が置かれています。",
+      "caption": [
+        {
+          "text": "雲がないため",
+          "accent": false
+        },
+        {
+          "text": "世界一の星空！",
+          "accent": "cyan"
+        },
+        {
+          "text": "\n巨大望遠鏡『ALMA』が活躍",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "世界最高峰の宇宙観測地",
+      "cameraStart": {
+        "center": [
+          -67.75,
+          -23.02
+        ],
+        "zoom": 5.8,
+        "pitch": 46,
+        "bearing": 12
+      },
+      "cameraEnd": {
+        "center": [
+          -67.75,
+          -23.02
+        ],
+        "zoom": 7,
+        "pitch": 52,
+        "bearing": 20
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "atacama",
+          "name": "アタカマ砂漠",
+          "sub": "寒流×山脈のWブロック",
+          "lng": -69.13,
+          "lat": -23.86,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "海と山の配置ひとつで地球上に火星そっくりの環境が生まれるなんて面白いですよね。あなたは知ってましたか？",
+      "caption": [
+        {
+          "text": "寒流×アンデス山脈が生んだ\n",
+          "accent": false
+        },
+        {
+          "text": "地球最乾のアタカマ砂漠！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          -69.13,
+          -23.86
+        ],
+        "zoom": 4.5,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -70,
+          -24
+        ],
+        "zoom": 2.8,
+        "pitch": 20,
+        "bearing": 0
+      }
+    }
+  ]
+}

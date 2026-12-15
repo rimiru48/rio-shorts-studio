@@ -75,11 +75,11 @@ jobs:
           GDRIVE_QUEUE_FOLDER_ID: ${{ vars.GDRIVE_QUEUE_FOLDER_ID || '1eZTzWHzJX8wAxNVJmv151A7NpfLllEaV' }}
         run: node scripts/upload_gdrive.mjs "output/${{ steps.ep.outputs.episode_id }}"
 
-      - name: Commit updated history & Content ID license log
+      - name: Commit updated queue, history & Content ID license log
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add episodes/history.json episodes/generated output/license_log.jsonl
+          git add -A episodes/queue episodes/history.json episodes/generated output/license_log.jsonl
           git diff --cached --quiet || git commit -m "chore: log generated short ${{ steps.ep.outputs.episode_id }}"
           git push
 

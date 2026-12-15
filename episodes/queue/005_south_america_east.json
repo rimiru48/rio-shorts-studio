@@ -1,0 +1,552 @@
+{
+  "slug": "south_america_east",
+  "title": "地図の錯覚！南アメリカ大陸は実は北アメリカよりはるかに『東』にある #雑学 #地理 #世界地図",
+  "topicBadge": "世界地図の錯覚検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "世界地図",
+    "錯覚",
+    "アメリカ",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "na",
+          "name": "北アメリカ",
+          "sub": "アメリカ・カナダ",
+          "lng": -98,
+          "lat": 39,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "sa",
+          "name": "南アメリカ",
+          "sub": "位置をよく見ると…",
+          "lng": -60,
+          "lat": -15,
+          "color": "#34D399"
+        }
+      ],
+      "text": "頭の中で世界地図を思い浮かべてみてください。南アメリカ大陸って、北アメリカの真下にあると思ってませんか？",
+      "caption": [
+        {
+          "text": "南アメリカは北アメリカの\n",
+          "accent": false
+        },
+        {
+          "text": "真下にあると思ってない？",
+          "accent": "amber"
+        },
+        {
+          "text": "\n実は",
+          "accent": false
+        },
+        {
+          "text": "大錯覚！",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "脳内地図のワナ",
+      "cameraStart": {
+        "center": [
+          -85,
+          18
+        ],
+        "zoom": 2,
+        "pitch": 14,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -78,
+          12
+        ],
+        "zoom": 2.2,
+        "pitch": 18,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -74.01,
+          40.71
+        ],
+        "to": [
+          -77.04,
+          -12.05
+        ],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 0,
+        "label": "ほぼ真南のライン（西経74〜77°）"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "ny",
+          "name": "ニューヨーク",
+          "sub": "西経 74.0°",
+          "lng": -74.01,
+          "lat": 40.71,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "lima",
+          "name": "リマ（ペルー）",
+          "sub": "西経 77.0°",
+          "lng": -77.04,
+          "lat": -12.05,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "実際に地球儀で縦の線を引いてみるとびっくり！アメリカの東海岸・ニューヨークの真南に、南米の西の端が来ます。",
+      "caption": [
+        {
+          "text": "NY（西経74°）の真南が\nなんと",
+          "accent": false
+        },
+        {
+          "text": "南米の西海岸！",
+          "accent": "emerald"
+        }
+      ],
+      "sectionLabel": "経度74°の垂直ライン",
+      "cameraStart": {
+        "center": [
+          -74,
+          32
+        ],
+        "zoom": 2.6,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -74,
+          -5
+        ],
+        "zoom": 2.4,
+        "pitch": 20,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -74.01,
+          40.71
+        ],
+        "to": [
+          -70.67,
+          -33.45
+        ],
+        "color": "#F59E0B",
+        "arcLiftDeg": 0,
+        "label": "NYより東にあるサンティアゴ"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "ny",
+          "name": "ニューヨーク",
+          "sub": "西経 74.0°",
+          "lng": -74.01,
+          "lat": 40.71,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "santiago",
+          "name": "サンティアゴ（チリ）",
+          "sub": "西経 70.7°（NYより東！）",
+          "lng": -70.67,
+          "lat": -33.45,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "つまり、チリやペルーなど南米の西側ですら、アメリカの東海岸ニューヨークやマイアミと同じ経度にあるんです！",
+      "caption": [
+        {
+          "text": "南米大陸は",
+          "accent": false
+        },
+        {
+          "text": "ほぼ丸ごと\nNYより東側",
+          "accent": "amber"
+        },
+        {
+          "text": "にズレている！",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "こんなに東へズレていた",
+      "cameraStart": {
+        "center": [
+          -74,
+          10
+        ],
+        "zoom": 2.3,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -68,
+          -18
+        ],
+        "zoom": 2.4,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -34.8,
+          -7.15
+        ],
+        "to": [
+          -38,
+          66
+        ],
+        "color": "#34D399",
+        "arcLiftDeg": 0,
+        "label": "ブラジル東端 ↔ グリーンランド"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "recife",
+          "name": "ブラジル東端",
+          "sub": "西経 34.8°",
+          "lng": -34.8,
+          "lat": -7.15,
+          "color": "#34D399"
+        },
+        {
+          "id": "greenland",
+          "name": "グリーンランド",
+          "sub": "ほぼ同じ経度！",
+          "lng": -40,
+          "lat": 66,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "じゃあブラジルの東端はどこまで東かというと、西経34度。なんとヨーロッパのすぐ西、グリーンランドの真ん中と同じくらい東なんです。",
+      "caption": [
+        {
+          "text": "ブラジル東端は",
+          "accent": false
+        },
+        {
+          "text": "西経34°！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\nグリーンランドと同じ東さ",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "大西洋へ突き出すブラジル",
+      "cameraStart": {
+        "center": [
+          -50,
+          -5
+        ],
+        "zoom": 2.3,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -36,
+          12
+        ],
+        "zoom": 2.1,
+        "pitch": 16,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -34.8,
+          -7.15
+        ],
+        "to": [
+          -17.44,
+          14.69
+        ],
+        "color": "#F59E0B",
+        "arcLiftDeg": 4,
+        "label": "約2,850km（東京〜台北の約1.3倍）"
+      },
+      "metricCard": null,
+      "chart": {
+        "title": "意外すぎる距離の比較",
+        "subtitle": "大西洋をまたぐ南米〜アフリカの方が短い",
+        "bars": [
+          {
+            "city": "NY 〜 ロサンゼルス",
+            "value": 3940,
+            "statText": "約 3,940 km",
+            "color": "#38BDF8"
+          },
+          {
+            "city": "南米 〜 アフリカ最短",
+            "value": 2850,
+            "statText": "約 2,850 km",
+            "color": "#34D399"
+          }
+        ]
+      },
+      "pins": [
+        {
+          "id": "natal",
+          "name": "ブラジル東端",
+          "sub": "ナタール付近",
+          "lng": -34.8,
+          "lat": -7.15,
+          "color": "#34D399"
+        },
+        {
+          "id": "dakar",
+          "name": "ダカール（アフリカ）",
+          "sub": "大西洋の最短区間",
+          "lng": -17.44,
+          "lat": 14.69,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "そのためブラジル東端からアフリカ大陸まではたった約2,850キロ。アメリカのNYからロサンゼルスよりずっと近いんです。",
+      "caption": [
+        {
+          "text": "ブラジル〜アフリカ間は\nたった",
+          "accent": false
+        },
+        {
+          "text": "約2,850km！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nアメリカ横断より短い",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "実は近い南米とアフリカ",
+      "cameraStart": {
+        "center": [
+          -26,
+          0
+        ],
+        "zoom": 2.4,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -26,
+          4
+        ],
+        "zoom": 2.7,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "経度のリアル比較",
+        "items": [
+          {
+            "label": "ロサンゼルス",
+            "value": "西経 118°",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "ニューヨーク",
+            "value": "西経 74°",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "リオデジャネイロ",
+            "value": "西経 43°",
+            "color": "#34D399"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [],
+      "text": "僕らが錯覚する理由は『北米と南米』という名前。名前が上下ペアだから、脳が勝手に真下に並べて記憶してしまうんです。",
+      "caption": [
+        {
+          "text": "『北米・南米』という\n",
+          "accent": false
+        },
+        {
+          "text": "名前のせいで脳が錯覚！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n実際は大きく斜め配置",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "脳の思い込みメカニズム",
+      "cameraStart": {
+        "center": [
+          -70,
+          8
+        ],
+        "zoom": 2,
+        "pitch": 14,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -72,
+          12
+        ],
+        "zoom": 1.85,
+        "pitch": 12,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -74.01,
+          40.71
+        ],
+        "to": [
+          -70.67,
+          -33.45
+        ],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 0,
+        "label": "NY 74°W → チリ 70.7°W"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [],
+      "text": "地図をじっと見直すだけで思い込みが覆る瞬間って面白いですよね。あなたは気づいてましたか？",
+      "caption": [
+        {
+          "text": "南米はほぼ丸ごと\n",
+          "accent": false
+        },
+        {
+          "text": "NYより東にあった！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          -72,
+          10
+        ],
+        "zoom": 1.9,
+        "pitch": 12,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -68,
+          6
+        ],
+        "zoom": 1.8,
+        "pitch": 10,
+        "bearing": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,509 @@
+{
+  "slug": "london_warmer_than_sapporo",
+  "title": "ロンドンは北海道よりずっと北なのに雪が少ない理由がヤバい #雑学 #地理 #科学",
+  "topicBadge": "気候の謎マップ検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "科学",
+    "ロンドン",
+    "海流",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": {
+        "lat": 51.51,
+        "startLng": -12,
+        "endLng": 18,
+        "label": "北緯 51.5° ロンドン"
+      },
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "london",
+          "name": "ロンドン",
+          "sub": "北緯 51.5°",
+          "lng": -0.13,
+          "lat": 51.51,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "イギリスのロンドンって、実は北海道のいちばん北『稚内』よりもさらにずっと北にあるって知ってましたか？",
+      "caption": [
+        {
+          "text": "ロンドン（北緯51.5°）は\n",
+          "accent": false
+        },
+        {
+          "text": "北海道よりずっと北！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nなのに雪が少ない！？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "驚きの緯度ギャップ",
+      "cameraStart": {
+        "center": [
+          -0.13,
+          51.51
+        ],
+        "zoom": 4.4,
+        "pitch": 30,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -0.13,
+          51.51
+        ],
+        "zoom": 5.5,
+        "pitch": 38,
+        "bearing": 6
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": {
+        "lat": 51.51,
+        "startLng": -0.13,
+        "endLng": 143,
+        "label": "北緯 51.5° ライン"
+      },
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "sakhalin",
+          "name": "サハリン中部",
+          "sub": "北緯 51.5°（極寒）",
+          "lng": 142.7,
+          "lat": 51.5,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "wakkanai",
+          "name": "稚内（北海道最北）",
+          "sub": "北緯 45.4°",
+          "lng": 141.67,
+          "lat": 45.41,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "北緯51.5度をそのまま東へたどると、日本の北海道を通り越してロシアの極寒エリア『サハリン』の中部と同じ高さです。",
+      "caption": [
+        {
+          "text": "北緯51.5°を東へ伸ばすと\n北海道より北の",
+          "accent": false
+        },
+        {
+          "text": "サハリン！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "地球儀で真東へ追跡",
+      "cameraStart": {
+        "center": [
+          40,
+          51.5
+        ],
+        "zoom": 2.2,
+        "pitch": 16,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          142,
+          49
+        ],
+        "zoom": 3.4,
+        "pitch": 26,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "緯度と1月平均気温の逆転現象",
+        "subtitle": "北にあるロンドンの方が圧倒的に温暖",
+        "bars": [
+          {
+            "city": "ロンドン (51.5°N)",
+            "value": 15,
+            "statText": "1月 +5.2℃（温暖）",
+            "color": "#34D399"
+          },
+          {
+            "city": "札幌 (43.1°N)",
+            "value": 7,
+            "statText": "1月 -3.2℃（豪雪）",
+            "color": "#38BDF8"
+          },
+          {
+            "city": "サハリン中部 (51.5°N)",
+            "value": 2,
+            "statText": "1月 -15℃前後（極寒）",
+            "color": "#FF4D4F"
+          }
+        ]
+      },
+      "pins": [],
+      "text": "なのに冬の気温は真逆。北海道の札幌が1月マイナス3.2度なのに対し、ずっと北のロンドンはプラス5.2度もあります。",
+      "caption": [
+        {
+          "text": "ずっと北のロンドンが\n札幌より",
+          "accent": false
+        },
+        {
+          "text": "8℃以上も暖かい！",
+          "accent": "emerald"
+        }
+      ],
+      "sectionLabel": "1月平均気温を比較",
+      "cameraStart": {
+        "center": [
+          65,
+          50
+        ],
+        "zoom": 1.75,
+        "pitch": 12,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          10,
+          51
+        ],
+        "zoom": 2.3,
+        "pitch": 18,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": {
+        "from": [
+          -80,
+          25
+        ],
+        "via": [
+          -40,
+          40
+        ],
+        "to": [
+          -2,
+          52
+        ],
+        "label": "メキシコ湾流 → 北大西洋海流"
+      },
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "gulf",
+          "name": "メキシコ湾（熱源）",
+          "sub": "太陽で温められた海水",
+          "lng": -82,
+          "lat": 25,
+          "color": "#F59E0B"
+        },
+        {
+          "id": "uk",
+          "name": "イギリス・西欧",
+          "sub": "暖流＋偏西風で温暖",
+          "lng": -1.5,
+          "lat": 52.5,
+          "color": "#34D399"
+        }
+      ],
+      "text": "ヨーロッパを温めている巨大なヒーターの正体、それがカリブ海から北上する暖流『メキシコ湾流』と『北大西洋海流』です。",
+      "caption": [
+        {
+          "text": "正体はカリブ海から届く\n",
+          "accent": false
+        },
+        {
+          "text": "巨大ヒーター『暖流』！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "大西洋の熱輸送ベルト",
+      "cameraStart": {
+        "center": [
+          -60,
+          32
+        ],
+        "zoom": 2.3,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -28,
+          44
+        ],
+        "zoom": 2.7,
+        "pitch": 28,
+        "bearing": 6
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": {
+        "from": [
+          -45,
+          38
+        ],
+        "via": [
+          -18,
+          48
+        ],
+        "to": [
+          2.35,
+          48.86
+        ],
+        "label": "暖かい偏西風が欧州へ直撃"
+      },
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "london",
+          "name": "ロンドン",
+          "sub": "1月 +5.2℃",
+          "lng": -0.13,
+          "lat": 51.51,
+          "color": "#34D399"
+        },
+        {
+          "id": "paris",
+          "name": "パリ",
+          "sub": "北緯48.9° / 1月 +4.9℃",
+          "lng": 2.35,
+          "lat": 48.86,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "赤道付近の暖かい海水が川のように大西洋を北上し、その上を吹く偏西風が暖かい空気をロンドンやパリへ運び続けているんです。",
+      "caption": [
+        {
+          "text": "暖かい海流 × 偏西風が\n",
+          "accent": false
+        },
+        {
+          "text": "西ヨーロッパを保温！",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "天然の床暖房システム",
+      "cameraStart": {
+        "center": [
+          -28,
+          44
+        ],
+        "zoom": 2.7,
+        "pitch": 28,
+        "bearing": 6
+      },
+      "cameraEnd": {
+        "center": [
+          -4,
+          50
+        ],
+        "zoom": 3.8,
+        "pitch": 35,
+        "bearing": 10
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": {
+        "from": [
+          -15,
+          52
+        ],
+        "via": [
+          0,
+          59
+        ],
+        "to": [
+          12,
+          66
+        ],
+        "label": "暖流が北欧沿岸まで到達"
+      },
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "bergen",
+          "name": "ベルゲン（ノルウェー）",
+          "sub": "北緯60.4° でも不凍港",
+          "lng": 5.32,
+          "lat": 60.39,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "だから同じ北緯60度近いノルウェーの港でも、冬に海が凍らない『不凍港』になっているんです。",
+      "caption": [
+        {
+          "text": "北緯60°のノルウェーでも\n冬に海が凍らない",
+          "accent": false
+        },
+        {
+          "text": "不凍港！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "北極圏手前まで届く暖流",
+      "cameraStart": {
+        "center": [
+          4,
+          57
+        ],
+        "zoom": 3.5,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          8,
+          62
+        ],
+        "zoom": 4.1,
+        "pitch": 38,
+        "bearing": 8
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": {
+        "from": [
+          -78,
+          26
+        ],
+        "via": [
+          -38,
+          41
+        ],
+        "to": [
+          -0.13,
+          51.51
+        ],
+        "label": "天然の巨大ヒーター"
+      },
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [],
+      "text": "海のたった1本の流れが、ヨーロッパ文明の暮らしを支えていたんですね。地球のシステムって凄いです！",
+      "caption": [
+        {
+          "text": "海流1本で気候が激変！\n",
+          "accent": false
+        },
+        {
+          "text": "北大西洋海流の力",
+          "accent": "amber"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          -20,
+          46
+        ],
+        "zoom": 2.3,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -28,
+          42
+        ],
+        "zoom": 2,
+        "pitch": 14,
+        "bearing": 0
+      }
+    }
+  ]
+}

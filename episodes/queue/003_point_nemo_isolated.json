@@ -1,0 +1,525 @@
+{
+  "slug": "point_nemo_isolated",
+  "title": "地球で一番孤立した海『ポイント・ネモ』は陸より宇宙の方が近い！ #雑学 #地理 #宇宙",
+  "topicBadge": "地球の秘境マップ",
+  "tags": [
+    "雑学",
+    "地理",
+    "宇宙",
+    "ポイントネモ",
+    "科学",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "nemo",
+          "name": "ポイント・ネモ",
+          "sub": "南緯48.9° 西経123.4°",
+          "lng": -123.39,
+          "lat": -48.88,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "地球上で一番陸地から遠い場所『ポイント・ネモ』。そこではなんと、一番近い人間が宇宙にいるんです。",
+      "caption": [
+        {
+          "text": "地球最果ての海\n",
+          "accent": false
+        },
+        {
+          "text": "ポイント・ネモ",
+          "accent": "cyan"
+        },
+        {
+          "text": "\n一番近い人間は",
+          "accent": false
+        },
+        {
+          "text": "宇宙！？",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "到達不能極",
+      "cameraStart": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 2.1,
+        "pitch": 16,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 3.1,
+        "pitch": 24,
+        "bearing": 5
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -123.39,
+          -48.88
+        ],
+        "to": [
+          -109.45,
+          -27.19
+        ],
+        "color": "#F59E0B",
+        "arcLiftDeg": 6,
+        "label": "最寄り陸地まで 約2,688km"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "nemo",
+          "name": "ポイント・ネモ",
+          "sub": "周囲2,688km陸地なし",
+          "lng": -123.39,
+          "lat": -48.88,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "easter",
+          "name": "イースター島付近",
+          "sub": "モトゥ・ヌイ島",
+          "lng": -109.45,
+          "lat": -27.19,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "場所は南太平洋のど真ん中。ここから一番近い島を探しても、約2,688キロも離れています。",
+      "caption": [
+        {
+          "text": "最寄りの無人島まで\nなんと ",
+          "accent": false
+        },
+        {
+          "text": "2,688km！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n東京〜グアム超えの海",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "360°見渡す限りの海",
+      "cameraStart": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 3.1,
+        "pitch": 24,
+        "bearing": 5
+      },
+      "cameraEnd": {
+        "center": [
+          -120,
+          -40
+        ],
+        "zoom": 2,
+        "pitch": 15,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -123.39,
+          -48.88
+        ],
+        "to": [
+          -126.36,
+          -72.96
+        ],
+        "color": "#38BDF8",
+        "arcLiftDeg": 5,
+        "label": "南極メイハー島 約2,688km"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "nemo",
+          "name": "ポイント・ネモ",
+          "sub": "海洋到達不能極",
+          "lng": -123.39,
+          "lat": -48.88,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "maher",
+          "name": "メイハー島（南極）",
+          "sub": "氷に閉ざされた無人島",
+          "lng": -126.36,
+          "lat": -72.96,
+          "color": "#60A5FA"
+        }
+      ],
+      "text": "北はデュシー島、北東はイースター島近くの小島、南は南極のメイハー島。しかも全部無人島です。",
+      "caption": [
+        {
+          "text": "3つの最寄り島は\n",
+          "accent": false
+        },
+        {
+          "text": "すべて無人島！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n誰も住んでいない",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "3方向の最寄り島",
+      "cameraStart": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 2,
+        "pitch": 15,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -123.39,
+          -54
+        ],
+        "zoom": 1.9,
+        "pitch": 18,
+        "bearing": -4
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "ポイント・ネモからの距離比較",
+        "subtitle": "真上を通るISSの方が圧倒的に近い",
+        "bars": [
+          {
+            "city": "最寄りの陸地（無人島）",
+            "value": 2688,
+            "statText": "2,688 km",
+            "color": "#38BDF8"
+          },
+          {
+            "city": "国際宇宙ステーション",
+            "value": 400,
+            "statText": "約 400 km",
+            "color": "#FF4D4F"
+          }
+        ]
+      },
+      "pins": [
+        {
+          "id": "nemo",
+          "name": "ポイント・ネモ",
+          "sub": "宇宙の方が6.7倍近い",
+          "lng": -123.39,
+          "lat": -48.88,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "一方、国際宇宙ステーションは高度わずか約400キロ。真上を通るとき、陸地より6倍以上も宇宙飛行士の方が近いんです！",
+      "caption": [
+        {
+          "text": "陸地まで ",
+          "accent": false
+        },
+        {
+          "text": "2,688km",
+          "accent": "cyan"
+        },
+        {
+          "text": "\n宇宙ステーション ",
+          "accent": false
+        },
+        {
+          "text": "400km！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "距離をグラフで比較",
+      "cameraStart": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 2.2,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 2.5,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "ここに眠る主な宇宙機",
+        "items": [
+          {
+            "label": "ミール",
+            "value": "旧ロシア宇宙基地",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "こうのとり",
+            "value": "日本の補給機も",
+            "color": "#38BDF8"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "nemo",
+          "name": "宇宙機の墓場",
+          "sub": "水深 約4,000mの海底",
+          "lng": -123.39,
+          "lat": -48.88,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "そのため、役目を終えた人工衛星や宇宙ステーションを安全に落下させる『宇宙機の墓場』として使われています。",
+      "caption": [
+        {
+          "text": "誰にも当たらないため\n",
+          "accent": false
+        },
+        {
+          "text": "『宇宙機の墓場』",
+          "accent": "amber"
+        },
+        {
+          "text": "として\n数百機が沈んでいる",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "スペースクラフト・セメタリー",
+      "cameraStart": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 2.8,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 3.6,
+        "pitch": 38,
+        "bearing": 12
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -155,
+          -30
+        ],
+        "to": [
+          -123.39,
+          -48.88
+        ],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 10,
+        "label": "大気圏再突入 → 制御落下エリア"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "nemo",
+          "name": "着水予定海域",
+          "sub": "2030年頃・制御落下",
+          "lng": -123.39,
+          "lat": -48.88,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "2030年頃に引退予定の国際宇宙ステーションも、最後はここポイント・ネモへ制御落下する計画です。",
+      "caption": [
+        {
+          "text": "引退後の",
+          "accent": false
+        },
+        {
+          "text": "ISS",
+          "accent": "cyan"
+        },
+        {
+          "text": "も\nここへ落下予定！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "ISSの最終着水地点",
+      "cameraStart": {
+        "center": [
+          -135,
+          -44
+        ],
+        "zoom": 2.6,
+        "pitch": 26,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 3.3,
+        "pitch": 32,
+        "bearing": 6
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "nemo",
+          "name": "ポイント・ネモ",
+          "sub": "陸2,688km vs 宇宙400km",
+          "lng": -123.39,
+          "lat": -48.88,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "地球で一番陸から遠い場所が、宇宙と一番近い海だったなんてロマンがありますよね！",
+      "caption": [
+        {
+          "text": "陸より宇宙が近い海\n",
+          "accent": false
+        },
+        {
+          "text": "ポイント・ネモ！",
+          "accent": "cyan"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          -123.39,
+          -48.88
+        ],
+        "zoom": 3.2,
+        "pitch": 25,
+        "bearing": 6
+      },
+      "cameraEnd": {
+        "center": [
+          -123.39,
+          -45
+        ],
+        "zoom": 1.9,
+        "pitch": 12,
+        "bearing": 0
+      }
+    }
+  ]
+}

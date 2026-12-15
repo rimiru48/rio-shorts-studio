@@ -231,17 +231,62 @@ async function callGemini(prompt, apiKey, model) {
 }
 
 async function main() {
-  const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("GEMINI_API_KEY environment variable is required.");
-  }
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
   const customTopic = (process.env.TOPIC || process.argv[2] || "").trim();
-
   const historyPath = path.join(STUDIO_ROOT, "episodes", "history.json");
   const history = fs.existsSync(historyPath)
     ? JSON.parse(fs.readFileSync(historyPath, "utf8"))
     : { episodes: [] };
+
+  // Priority 1: Use pre-built verified episodes from episodes/queue/ (zero API cost, Neon-High quality!)
+  const queueDir = path.join(STUDIO_ROOT, "episodes", "queue");
+  if (!customTopic && fs.existsSync(queueDir)) {
+    const queuedFiles = fs
+      .readdirSync(queueDir)
+      .filter((f) => f.endsWith(".json"))
+      .sort((a, b) => a.localeCompare(b));
+
+    if (queuedFiles.length > 0) {
+      const nextFile = queuedFiles[0];
+      const srcPath = path.join(queueDir, nextFile);
+      const raw = JSON.parse(fs.readFileSync(srcPath, "utf8"));
+      const slug = (raw.slug || nextFile.replace(/^\d+_/, "").replace(/\.json$/, ""))
+        .toLowerCase()
+        .replace(/[^a-z0-9_]+/g, "_");
+      const freshId = `${nowJstStamp()}_${slug}`;
+      raw.id = freshId;
+
+      const genDir = path.join(STUDIO_ROOT, "episodes", "generated");
+      fs.mkdirSync(genDir, { recursive: true });
+      const outEpisodePath = path.join(genDir, `${freshId}.json`);
+      fs.writeFileSync(outEpisodePath, JSON.stringify(raw, null, 2), "utf8");
+      fs.unlinkSync(srcPath);
+
+      history.episodes.push({
+        id: freshId,
+        slug,
+        title: raw.title,
+        topicBadge: raw.topicBadge,
+        source: "queue",
+        generatedAt: new Date().toISOString()
+      });
+      fs.writeFileSync(historyPath, JSON.stringify(history, null, 2), "utf8");
+
+      const latestPath = path.join(STUDIO_ROOT, "build", "latest_episode.txt");
+      fs.mkdirSync(path.dirname(latestPath), { recursive: true });
+      fs.writeFileSync(latestPath, outEpisodePath, "utf8");
+
+      console.log(`[Generate] Popped from queue (${queuedFiles.length - 1} remaining): ${outEpisodePath}`);
+      console.log(`[Generate] Title: ${raw.title}`);
+      return;
+    }
+  }
+
+  // Priority 2: Generate dynamically with Gemini API when queue is empty (or custom TOPIC is passed)
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) {
+    throw new Error("Queue is empty and GEMINI_API_KEY environment variable is not set.");
+  }
+  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
   const pastTitles = history.episodes.map((e) => `- ${e.title} (${e.slug})`).join("\n") || "なし";
   const category = CATEGORIES[history.episodes.length % CATEGORIES.length];

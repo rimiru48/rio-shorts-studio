@@ -1,0 +1,525 @@
+{
+  "slug": "russia_usa_3800m",
+  "title": "ロシアとアメリカは実はたった『3.8km』しか離れていない！しかも時差21時間 #雑学 #地理",
+  "topicBadge": "国境ミステリー検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "ロシア",
+    "アメリカ",
+    "世界地図",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "ru",
+          "name": "ロシア（東端）",
+          "sub": "チュクチ半島",
+          "lng": -170.5,
+          "lat": 66,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "us",
+          "name": "アメリカ（西端）",
+          "sub": "アラスカ",
+          "lng": -167.5,
+          "lat": 65.6,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "大国アメリカとロシアって地球の反対側にあるイメージですよね？でも実は、たった3.8キロしか離れていないんです！",
+      "caption": [
+        {
+          "text": "アメリカとロシアは\n実はたった",
+          "accent": false
+        },
+        {
+          "text": "3.8km",
+          "accent": "amber"
+        },
+        {
+          "text": "の距離！\nしかも",
+          "accent": false
+        },
+        {
+          "text": "時差21時間！？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "意外すぎる超至近距離",
+      "cameraStart": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 3.2,
+        "pitch": 25,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 5.4,
+        "pitch": 38,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -169.07,
+          65.78
+        ],
+        "to": [
+          -168.95,
+          65.76
+        ],
+        "color": "#F59E0B",
+        "arcLiftDeg": 0,
+        "label": "わずか 約3.8km！"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "big",
+          "name": "ビッグ・ダイオミード",
+          "sub": "ロシア領",
+          "lng": -169.07,
+          "lat": 65.78,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "little",
+          "name": "リトル・ダイオミード",
+          "sub": "アメリカ領",
+          "lng": -168.95,
+          "lat": 65.76,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "場所はアラスカとシベリアの間、ベーリング海峡のど真ん中に浮かぶ2つの小さな島『ダイオミード諸島』です。",
+      "caption": [
+        {
+          "text": "ベーリング海峡に浮かぶ\n",
+          "accent": false
+        },
+        {
+          "text": "ダイオミード諸島",
+          "accent": "cyan"
+        },
+        {
+          "text": "\n肉眼で見える近さ！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "海峡のど真ん中へズーム",
+      "cameraStart": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 5.4,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 8.2,
+        "pitch": 48,
+        "bearing": 8
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "2つの島の別名",
+        "items": [
+          {
+            "label": "ロシア側",
+            "value": "明日の島 (UTC+12)",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "アメリカ側",
+            "value": "昨日の島 (UTC-9)",
+            "color": "#38BDF8"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "big",
+          "name": "ロシア領（明日島）",
+          "sub": "UTC +12",
+          "lng": -169.07,
+          "lat": 65.78,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "little",
+          "name": "アメリカ領（昨日島）",
+          "sub": "UTC -9",
+          "lng": -168.95,
+          "lat": 65.76,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "西側がロシア領、東側がアメリカ領。2つの島の間はたった3.8キロなので、晴れた日は相手の島がハッキリ見えます。",
+      "caption": [
+        {
+          "text": "西が",
+          "accent": false
+        },
+        {
+          "text": "ロシア",
+          "accent": "amber"
+        },
+        {
+          "text": "・東が",
+          "accent": false
+        },
+        {
+          "text": "アメリカ",
+          "accent": "cyan"
+        },
+        {
+          "text": "\n冬は海が凍って歩いて渡れる距離！",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "3.8kmの国境海峡",
+      "cameraStart": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 8.2,
+        "pitch": 48,
+        "bearing": 8
+      },
+      "cameraEnd": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 7.4,
+        "pitch": 42,
+        "bearing": -6
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "わずか3.8kmのギャップ",
+        "subtitle": "アメリカ側からロシア側を見ると『明日』が見える",
+        "bars": [
+          {
+            "city": "2島間の時差",
+            "value": 21,
+            "statText": "21時間差（ほぼ1日！）",
+            "color": "#FF4D4F"
+          },
+          {
+            "city": "2島間の距離",
+            "value": 3.8,
+            "statText": "わずか 3.8 km",
+            "color": "#38BDF8"
+          }
+        ]
+      },
+      "pins": [],
+      "text": "さらに面白いのが時刻のズレ！この3.8キロの隙間に『国際日付変更線』が通っているため、時差はなんと21時間もあります。",
+      "caption": [
+        {
+          "text": "間に",
+          "accent": false
+        },
+        {
+          "text": "国際日付変更線",
+          "accent": "amber"
+        },
+        {
+          "text": "が通り\n3.8km先が",
+          "accent": false
+        },
+        {
+          "text": "21時間後の未来！",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "未来が見える島",
+      "cameraStart": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 7.2,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 6.4,
+        "pitch": 32,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "同じ瞬間の時計",
+        "items": [
+          {
+            "label": "アメリカ側",
+            "value": "日曜 09:00",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "ロシア側",
+            "value": "月曜 06:00",
+            "color": "#FF4D4F"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [],
+      "text": "たとえばアメリカ側が日曜日の朝9時のとき、目の前のロシア側はすでに月曜日の朝6時。文字通り『明日を眺める』ことができます。",
+      "caption": [
+        {
+          "text": "米側が",
+          "accent": false
+        },
+        {
+          "text": "日曜 朝9時",
+          "accent": "cyan"
+        },
+        {
+          "text": "のとき\n目の前の露側は",
+          "accent": false
+        },
+        {
+          "text": "月曜 朝6時！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "タイムマシンみたいな海",
+      "cameraStart": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 6.4,
+        "pitch": 34,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 5.5,
+        "pitch": 30,
+        "bearing": 5
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "ru",
+          "name": "ロシア（旧アラスカ領主）",
+          "sub": "1867年に売却",
+          "lng": -174,
+          "lat": 66,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "ak",
+          "name": "アラスカ（米国購入）",
+          "sub": "720万ドルで売買",
+          "lng": -152,
+          "lat": 64,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "ちなみに1867年、ロシアがアラスカをアメリカに売却したときに、この2つの島の間に国境線が引かれました。",
+      "caption": [
+        {
+          "text": "1867年の",
+          "accent": false
+        },
+        {
+          "text": "アラスカ売却",
+          "accent": "amber"
+        },
+        {
+          "text": "で\n2つの島の間に国境が誕生！",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "歴史が生んだ国境線",
+      "cameraStart": {
+        "center": [
+          -165,
+          64
+        ],
+        "zoom": 3.8,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -160,
+          63
+        ],
+        "zoom": 3.2,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "diomede",
+          "name": "ダイオミード諸島",
+          "sub": "距離3.8km・時差21時間",
+          "lng": -169,
+          "lat": 65.77,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "地図の端っこに描かれがちな2つの国が、実は地球儀の裏側ではお隣さんだったんですね！",
+      "caption": [
+        {
+          "text": "露米は実は",
+          "accent": false
+        },
+        {
+          "text": "3.8kmのお隣さん！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          -169,
+          65.77
+        ],
+        "zoom": 3.6,
+        "pitch": 24,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -169,
+          62
+        ],
+        "zoom": 2.3,
+        "pitch": 15,
+        "bearing": 0
+      }
+    }
+  ]
+}

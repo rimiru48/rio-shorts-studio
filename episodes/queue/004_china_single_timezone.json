@@ -1,0 +1,549 @@
+{
+  "slug": "china_single_timezone",
+  "title": "中国は東西5,000kmもあるのに時差ゼロ！？西の端は朝10時に日の出 #雑学 #地理 #世界地図",
+  "topicBadge": "時差ミステリー検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "時差",
+    "中国",
+    "世界地図",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          134.3,
+          48.36
+        ],
+        "to": [
+          75.99,
+          39.47
+        ],
+        "color": "#F59E0B",
+        "arcLiftDeg": 5,
+        "label": "東西 約5,000km（本来5つの時差帯）"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "east",
+          "name": "東端・撫遠",
+          "sub": "東経 134.3°",
+          "lng": 134.3,
+          "lat": 48.36,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "west",
+          "name": "西端・カシュガル",
+          "sub": "東経 76.0°",
+          "lng": 75.99,
+          "lat": 39.47,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "広大な中国、実はアメリカ本土と同じくらい横幅があるのに、国内の時差が『ゼロ』って知ってましたか？",
+      "caption": [
+        {
+          "text": "中国は東西",
+          "accent": false
+        },
+        {
+          "text": "約5,000km",
+          "accent": "amber"
+        },
+        {
+          "text": "なのに\n国内の時差が",
+          "accent": false
+        },
+        {
+          "text": "まさかのゼロ！？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "巨大国家のタイムゾーン",
+      "cameraStart": {
+        "center": [
+          104,
+          35.5
+        ],
+        "zoom": 2.5,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          104,
+          35.5
+        ],
+        "zoom": 3.1,
+        "pitch": 28,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "タイムゾーン数の比較",
+        "items": [
+          {
+            "label": "アメリカ本土",
+            "value": "4つの時差",
+            "color": "#34D399"
+          },
+          {
+            "label": "ロシア",
+            "value": "11の時差",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "中国",
+            "value": "たった1つ！",
+            "color": "#FF4D4F"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "beijing",
+          "name": "北京（基準）",
+          "sub": "東経 116.4° / UTC+8",
+          "lng": 116.4,
+          "lat": 39.9,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "kashgar",
+          "name": "カシュガル",
+          "sub": "東経 76.0° / 同じUTC+8",
+          "lng": 75.99,
+          "lat": 39.47,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "地球は経度15度ごとに1時間の時差が生まれます。アメリカ本土には4つの時間帯がありますが、中国は全国すべて『北京時間』1本です。",
+      "caption": [
+        {
+          "text": "本来なら",
+          "accent": false
+        },
+        {
+          "text": "約4時間の時差",
+          "accent": "amber"
+        },
+        {
+          "text": "\nなのに全国統一の\n",
+          "accent": false
+        },
+        {
+          "text": "北京時間（UTC+8）",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "経度60°のズレ",
+      "cameraStart": {
+        "center": [
+          116.4,
+          39.9
+        ],
+        "zoom": 3.4,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          95,
+          38
+        ],
+        "zoom": 3,
+        "pitch": 25,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "カシュガルの太陽時間（北京時計）",
+        "items": [
+          {
+            "label": "冬の日の出",
+            "value": "10:15頃",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "夏の日の入り",
+            "value": "22:15頃！",
+            "color": "#F59E0B"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "kashgar",
+          "name": "カシュガル（新疆）",
+          "sub": "冬は朝10時すぎに日の出",
+          "lng": 75.99,
+          "lat": 39.47,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "その結果、西の端カシュガルではとんでもない現象が起きます。真冬の日の出がなんと午前10時過ぎ！",
+      "caption": [
+        {
+          "text": "西の端カシュガルは\n真冬の日の出が\nなんと",
+          "accent": false
+        },
+        {
+          "text": "午前10時過ぎ！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "時計と太陽が約3時間ズレ",
+      "cameraStart": {
+        "center": [
+          82,
+          40
+        ],
+        "zoom": 3.6,
+        "pitch": 30,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          75.99,
+          39.47
+        ],
+        "zoom": 5.5,
+        "pitch": 40,
+        "bearing": 6
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "kashgar",
+          "name": "カシュガル",
+          "sub": "公式＝北京時間",
+          "lng": 75.99,
+          "lat": 39.47,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "urumqi",
+          "name": "ウルムチ",
+          "sub": "非公式に新疆時間(-2h)",
+          "lng": 87.6,
+          "lat": 43.8,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "夏は夜10時を過ぎても外が明るく、地元の人は朝10時出勤・夜8時退勤という生活リズムで暮らしています。",
+      "caption": [
+        {
+          "text": "夏は",
+          "accent": false
+        },
+        {
+          "text": "夜10時でも明るい！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n地元の生活も2時間後ろ倒し",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "時計に合わせた暮らし",
+      "cameraStart": {
+        "center": [
+          75.99,
+          39.47
+        ],
+        "zoom": 5.5,
+        "pitch": 40,
+        "bearing": 6
+      },
+      "cameraEnd": {
+        "center": [
+          87.6,
+          43.8
+        ],
+        "zoom": 4.3,
+        "pitch": 34,
+        "bearing": -4
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "国境1歩での時差ジャンプ",
+        "subtitle": "中国×アフガニスタン国境は世界最大級",
+        "bars": [
+          {
+            "city": "中国 ↔ アフガニスタン",
+            "value": 3.5,
+            "statText": "3時間30分差！",
+            "color": "#FF4D4F"
+          },
+          {
+            "city": "中国 ↔ インド",
+            "value": 2.5,
+            "statText": "2時間30分差",
+            "color": "#F59E0B"
+          },
+          {
+            "city": "通常の隣国時差",
+            "value": 1,
+            "statText": "1時間差",
+            "color": "#38BDF8"
+          }
+        ]
+      },
+      "pins": [
+        {
+          "id": "cn",
+          "name": "中国側",
+          "sub": "UTC +8:00",
+          "lng": 75.2,
+          "lat": 37.3,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "af",
+          "name": "アフガニスタン側",
+          "sub": "UTC +4:30",
+          "lng": 73.5,
+          "lat": 37.1,
+          "color": "#34D399"
+        }
+      ],
+      "text": "さらに衝撃なのがアフガニスタンとの国境。わずか数メートル国境を越えるだけで、時計が一気に3時間半も変わります！",
+      "caption": [
+        {
+          "text": "国境を1歩越えるだけで\n時差がなんと",
+          "accent": false
+        },
+        {
+          "text": "3時間30分",
+          "accent": "amber"
+        },
+        {
+          "text": "も\n一気にワープ！",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "世界最大の陸地時差ジャンプ",
+      "cameraStart": {
+        "center": [
+          75,
+          37.5
+        ],
+        "zoom": 4.8,
+        "pitch": 36,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          74.5,
+          37.2
+        ],
+        "zoom": 6.2,
+        "pitch": 44,
+        "bearing": 8
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "beijing",
+          "name": "北京",
+          "sub": "1949年に全国統一",
+          "lng": 116.4,
+          "lat": 39.9,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "kashgar",
+          "name": "カシュガル",
+          "sub": "北京と同じ時刻",
+          "lng": 75.99,
+          "lat": 39.47,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "もともと1949年までは中国にも5つの時差がありましたが、国家の統一感を高めるため1つにまとめられたんです。",
+      "caption": [
+        {
+          "text": "1949年までは",
+          "accent": false
+        },
+        {
+          "text": "5つの時差",
+          "accent": "cyan"
+        },
+        {
+          "text": "が\n存在していた！\n国家統一で1本化",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "なぜ1つに統一した？",
+      "cameraStart": {
+        "center": [
+          95,
+          36
+        ],
+        "zoom": 3.2,
+        "pitch": 26,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          110,
+          36
+        ],
+        "zoom": 2.9,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          134.3,
+          48.36
+        ],
+        "to": [
+          75.99,
+          39.47
+        ],
+        "color": "#38BDF8",
+        "arcLiftDeg": 5,
+        "label": "全国統一 UTC+8"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [],
+      "text": "同じ国の西と東で日の出が4時間近く違うのに時計は一緒。世界地図で見ると納得ですよね！",
+      "caption": [
+        {
+          "text": "東西5,000kmで時差ゼロ\n",
+          "accent": false
+        },
+        {
+          "text": "中国・北京時間！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          104,
+          36
+        ],
+        "zoom": 2.8,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          104,
+          35
+        ],
+        "zoom": 2.2,
+        "pitch": 14,
+        "bearing": 0
+      }
+    }
+  ]
+}

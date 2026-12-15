@@ -1,0 +1,562 @@
+{
+  "slug": "france_longest_border_brazil",
+  "title": "実はフランスの最長国境は『ブラジル』！？地図で見ると衝撃の事実 #雑学 #地理 #世界地図",
+  "topicBadge": "国境ミステリー検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "世界地図",
+    "フランス",
+    "ブラジル",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "paris",
+          "name": "フランス本土",
+          "sub": "ヨーロッパ西端",
+          "lng": 2.35,
+          "lat": 48.86,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "spain",
+          "name": "スペイン国境",
+          "sub": "約623km",
+          "lng": -0.5,
+          "lat": 42.7,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "クイズです。フランスが一番長く陸地で国境を接している国、どこだと思いますか？",
+      "caption": [
+        {
+          "text": "フランスの",
+          "accent": false
+        },
+        {
+          "text": "最長国境",
+          "accent": "amber"
+        },
+        {
+          "text": "は\nスペイン？ドイツ？\n",
+          "accent": false
+        },
+        {
+          "text": "実はまさかのあの国！",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "世界地図クイズ",
+      "cameraStart": {
+        "center": [
+          2.35,
+          46.6
+        ],
+        "zoom": 4.5,
+        "pitch": 30,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          2.35,
+          46.6
+        ],
+        "zoom": 5.3,
+        "pitch": 38,
+        "bearing": 8
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          2.35,
+          48.86
+        ],
+        "to": [
+          -52.33,
+          4.94
+        ],
+        "color": "#38BDF8",
+        "arcLiftDeg": 10,
+        "label": "パリから約7,100kmの海外県"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "guiana",
+          "name": "フランス領ギアナ",
+          "sub": "正式なフランス領土",
+          "lng": -53.1,
+          "lat": 4,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "brazil",
+          "name": "ブラジル",
+          "sub": "最長国境 730km",
+          "lng": -51.5,
+          "lat": 1.5,
+          "color": "#34D399"
+        }
+      ],
+      "text": "スペインでもドイツでもありません。正解はなんと、南アメリカのブラジルなんです！",
+      "caption": [
+        {
+          "text": "正解はなんと\n南米の",
+          "accent": false
+        },
+        {
+          "text": "ブラジル！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\n大西洋の反対側！？",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "大西洋を越えて南米へ",
+      "cameraStart": {
+        "center": [
+          -15,
+          32
+        ],
+        "zoom": 2.2,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -52.33,
+          4.94
+        ],
+        "zoom": 4.4,
+        "pitch": 32,
+        "bearing": -6
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "フランス領ギアナの驚きの事実",
+        "items": [
+          {
+            "label": "通貨",
+            "value": "ユーロ (€)",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "所属",
+            "value": "EU加盟領域",
+            "color": "#34D399"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "cayenne",
+          "name": "カイエンヌ",
+          "sub": "ギアナの県庁所在地",
+          "lng": -52.33,
+          "lat": 4.94,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "oyapock",
+          "name": "ブラジル国境",
+          "sub": "オヤポック川 730km",
+          "lng": -51.8,
+          "lat": 3.8,
+          "color": "#34D399"
+        }
+      ],
+      "text": "南米の北東にあるフランス領ギアナは、植民地ではなくパリとまったく同じ『フランスの正式な県』扱いなんです。",
+      "caption": [
+        {
+          "text": "フランス領ギアナは\n",
+          "accent": false
+        },
+        {
+          "text": "正式なフランス本土扱い",
+          "accent": "cyan"
+        },
+        {
+          "text": "\n通貨もユーロ！",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "南米にあるEU＆ユーロ圏",
+      "cameraStart": {
+        "center": [
+          -53.1,
+          4
+        ],
+        "zoom": 4.6,
+        "pitch": 35,
+        "bearing": -6
+      },
+      "cameraEnd": {
+        "center": [
+          -52.8,
+          3.6
+        ],
+        "zoom": 6.2,
+        "pitch": 45,
+        "bearing": 6
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          2.35,
+          48.86
+        ],
+        "to": [
+          -52.33,
+          4.94
+        ],
+        "color": "#34D399",
+        "arcLiftDeg": 8,
+        "label": ""
+      },
+      "metricCard": null,
+      "chart": {
+        "title": "フランスの陸地国境ランキング",
+        "subtitle": "ヨーロッパの隣国を抑えて南米ブラジルが1位",
+        "bars": [
+          {
+            "city": "1位 ブラジル（南米）",
+            "value": 730,
+            "statText": "730 km",
+            "color": "#34D399"
+          },
+          {
+            "city": "2位 スペイン",
+            "value": 623,
+            "statText": "623 km",
+            "color": "#F59E0B"
+          },
+          {
+            "city": "3位 ベルギー",
+            "value": 620,
+            "statText": "620 km",
+            "color": "#38BDF8"
+          }
+        ]
+      },
+      "pins": [],
+      "text": "国境の長さを比べると一目瞭然。スペインは623キロ、ベルギーは620キロなのに対し、ブラジルは730キロで堂々の1位です。",
+      "caption": [
+        {
+          "text": "ブラジル国境が",
+          "accent": false
+        },
+        {
+          "text": "730kmで1位！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\nスペインより100km以上長い",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "フランス国境ランキング",
+      "cameraStart": {
+        "center": [
+          -30,
+          22
+        ],
+        "zoom": 1.9,
+        "pitch": 12,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -25,
+          26
+        ],
+        "zoom": 2.1,
+        "pitch": 16,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": {
+        "lat": 5.23,
+        "startLng": -62,
+        "endLng": -44,
+        "label": "北緯 5.2° 赤道すぐそば"
+      },
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "kourou",
+          "name": "ギアナ宇宙センター",
+          "sub": "アリアンロケット発射場",
+          "lng": -52.77,
+          "lat": 5.23,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "しかもここにはヨーロッパ宇宙機関のロケット発射場、ギアナ宇宙センターがあります。",
+      "caption": [
+        {
+          "text": "実はここ、欧州の\n",
+          "accent": false
+        },
+        {
+          "text": "ロケット発射基地！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n赤道近くで打ち上げ有利",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "赤道直下の宇宙港",
+      "cameraStart": {
+        "center": [
+          -52.77,
+          5.23
+        ],
+        "zoom": 6.2,
+        "pitch": 44,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -52.77,
+          5.23
+        ],
+        "zoom": 7.4,
+        "pitch": 50,
+        "bearing": 15
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": {
+        "lat": 0,
+        "startLng": -75,
+        "endLng": -30,
+        "label": "赤道（自転速度 約1,670km/h）"
+      },
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "ギアナ宇宙センターの強み",
+        "items": [
+          {
+            "label": "緯度",
+            "value": "北緯5.2°で高効率",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "東側",
+            "value": "広大な大西洋",
+            "color": "#38BDF8"
+          }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "kourou",
+          "name": "クールー発射場",
+          "sub": "東が大西洋で安全",
+          "lng": -52.77,
+          "lat": 5.23,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "赤道に近いほど地球の自転スピードを借りられるため、フランスにとって超重要な宇宙の拠点になっているんです。",
+      "caption": [
+        {
+          "text": "地球の",
+          "accent": false
+        },
+        {
+          "text": "自転スピード",
+          "accent": "amber"
+        },
+        {
+          "text": "を活かせる\nヨーロッパ最強の",
+          "accent": false
+        },
+        {
+          "text": "宇宙拠点！",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "なぜ赤道が有利？",
+      "cameraStart": {
+        "center": [
+          -52.77,
+          5.23
+        ],
+        "zoom": 4.8,
+        "pitch": 35,
+        "bearing": 10
+      },
+      "cameraEnd": {
+        "center": [
+          -45,
+          12
+        ],
+        "zoom": 3.1,
+        "pitch": 22,
+        "bearing": 0
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          2.35,
+          48.86
+        ],
+        "to": [
+          -52.33,
+          4.94
+        ],
+        "color": "#38BDF8",
+        "arcLiftDeg": 10,
+        "label": "フランス本土 ↔ 南米フランス領"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "paris",
+          "name": "フランス",
+          "sub": "パリ",
+          "lng": 2.35,
+          "lat": 48.86,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "brazil",
+          "name": "ブラジル国境",
+          "sub": "最長 730km",
+          "lng": -52.33,
+          "lat": 4.94,
+          "color": "#34D399"
+        }
+      ],
+      "text": "ヨーロッパの国の最長国境がアマゾン川流域にあるなんて不思議ですよね。世界地図って奥が深いです！",
+      "caption": [
+        {
+          "text": "フランスの最長国境は\n",
+          "accent": false
+        },
+        {
+          "text": "南米ブラジル 730km！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\nあなたは知ってた？",
+          "accent": "cyan"
+        }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": {
+        "center": [
+          -30,
+          24
+        ],
+        "zoom": 2.2,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -22,
+          28
+        ],
+        "zoom": 1.9,
+        "pitch": 14,
+        "bearing": 0
+      }
+    }
+  ]
+}
