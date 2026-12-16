@@ -2,12 +2,25 @@ name: Daily Synced Map Shorts -> Google Drive Queue
 
 on:
   schedule:
-    # 毎日 09:17 / 15:17 / 20:17 JST (= 00:17 / 06:17 / 11:17 UTC) の1日3本を自動生成（混雑する :00 を回避）
-    - cron: "17 0,6,11 * * *"
+    # 毎日 5本（地図雑学 3本: 08:17/15:17/21:17 JST + 3Dもしも 2本: 12:17/18:17 JST）
+    - cron: "17 23 * * *"
+    - cron: "17 3 * * *"
+    - cron: "17 6 * * *"
+    - cron: "17 9 * * *"
+    - cron: "17 12 * * *"
   workflow_dispatch:
     inputs:
+      kind:
+        description: "動画タイプ指定（auto/map/moshimo）"
+        type: choice
+        options:
+          - auto
+          - map
+          - moshimo
+        required: false
+        default: "auto"
       topic:
-        description: "任意テーマ指定（空欄ならGeminiが重複なしで自動選定）"
+        description: "任意テーマ指定（空欄なら重複なしで自動選定）"
         required: false
         default: ""
       episode_file:
@@ -63,6 +76,16 @@ jobs:
             EP_PATH="${{ github.event.inputs.episode_file }}"
             echo "Using specified episode: $EP_PATH"
           else
+            INPUT_KIND="${{ github.event.inputs.kind }}"
+            if [ "$INPUT_KIND" = "map" ] || [ "$INPUT_KIND" = "moshimo" ]; then
+              TARGET_KIND="$INPUT_KIND"
+            elif [ "${{ github.event.schedule }}" = "17 3 * * *" ] || [ "${{ github.event.schedule }}" = "17 9 * * *" ]; then
+              TARGET_KIND="moshimo"
+            else
+              TARGET_KIND="map"
+            fi
+            export TARGET_KIND
+            echo "Target video kind: $TARGET_KIND"
             node scripts/generate_episode.mjs
             EP_PATH="$(cat build/latest_episode.txt)"
           fi

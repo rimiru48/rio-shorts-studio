@@ -1,0 +1,138 @@
+{
+  "renderer": "moshimo",
+  "simMode": "gravity_heavy",
+  "slug": "moshimo_gravity_heavy",
+  "title": "もしも地球の重力が10秒ごとに2倍になったら？16Gの世界が過酷すぎた #もしも #3D #雑学",
+  "topicBadge": "3Dもしもシミュレーション",
+  "topTitle": [
+    { "text": "もしも地球の ", "accent": false },
+    { "text": "重力", "accent": "amber" },
+    { "text": " が\n10秒ごとに2倍になったら？", "accent": false }
+  ],
+  "timerLabel": "重力増加スタート",
+  "tags": ["もしも", "3D", "重力", "科学", "雑学", "Shorts"],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "もしも地球の重力が10秒ごとに2倍になっていったら、人間は何Gまで歩けるのでしょうか？",
+      "caption": [{ "text": "地球の重力が ", "accent": false }, { "text": "10秒ごとに2倍", "accent": "amber" }],
+      "subCaption": "街の人々は\n何Gまで歩いていられる？",
+      "sectionLabel": "スタート 1.0G",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "重力", "num": 1.0, "unit": "G", "decimals": 1, "color": "#38bdf8" },
+      "cameraStart": { "pos": [5, 11, 24], "lookAt": [0, 2.5, -4] },
+      "cameraEnd": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "まずは2G！体重60キロの人なら120キロ分になり、同じ60キロの友達をおんぶしている状態です。",
+      "caption": [{ "text": "2.0G：", "accent": "amber" }, { "text": "体重が2倍に！", "accent": false }],
+      "subCaption": "自分と同じ重さの荷物を\n背負って歩く感覚",
+      "sectionLabel": "負荷開始 2.0G",
+      "speedBadge": "▶▶ ×3",
+      "intensity": 0.25,
+      "metric": { "label": "重力", "num": 2.0, "unit": "G", "decimals": 1, "color": "#fbbf24" },
+      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] },
+      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "続いて4G！ジェットコースターの最大負荷レベルで、腕を上げるだけでもかなりキツくなります。",
+      "caption": [{ "text": "4.0G突破！", "accent": "red" }, { "text": " 絶叫マシン級", "accent": false }],
+      "subCaption": "脚も腕も鉛のように重くなり\n立っているのがやっと",
+      "sectionLabel": "重圧 4.0G",
+      "speedBadge": "▶▶ ×6",
+      "intensity": 0.52,
+      "metric": { "label": "重力", "num": 4.0, "unit": "G", "decimals": 1, "color": "#f97316" },
+      "cameraStart": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] },
+      "cameraEnd": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "そして8G！戦闘機パイロットが特殊スーツで耐える限界域で、普通の人は意識を保つだけで精一杯です。",
+      "caption": [{ "text": "8.0G到達！", "accent": "red" }, { "text": " 戦闘機の限界域", "accent": false }],
+      "subCaption": "心臓から脳へ血を送れず\n立って歩くことは不可能",
+      "sectionLabel": "限界域 8.0G",
+      "speedBadge": "▶▶ ×10",
+      "intensity": 0.80,
+      "metric": { "label": "重力", "num": 8.0, "unit": "G", "decimals": 1, "color": "#ef4444" },
+      "cameraStart": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] },
+      "cameraEnd": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "ついに16G！体重が約1トン相当まで増え、建物や車にも巨大な負担がかかる過酷な世界です。",
+      "caption": [{ "text": "16.0Gの極限！", "accent": "red" }, { "text": " 体重約1トン", "accent": false }],
+      "subCaption": "指1本動かすことも困難な\n超高重力ワールド",
+      "sectionLabel": "極限 16.0G",
+      "speedBadge": "▶▶ ×12",
+      "intensity": 0.98,
+      "metric": { "label": "重力", "num": 16.0, "unit": "G", "decimals": 1, "color": "#ff4d4f" },
+      "cameraStart": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] },
+      "cameraEnd": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "さあ、ここで重力を一気に軽くしましょう！まるで羽が生えたみたいに体がスッと軽くなります。",
+      "caption": [{ "text": "重力を解除！", "accent": "cyan" }, { "text": " 一気に軽く", "accent": false }],
+      "subCaption": "重圧から解放されて\n体がスッと起き上がる",
+      "sectionLabel": "重力軽減中",
+      "speedBadge": "▶▶ ×2",
+      "intensity": 0.30,
+      "metric": { "label": "重力", "num": 3.0, "unit": "G", "decimals": 1, "color": "#38bdf8" },
+      "cameraStart": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] },
+      "cameraEnd": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "1.0Gに完全復帰！地球の重力1Gが、実は人間にとって完璧なバランスなんですね。",
+      "caption": [{ "text": "1.0Gに復帰！", "accent": "emerald" }],
+      "subCaption": "地球の1.0Gは\n人間にとって絶妙なバランス！",
+      "sectionLabel": "1.0Gでひと安心",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "重力", "num": 1.0, "unit": "G", "decimals": 1, "color": "#34d399" },
+      "cameraStart": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] },
+      "cameraEnd": { "pos": [6, 13, 24], "lookAt": [0, 2.2, -3] }
+    }
+  ]
+}

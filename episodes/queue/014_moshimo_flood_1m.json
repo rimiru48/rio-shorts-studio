@@ -1,0 +1,138 @@
+{
+  "renderer": "moshimo",
+  "simMode": "flood",
+  "slug": "moshimo_flood_1m",
+  "title": "もしも街の水位が10秒ごとに1mずつ上がったら？6m沈む街のリアル #もしも #3D #雑学",
+  "topicBadge": "3Dもしもシミュレーション",
+  "topTitle": [
+    { "text": "もしも街の ", "accent": false },
+    { "text": "水位", "accent": "cyan" },
+    { "text": " が\n10秒ごとに＋1mしたら？", "accent": false }
+  ],
+  "timerLabel": "浸水スタート",
+  "tags": ["もしも", "3D", "防災", "雑学", "シミュレーション", "Shorts"],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "もしも街の水位が10秒ごとに1メートルずつ上がっていったら、どこから動けなくなるでしょうか？",
+      "caption": [{ "text": "街の水位が ", "accent": false }, { "text": "＋1mずつ", "accent": "cyan" }, { "text": " 上昇", "accent": false }],
+      "subCaption": "街はどのタイミングで\n動けなくなってしまう？",
+      "sectionLabel": "スタート 0.0m",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "水位", "num": 0.0, "unit": "m", "decimals": 1, "color": "#38bdf8" },
+      "cameraStart": { "pos": [5, 11, 24], "lookAt": [0, 2.5, -4] },
+      "cameraEnd": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "まずは水深0.7メートル！実は人間の膝から腰の高さでも、水圧で車のドアが開かなくなります。",
+      "caption": [{ "text": "0.7m：", "accent": "cyan" }, { "text": "車のドアが開かない！", "accent": false }],
+      "subCaption": "わずか膝上の深さでも\n歩くのも運転も危険ライン",
+      "sectionLabel": "危険開始 0.7m",
+      "speedBadge": "▶▶ ×3",
+      "intensity": 0.18,
+      "metric": { "label": "水位", "num": 0.7, "unit": "m", "decimals": 1, "color": "#38bdf8" },
+      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] },
+      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "続いて水深2.0メートル突破！普通の車や1階の天井付近まで水に沈んでしまいました。",
+      "caption": [{ "text": "2.0m突破！", "accent": "amber" }, { "text": " 車が完全に水没", "accent": false }],
+      "subCaption": "地下や1階は危険になり\n2階以上への避難が必須",
+      "sectionLabel": "1階水没 2.0m",
+      "speedBadge": "▶▶ ×6",
+      "intensity": 0.42,
+      "metric": { "label": "水位", "num": 2.0, "unit": "m", "decimals": 1, "color": "#fbbf24" },
+      "cameraStart": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] },
+      "cameraEnd": { "pos": [-11, 8, 16], "lookAt": [0, 3.0, 0] }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "さらに4.0メートル！ビルの2階近くまで水面が上がり、街の道路が川のように変わっています。",
+      "caption": [{ "text": "4.0m到達！", "accent": "red" }, { "text": " 2階近くまで水", "accent": false }],
+      "subCaption": "交差点も車道もすべて\n巨大な水路に変化",
+      "sectionLabel": "2階到達 4.0m",
+      "speedBadge": "▶▶ ×10",
+      "intensity": 0.70,
+      "metric": { "label": "水位", "num": 4.0, "unit": "m", "decimals": 1, "color": "#f97316" },
+      "cameraStart": { "pos": [-11, 8, 16], "lookAt": [0, 3.0, 0] },
+      "cameraEnd": { "pos": [-12, 13, -14], "lookAt": [0, 4.5, 0] }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "ついに水深6.0メートル！ビルの3階付近まで達し、高い建物の上階でなければ身を守れません。",
+      "caption": [{ "text": "6.0mの極限！", "accent": "red" }, { "text": " 3階レベルへ", "accent": false }],
+      "subCaption": "早めの垂直避難が\n命を守る最大のカギ",
+      "sectionLabel": "極限 6.0m",
+      "speedBadge": "▶▶ ×12",
+      "intensity": 0.95,
+      "metric": { "label": "水位", "num": 6.0, "unit": "m", "decimals": 1, "color": "#ff4d4f" },
+      "cameraStart": { "pos": [-12, 13, -14], "lookAt": [0, 4.5, 0] },
+      "cameraEnd": { "pos": [7, 19, -20], "lookAt": [0, 5.0, 0] }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "ここから一気に排水スタート！水位は0.5メートルでも足元が見えず危険なので、早めの避難が大切ですね。",
+      "caption": [{ "text": "一気に排水開始！", "accent": "cyan" }],
+      "subCaption": "ハザードマップで避難場所を\n普段から確認しておこう",
+      "sectionLabel": "排水スタート",
+      "speedBadge": "▶▶ ×3",
+      "intensity": 0.30,
+      "metric": { "label": "水位", "num": 1.8, "unit": "m", "decimals": 1, "color": "#38bdf8" },
+      "cameraStart": { "pos": [7, 19, -20], "lookAt": [0, 5.0, 0] },
+      "cameraEnd": { "pos": [11, 8.5, 16], "lookAt": [0, 2.5, 0] }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "水位0メートルにリセット！乾いた道路が戻ってきて、いつもの街でひと安心です。",
+      "caption": [{ "text": "0.0mにリセット！", "accent": "emerald" }],
+      "subCaption": "乾いた街が戻ってひと安心\n水は甘く見ないのが鉄則！",
+      "sectionLabel": "0.0mでひと安心",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "水位", "num": 0.0, "unit": "m", "decimals": 1, "color": "#34d399" },
+      "cameraStart": { "pos": [11, 8.5, 16], "lookAt": [0, 2.5, 0] },
+      "cameraEnd": { "pos": [6, 13, 24], "lookAt": [0, 2.2, -3] }
+    }
+  ]
+}

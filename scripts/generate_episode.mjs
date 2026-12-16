@@ -207,6 +207,122 @@ function validateAndNormalize(raw, slugFallback) {
   };
 }
 
+function validateAndNormalizeMoshimo(raw, slugFallback) {
+  if (!raw || !Array.isArray(raw.beats) || raw.beats.length < 5 || raw.beats.length > 9) {
+    throw new Error(`Invalid Moshimo beat count: ${raw?.beats?.length}`);
+  }
+
+  const validModes = new Set(["heat", "gravity_drop", "gravity_heavy", "wind", "flood", "speed"]);
+  const simMode = validModes.has(raw.simMode) ? raw.simMode : "heat";
+  const slug = String(raw.slug || slugFallback)
+    .toLowerCase()
+    .replace(/[^a-z0-9_]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .slice(0, 40) || `moshimo_${simMode}`;
+
+  const id = `${nowJstStamp()}_${slug}`;
+  const validAccents = new Set(["amber", "red", "cyan", "emerald", false]);
+
+  const sanitizeMoshimoCam = (cam, fallbackPos = [10, 8, 18]) => ({
+    pos: Array.isArray(cam?.pos) && cam.pos.length === 3
+      ? [clamp(cam.pos[0], -28, 28, fallbackPos[0]), clamp(cam.pos[1], 4, 30, fallbackPos[1]), clamp(cam.pos[2], -28, 28, fallbackPos[2])]
+      : fallbackPos,
+    lookAt: Array.isArray(cam?.lookAt) && cam.lookAt.length === 3
+      ? [clamp(cam.lookAt[0], -10, 10, 0), clamp(cam.lookAt[1], 1, 14, 2.5), clamp(cam.lookAt[2], -10, 10, 0)]
+      : [0, 2.5, 0]
+  });
+
+  const beats = raw.beats.map((b, idx) => {
+    const speaker = idx % 2 === 0 ? "host" : "partner";
+    const text = String(b.text || "").trim();
+    if (text.length < 12) throw new Error(`Moshimo beat ${idx + 1} text too short`);
+
+    const caption = Array.isArray(b.caption) && b.caption.length > 0
+      ? b.caption.map((c) => ({
+          text: String(c.text || ""),
+          accent: validAccents.has(c.accent) ? c.accent : false
+        }))
+      : [{ text: text.slice(0, 22), accent: false }];
+
+    const metric = {
+      label: String(b.metric?.label || "レベル").slice(0, 10),
+      num: Number.isFinite(Number(b.metric?.num)) ? Number(b.metric.num) : idx * 10,
+      unit: String(b.metric?.unit || "").slice(0, 8),
+      decimals: clamp(b.metric?.decimals ?? 0, 0, 2, 0),
+      color: /^#[0-9a-fA-F]{6}$/.test(b.metric?.color || "") ? b.metric.color : "#fbbf24"
+    };
+
+    return {
+      id: `b${String(idx + 1).padStart(2, "0")}`,
+      speaker,
+      text,
+      caption,
+      subCaption: String(b.subCaption || "").slice(0, 44),
+      sectionLabel: String(b.sectionLabel || "").slice(0, 16),
+      speedBadge: String(b.speedBadge || "▶▶ ×5").slice(0, 14),
+      intensity: clamp(b.intensity ?? idx / Math.max(1, raw.beats.length - 1), 0, 1, 0.5),
+      metric,
+      cameraStart: sanitizeMoshimoCam(b.cameraStart, [10, 8, 18]),
+      cameraEnd: sanitizeMoshimoCam(b.cameraEnd, [11, 6.5, 16])
+    };
+  });
+
+  const topTitle = Array.isArray(raw.topTitle) && raw.topTitle.length > 0
+    ? raw.topTitle.map((t) => ({
+        text: String(t.text || ""),
+        accent: validAccents.has(t.accent) ? t.accent : false
+      }))
+    : String(raw.topTitle || raw.topicBadge || "もしもシミュレーション");
+
+  const tags = Array.isArray(raw.tags) && raw.tags.length > 0
+    ? [...new Set([...raw.tags.map((t) => String(t).replace(/^#/, "")), "もしも", "3D", "雑学", "Shorts"])].slice(0, 10)
+    : ["もしも", "3D", "雑学", "シミュレーション", "Shorts"];
+
+  return {
+    id,
+    renderer: "moshimo",
+    simMode,
+    slug,
+    title: String(raw.title || "もしも〇〇になったら？3Dシミュレーション #もしも #3D #雑学").slice(0, 95),
+    topicBadge: String(raw.topicBadge || "3Dもしもシミュレーション").slice(0, 14),
+    topTitle,
+    timerLabel: String(raw.timerLabel || "シミュレーション経過").slice(0, 16),
+    tags,
+    tts: {
+      provider: "auto",
+      speakers: {
+        host: {
+          voicevoxSpeakerId: 8,
+          voicevoxName: "VOICEVOX:春日部つむぎ",
+          edgeVoice: "ja-JP-NanamiNeural",
+          edgeRate: "+16%",
+          edgePitch: "+2Hz",
+          label: "シミュレーション"
+        },
+        partner: {
+          voicevoxSpeakerId: 3,
+          voicevoxName: "VOICEVOX:ずんだもん",
+          edgeVoice: "ja-JP-KeitaNeural",
+          edgeRate: "+14%",
+          edgePitch: "+0Hz",
+          label: "解説"
+        }
+      },
+      pauseBetweenBeatsSec: 0.14
+    },
+    video: { width: 1080, height: 1920, fps: 30 },
+    licenses: [
+      {
+        asset: "Three.js Procedural Low-Poly 3D City (Original Code)",
+        url: "https://threejs.org",
+        license: "MIT",
+        attribution: "3D Engine: Three.js (MIT)"
+      }
+    ],
+    beats
+  };
+}
+
 const DEFAULT_ROOT_FOLDER_ID = "1nIpGZYSewUnoGtOUpuvJZlu85GJRdmQq"; // YouTubeKids_自動投稿
 
 async function getDriveAccessToken() {
@@ -272,7 +388,7 @@ async function moveDriveFile(accessToken, fileId, fromFolderId, toFolderId) {
   }
 }
 
-async function popEpisodeFromDriveQueue() {
+async function popEpisodeFromDriveQueue(targetKind = "auto") {
   const accessToken = await getDriveAccessToken();
   if (!accessToken) return null;
 
@@ -302,8 +418,14 @@ async function popEpisodeFromDriveQueue() {
       // Strip optional markdown code fences if Web Gemini wrapped JSON in ```json ... ```
       rawText = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
       const raw = JSON.parse(rawText);
+      const isMoshimo = raw.renderer === "moshimo";
+      if (targetKind === "moshimo" && !isMoshimo) continue;
+      if (targetKind === "map" && isMoshimo) continue;
+
       const slugFallback = f.name.replace(/\.json$/i, "").replace(/^\d+_/, "");
-      const episode = validateAndNormalize(raw, slugFallback);
+      const episode = isMoshimo
+        ? validateAndNormalizeMoshimo(raw, slugFallback)
+        : validateAndNormalize(raw, slugFallback);
       await moveDriveFile(accessToken, f.id, queueFolderId, doneFolderId);
       console.log(`[DriveQueue] Loaded & archived ${f.name} -> 台本済み`);
       return { episode, sourceName: f.name };
@@ -369,6 +491,7 @@ async function callGemini(prompt, apiKey, model) {
 
 async function main() {
   const customTopic = (process.env.TOPIC || process.argv[2] || "").trim();
+  const targetKind = (process.env.TARGET_KIND || "auto").toLowerCase();
   const historyPath = path.join(STUDIO_ROOT, "episodes", "history.json");
   const history = fs.existsSync(historyPath)
     ? JSON.parse(fs.readFileSync(historyPath, "utf8"))
@@ -377,7 +500,7 @@ async function main() {
   // Priority 0: Pop pre-researched JSON script dropped by daily Web Gemini into Google Drive「台本キュー」
   if (!customTopic) {
     try {
-      const driveResult = await popEpisodeFromDriveQueue();
+      const driveResult = await popEpisodeFromDriveQueue(targetKind);
       if (driveResult?.episode) {
         const episode = driveResult.episode;
         const genDir = path.join(STUDIO_ROOT, "episodes", "generated");
@@ -390,6 +513,7 @@ async function main() {
           slug: episode.id.replace(/^\d{8}_\d{2}_/, ""),
           title: episode.title,
           topicBadge: episode.topicBadge,
+          kind: episode.renderer === "moshimo" ? "moshimo" : "map",
           source: "gdrive-gemini",
           driveFileName: driveResult.sourceName,
           generatedAt: new Date().toISOString()
@@ -409,13 +533,23 @@ async function main() {
     }
   }
 
-  // Priority 1: Use pre-built verified episodes from episodes/queue/ (zero API cost, Neon-High quality!)
+  // Priority 1: Use pre-built verified episodes from episodes/queue/ matching targetKind
   const queueDir = path.join(STUDIO_ROOT, "episodes", "queue");
   if (!customTopic && fs.existsSync(queueDir)) {
     const queuedFiles = fs
       .readdirSync(queueDir)
       .filter((f) => f.endsWith(".json"))
-      .sort((a, b) => a.localeCompare(b));
+      .sort((a, b) => a.localeCompare(b))
+      .filter((f) => {
+        if (targetKind === "auto") return true;
+        try {
+          const preview = JSON.parse(fs.readFileSync(path.join(queueDir, f), "utf8"));
+          const isMoshimo = preview.renderer === "moshimo";
+          return targetKind === "moshimo" ? isMoshimo : !isMoshimo;
+        } catch {
+          return false;
+        }
+      });
 
     if (queuedFiles.length > 0) {
       const nextFile = queuedFiles[0];
@@ -438,6 +572,7 @@ async function main() {
         slug,
         title: raw.title,
         topicBadge: raw.topicBadge,
+        kind: raw.renderer === "moshimo" ? "moshimo" : "map",
         source: "queue",
         generatedAt: new Date().toISOString()
       });
@@ -447,7 +582,7 @@ async function main() {
       fs.mkdirSync(path.dirname(latestPath), { recursive: true });
       fs.writeFileSync(latestPath, outEpisodePath, "utf8");
 
-      console.log(`[Generate] Popped from queue (${queuedFiles.length - 1} remaining): ${outEpisodePath}`);
+      console.log(`[Generate] Popped from queue (${queuedFiles.length - 1} ${targetKind} remaining): ${outEpisodePath}`);
       console.log(`[Generate] Title: ${raw.title}`);
       return;
     }
@@ -465,7 +600,54 @@ async function main() {
   const pastTitles = history.episodes.map((e) => `- ${e.title} (${e.slug})`).join("\n") || "なし";
   const category = CATEGORIES[history.episodes.length % CATEGORIES.length];
 
-  const prompt = `あなたはYouTube Shortsで高維持率を出す「地図×データ検証型」雑学ディレクターです。
+  const isMoshimoTarget = targetKind === "moshimo";
+  const prompt = isMoshimoTarget
+    ? `あなたはInstagram/YouTube Shortsでバズる「ローポリ3Dもしもシミュレーション」動画のディレクターです。
+48人の住民と車が動く3D街並み（Three.js）上で、タイマー・数値グラフ・物理演出・枠なし2段テロップがナレーションの1文ごとに完全同期する40〜46秒の日本語ショート用JSONを1本生成してください。
+
+【今回のテーマ指定】
+${customTopic ? `指定テーマ: ${customTopic}` : "お題：街に極端な物理・環境変化が段階的に起きたらどうなるか（気温・重力低下・重重力・暴風・浸水・歩行速度のいずれかを使い、切り口の新しいネタを1つ選定）"}
+
+【すでに制作済みのネタ（絶対にかぶらせないこと）】
+${pastTitles}
+
+【厳守ルール】
+1. simMode は必ず次の6つから1つ選ぶ: "heat" | "gravity_drop" | "gravity_heavy" | "wind" | "flood" | "speed"
+2. beats は必ず 7個（b01〜b06で段階的にエスカレートし、b07で元の状態へ戻るホッとする結末にする）。
+3. カメラ位置 pos は建物（±19以上）に隠れないよう道路上空・広場範囲（x,zは-14〜14、またはyを12以上）に置く。lookAt は [0, 2..10, 0] 付近にする。
+4. intensity は 0.0〜1.0 の数値。b07は 0.0 に戻す。
+5. caption は短い大見出し（18文字以内）、subCaption は1〜2行の簡潔な補足（各行14文字以内）。
+6. accent は "amber" | "red" | "cyan" | "emerald" | false のみ。
+
+【出力JSONフォーマット】
+{
+  "renderer": "moshimo",
+  "simMode": "wind",
+  "slug": "english_snake_case_slug",
+  "title": "もしも〇〇になったら？3Dシミュレーション #もしも #3D #雑学",
+  "topicBadge": "3Dもしもシミュレーション",
+  "topTitle": [
+    { "text": "もしも ", "accent": false },
+    { "text": "強調語", "accent": "cyan" },
+    { "text": " が\\n〇〇になったら？", "accent": false }
+  ],
+  "timerLabel": "変化スタート",
+  "tags": ["もしも", "3D", "雑学", "シミュレーション", "Shorts"],
+  "beats": [
+    {
+      "text": "ナレーション文（35〜55文字）",
+      "caption": [{ "text": "大見出し", "accent": "amber" }],
+      "subCaption": "1行目\\n2行目",
+      "sectionLabel": "段階ラベル",
+      "speedBadge": "▶▶ ×5",
+      "intensity": 0.2,
+      "metric": { "label": "指標", "num": 20, "unit": "m/s", "decimals": 0, "color": "#38bdf8" },
+      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2, 0] },
+      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [0, 2, 0] }
+    }
+  ]
+}`
+    : `あなたはYouTube Shortsで高維持率を出す「地図×データ検証型」雑学ディレクターです。
 本物の3D衛星地球儀（MapLibre GL JS）上でカメラ・実座標ピン・緯度線・ルートアーク・数値カードがナレーションの1文ごとに完全同期する45〜52秒の日本語ショート動画用JSONを1本生成してください。
 
 【今回のテーマ指定】
@@ -537,9 +719,11 @@ ${pastTitles}
   for (const prov of providers) {
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
-        console.log(`[Generate] Calling ${prov.name}, attempt ${attempt}/2...`);
+        console.log(`[Generate] Calling ${prov.name} (${targetKind}), attempt ${attempt}/2...`);
         const raw = await prov.fn();
-        episode = validateAndNormalize(raw, `geo_${Date.now()}`);
+        episode = isMoshimoTarget
+          ? validateAndNormalizeMoshimo(raw, `moshimo_${Date.now()}`)
+          : validateAndNormalize(raw, `geo_${Date.now()}`);
         break;
       } catch (err) {
         lastErr = err;
@@ -562,6 +746,7 @@ ${pastTitles}
     slug: episode.id.replace(/^\d{8}_\d{2}_/, ""),
     title: episode.title,
     topicBadge: episode.topicBadge,
+    kind: episode.renderer === "moshimo" ? "moshimo" : "map",
     generatedAt: new Date().toISOString()
   });
   fs.writeFileSync(historyPath, JSON.stringify(history, null, 2), "utf8");
