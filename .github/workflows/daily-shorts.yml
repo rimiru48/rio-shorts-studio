@@ -22,6 +22,7 @@ on:
 
 permissions:
   contents: write
+  models: read
 
 jobs:
   generate-render-upload:
@@ -45,9 +46,11 @@ jobs:
       - name: Install npm dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
 
-      - name: Select or Generate Episode JSON (Gemini API)
+      - name: Select or Generate Episode JSON (Queue -> Free GitHub Models -> Gemini)
         id: ep
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_MODEL: ${{ vars.GITHUB_MODEL || 'openai/gpt-4o' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
           TOPIC: ${{ github.event.inputs.topic }}

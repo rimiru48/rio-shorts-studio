@@ -207,6 +207,36 @@ function validateAndNormalize(raw, slugFallback) {
   };
 }
 
+async function callGitHubModels(prompt, token, model) {
+  const res = await fetch("https://models.github.ai/inference/chat/completions", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      model,
+      temperature: 0.7,
+      response_format: { type: "json_object" },
+      messages: [
+        {
+          role: "system",
+          content: "You are a precise Japanese YouTube Shorts geography & world-data director. Output ONLY valid JSON matching the requested schema."
+        },
+        { role: "user", content: prompt }
+      ]
+    })
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`GitHub Models (${model}) HTTP ${res.status}: ${body.slice(0, 400)}`);
+  }
+  const data = await res.json();
+  const text = data?.choices?.[0]?.message?.content;
+  if (!text) throw new Error(`Empty GitHub Models (${model}) response`);
+  return JSON.parse(text);
+}
+
 async function callGemini(prompt, apiKey, model) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const res = await fetch(endpoint, {
@@ -281,12 +311,14 @@ async function main() {
     }
   }
 
-  // Priority 2: Generate dynamically with Gemini API when queue is empty (or custom TOPIC is passed)
+  // Priority 2: Generate dynamically with FREE GitHub Models (built-in GITHUB_TOKEN) or Gemini API fallback
+  const ghToken = process.env.GITHUB_TOKEN;
   const apiKey = process.env.GEMINI_API_KEY;
-  if (!apiKey) {
-    throw new Error("Queue is empty and GEMINI_API_KEY environment variable is not set.");
+  if (!ghToken && !apiKey) {
+    throw new Error("Queue is empty and neither GITHUB_TOKEN nor GEMINI_API_KEY is set.");
   }
-  const model = process.env.GEMINI_MODEL || "gemini-2.5-flash";
+  const ghModel = process.env.GITHUB_MODEL || "openai/gpt-4o";
+  const geminiModel = process.env.GEMINI_MODEL || "gemini-2.5-flash";
 
   const pastTitles = history.episodes.map((e) => `- ${e.title} (${e.slug})`).join("\n") || "なし";
   const category = CATEGORIES[history.episodes.length % CATEGORIES.length];
@@ -347,21 +379,35 @@ ${pastTitles}
   ]
 }`;
 
-  let episode = null;
-  let lastErr = null;
-  for (let attempt = 1; attempt <= 3; attempt++) {
-    try {
-      console.log(`[Generate] Calling Gemini (${model}), attempt ${attempt}/3...`);
-      const raw = await callGemini(prompt, apiKey, model);
-      episode = validateAndNormalize(raw, `geo_${Date.now()}`);
-      break;
-    } catch (err) {
-      lastErr = err;
-      console.warn(`[Generate] Attempt ${attempt} failed: ${err.message}`);
+  const providers = [];
+  if (ghToken) {
+    providers.push({ name: `GitHub Models (${ghModel})`, fn: () => callGitHubModels(prompt, ghToken, ghModel) });
+    if (ghModel !== "openai/gpt-4o-mini") {
+      providers.push({ name: "GitHub Models (openai/gpt-4o-mini)", fn: () => callGitHubModels(prompt, ghToken, "openai/gpt-4o-mini") });
     }
   }
+  if (apiKey) {
+    providers.push({ name: `Gemini (${geminiModel})`, fn: () => callGemini(prompt, apiKey, geminiModel) });
+  }
+
+  let episode = null;
+  let lastErr = null;
+  for (const prov of providers) {
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        console.log(`[Generate] Calling ${prov.name}, attempt ${attempt}/2...`);
+        const raw = await prov.fn();
+        episode = validateAndNormalize(raw, `geo_${Date.now()}`);
+        break;
+      } catch (err) {
+        lastErr = err;
+        console.warn(`[Generate] ${prov.name} attempt ${attempt} failed: ${err.message}`);
+      }
+    }
+    if (episode) break;
+  }
   if (!episode) {
-    throw new Error(`Failed to generate valid episode after 3 attempts: ${lastErr?.message}`);
+    throw new Error(`Failed to generate valid episode across all providers: ${lastErr?.message}`);
   }
 
   const genDir = path.join(STUDIO_ROOT, "episodes", "generated");
