@@ -207,6 +207,113 @@ function validateAndNormalize(raw, slugFallback) {
   };
 }
 
+const DEFAULT_ROOT_FOLDER_ID = "1nIpGZYSewUnoGtOUpuvJZlu85GJRdmQq"; // YouTubeKids_自動投稿
+
+async function getDriveAccessToken() {
+  const clientId = process.env.GDRIVE_CLIENT_ID;
+  const clientSecret = process.env.GDRIVE_CLIENT_SECRET;
+  const refreshToken = process.env.GDRIVE_REFRESH_TOKEN;
+  if (!clientId || !clientSecret || !refreshToken) return null;
+
+  const res = await fetch("https://oauth2.googleapis.com/token", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({
+      client_id: clientId,
+      client_secret: clientSecret,
+      refresh_token: refreshToken,
+      grant_type: "refresh_token"
+    })
+  });
+  if (!res.ok) {
+    throw new Error(`Drive OAuth2 refresh failed (${res.status}): ${await res.text()}`);
+  }
+  const data = await res.json();
+  return data.access_token || null;
+}
+
+async function findSubfolder(accessToken, parentId, name) {
+  const q = `'${parentId}' in parents and name = '${name.replace(/'/g, "\\'")}' and mimeType = 'application/vnd.google-apps.folder' and trashed = false`;
+  const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)&pageSize=5`;
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${accessToken}` } });
+  if (!res.ok) throw new Error(`Drive findSubfolder(${name}) failed (${res.status})`);
+  const data = await res.json();
+  return data.files?.[0]?.id || null;
+}
+
+async function findOrCreateSubfolder(accessToken, parentId, name) {
+  const existing = await findSubfolder(accessToken, parentId, name);
+  if (existing) return existing;
+  const res = await fetch("https://www.googleapis.com/drive/v3/files?fields=id,name", {
+    method: "POST",
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      name,
+      mimeType: "application/vnd.google-apps.folder",
+      parents: [parentId]
+    })
+  });
+  if (!res.ok) throw new Error(`Drive createSubfolder(${name}) failed (${res.status})`);
+  const data = await res.json();
+  return data.id;
+}
+
+async function moveDriveFile(accessToken, fileId, fromFolderId, toFolderId) {
+  const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?addParents=${encodeURIComponent(toFolderId)}&removeParents=${encodeURIComponent(fromFolderId)}&fields=id,parents`;
+  const res = await fetch(url, {
+    method: "PATCH",
+    headers: { Authorization: `Bearer ${accessToken}` }
+  });
+  if (!res.ok) {
+    console.warn(`[DriveQueue] Failed to move processed file ${fileId} (${res.status}): ${await res.text()}`);
+  }
+}
+
+async function popEpisodeFromDriveQueue() {
+  const accessToken = await getDriveAccessToken();
+  if (!accessToken) return null;
+
+  const rootFolderId = process.env.GDRIVE_ROOT_FOLDER_ID || DEFAULT_ROOT_FOLDER_ID;
+  const queueFolderId = await findSubfolder(accessToken, rootFolderId, "台本キュー");
+  if (!queueFolderId) return null;
+
+  const q = `'${queueFolderId}' in parents and trashed = false and mimeType != 'application/vnd.google-apps.folder'`;
+  const listUrl = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&orderBy=createdTime%20asc&fields=files(id,name,createdTime)&pageSize=20`;
+  const listRes = await fetch(listUrl, { headers: { Authorization: `Bearer ${accessToken}` } });
+  if (!listRes.ok) throw new Error(`Drive list 台本キュー failed (${listRes.status})`);
+  const listData = await listRes.json();
+  const jsonFiles = (listData.files || []).filter((f) => f.name.toLowerCase().endsWith(".json"));
+  if (jsonFiles.length === 0) return null;
+
+  const doneFolderId = await findOrCreateSubfolder(accessToken, rootFolderId, "台本済み");
+
+  for (const f of jsonFiles) {
+    try {
+      const dlUrl = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(f.id)}?alt=media`;
+      const dlRes = await fetch(dlUrl, { headers: { Authorization: `Bearer ${accessToken}` } });
+      if (!dlRes.ok) {
+        console.warn(`[DriveQueue] Download failed for ${f.name} (${dlRes.status})`);
+        continue;
+      }
+      let rawText = await dlRes.text();
+      // Strip optional markdown code fences if Web Gemini wrapped JSON in ```json ... ```
+      rawText = rawText.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+      const raw = JSON.parse(rawText);
+      const slugFallback = f.name.replace(/\.json$/i, "").replace(/^\d+_/, "");
+      const episode = validateAndNormalize(raw, slugFallback);
+      await moveDriveFile(accessToken, f.id, queueFolderId, doneFolderId);
+      console.log(`[DriveQueue] Loaded & archived ${f.name} -> 台本済み`);
+      return { episode, sourceName: f.name };
+    } catch (err) {
+      console.warn(`[DriveQueue] Skipping malformed file ${f.name}: ${err.message}`);
+    }
+  }
+  return null;
+}
+
 async function callGitHubModels(prompt, token, model) {
   const res = await fetch("https://models.github.ai/inference/chat/completions", {
     method: "POST",
@@ -266,6 +373,41 @@ async function main() {
   const history = fs.existsSync(historyPath)
     ? JSON.parse(fs.readFileSync(historyPath, "utf8"))
     : { episodes: [] };
+
+  // Priority 0: Pop pre-researched JSON script dropped by daily Web Gemini into Google Drive「台本キュー」
+  if (!customTopic) {
+    try {
+      const driveResult = await popEpisodeFromDriveQueue();
+      if (driveResult?.episode) {
+        const episode = driveResult.episode;
+        const genDir = path.join(STUDIO_ROOT, "episodes", "generated");
+        fs.mkdirSync(genDir, { recursive: true });
+        const outEpisodePath = path.join(genDir, `${episode.id}.json`);
+        fs.writeFileSync(outEpisodePath, JSON.stringify(episode, null, 2), "utf8");
+
+        history.episodes.push({
+          id: episode.id,
+          slug: episode.id.replace(/^\d{8}_\d{2}_/, ""),
+          title: episode.title,
+          topicBadge: episode.topicBadge,
+          source: "gdrive-gemini",
+          driveFileName: driveResult.sourceName,
+          generatedAt: new Date().toISOString()
+        });
+        fs.writeFileSync(historyPath, JSON.stringify(history, null, 2), "utf8");
+
+        const latestPath = path.join(STUDIO_ROOT, "build", "latest_episode.txt");
+        fs.mkdirSync(path.dirname(latestPath), { recursive: true });
+        fs.writeFileSync(latestPath, outEpisodePath, "utf8");
+
+        console.log(`[Generate] Popped from Google Drive 台本キュー: ${outEpisodePath}`);
+        console.log(`[Generate] Title: ${episode.title}`);
+        return;
+      }
+    } catch (err) {
+      console.warn(`[DriveQueue] Unavailable, falling back to local queue/AI: ${err.message}`);
+    }
+  }
 
   // Priority 1: Use pre-built verified episodes from episodes/queue/ (zero API cost, Neon-High quality!)
   const queueDir = path.join(STUDIO_ROOT, "episodes", "queue");

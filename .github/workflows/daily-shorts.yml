@@ -46,9 +46,13 @@ jobs:
       - name: Install npm dependencies
         run: npm install --ignore-scripts --no-audit --no-fund
 
-      - name: Select or Generate Episode JSON (Queue -> Free GitHub Models -> Gemini)
+      - name: Select or Generate Episode JSON (Drive Queue -> Local Queue -> Free GitHub Models -> Gemini)
         id: ep
         env:
+          GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
+          GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
+          GDRIVE_REFRESH_TOKEN: ${{ secrets.GDRIVE_REFRESH_TOKEN }}
+          GDRIVE_ROOT_FOLDER_ID: ${{ vars.GDRIVE_ROOT_FOLDER_ID || '1nIpGZYSewUnoGtOUpuvJZlu85GJRdmQq' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_MODEL: ${{ vars.GITHUB_MODEL || 'openai/gpt-4o' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
