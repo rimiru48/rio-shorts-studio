@@ -26,6 +26,15 @@
       "source": "gdrive-gemini",
       "driveFileName": "20261216_03_mawsynram_monsoon_rain.json",
       "generatedAt": "2026-12-16T17:14:38.603Z"
+    },
+    {
+      "id": "20261217_04_moshimo_wind_100m",
+      "slug": "moshimo_wind_100m",
+      "title": "もしも風が10秒ごとに20m強くなったら？秒速100mの悲劇 #もしも #3D",
+      "topicBadge": "3D暴風サバイバル",
+      "kind": "moshimo",
+      "source": "queue",
+      "generatedAt": "2026-12-16T19:30:47.163Z"
     }
   ]
 }
