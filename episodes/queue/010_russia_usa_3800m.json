@@ -1,7 +1,7 @@
 {
   "slug": "russia_usa_3800m",
-  "title": "ロシアとアメリカは実はたった『3.8km』しか離れていない！しかも時差21時間 #雑学 #地理",
-  "topicBadge": "国境ミステリー検証",
+  "title": "ロシアとアメリカは『3.8km』しか離れてない！しかも時差21時間 #雑学 #地理",
+  "topicBadge": "実はお隣さんの2国",
   "tags": [
     "雑学",
     "地理",
@@ -64,41 +64,33 @@
       "pins": [
         {
           "id": "ru",
-          "name": "ロシア（東端）",
-          "sub": "チュクチ半島",
+          "name": "ロシア（東の端）",
+          "sub": "シベリア側",
           "lng": -170.5,
           "lat": 66,
           "color": "#FF4D4F"
         },
         {
           "id": "us",
-          "name": "アメリカ（西端）",
-          "sub": "アラスカ",
+          "name": "アメリカ（西の端）",
+          "sub": "アラスカ側",
           "lng": -167.5,
           "lat": 65.6,
           "color": "#38BDF8"
         }
       ],
-      "text": "大国アメリカとロシアって地球の反対側にあるイメージですよね？でも実は、たった3.8キロしか離れていないんです！",
+      "text": "アメリカとロシアって地球の反対側に見えますが、実はたった3.8キロしか離れてません。",
       "caption": [
         {
-          "text": "アメリカとロシアは\n実はたった",
+          "text": "米露の距離は\nたったの",
           "accent": false
         },
         {
-          "text": "3.8km",
+          "text": "3.8km！？",
           "accent": "amber"
-        },
-        {
-          "text": "の距離！\nしかも",
-          "accent": false
-        },
-        {
-          "text": "時差21時間！？",
-          "accent": "cyan"
         }
       ],
-      "sectionLabel": "意外すぎる超至近距離",
+      "sectionLabel": "えっ、お隣さん？",
       "cameraStart": {
         "center": [
           -169,
@@ -135,7 +127,7 @@
         ],
         "color": "#F59E0B",
         "arcLiftDeg": 0,
-        "label": "わずか 約3.8km！"
+        "label": "島と島の間 わずか3.8km！"
       },
       "metricCard": null,
       "chart": null,
@@ -143,7 +135,7 @@
         {
           "id": "big",
           "name": "ビッグ・ダイオミード",
-          "sub": "ロシア領",
+          "sub": "ロシアの島",
           "lng": -169.07,
           "lat": 65.78,
           "color": "#FF4D4F"
@@ -151,28 +143,24 @@
         {
           "id": "little",
           "name": "リトル・ダイオミード",
-          "sub": "アメリカ領",
+          "sub": "アメリカの島",
           "lng": -168.95,
           "lat": 65.76,
           "color": "#38BDF8"
         }
       ],
-      "text": "場所はアラスカとシベリアの間、ベーリング海峡のど真ん中に浮かぶ2つの小さな島『ダイオミード諸島』です。",
+      "text": "アラスカとロシアの間に2つ小さな島があって、晴れれば相手が肉眼で見えます。",
       "caption": [
         {
-          "text": "ベーリング海峡に浮かぶ\n",
+          "text": "向こうの島が\n",
           "accent": false
         },
         {
-          "text": "ダイオミード諸島",
+          "text": "肉眼で見える近さ！",
           "accent": "cyan"
-        },
-        {
-          "text": "\n肉眼で見える近さ！",
-          "accent": "amber"
         }
       ],
-      "sectionLabel": "海峡のど真ん中へズーム",
+      "sectionLabel": "すぐ目の前",
       "cameraStart": {
         "center": [
           -169,
@@ -200,16 +188,16 @@
       "windFlow": null,
       "routeArc": null,
       "metricCard": {
-        "title": "2つの島の別名",
+        "title": "2つの島のあだ名",
         "items": [
           {
             "label": "ロシア側",
-            "value": "明日の島 (UTC+12)",
+            "value": "明日の島",
             "color": "#FF4D4F"
           },
           {
             "label": "アメリカ側",
-            "value": "昨日の島 (UTC-9)",
+            "value": "昨日の島",
             "color": "#38BDF8"
           }
         ]
@@ -219,7 +207,7 @@
         {
           "id": "big",
           "name": "ロシア領（明日島）",
-          "sub": "UTC +12",
+          "sub": "時間が1日早い",
           "lng": -169.07,
           "lat": 65.78,
           "color": "#FF4D4F"
@@ -227,36 +215,24 @@
         {
           "id": "little",
           "name": "アメリカ領（昨日島）",
-          "sub": "UTC -9",
+          "sub": "時間が1日おそい",
           "lng": -168.95,
           "lat": 65.76,
           "color": "#38BDF8"
         }
       ],
-      "text": "西側がロシア領、東側がアメリカ領。2つの島の間はたった3.8キロなので、晴れた日は相手の島がハッキリ見えます。",
+      "text": "3.8キロといえば東京駅から渋谷くらい。冬は海が凍って歩いて渡れる距離です。",
       "caption": [
         {
-          "text": "西が",
+          "text": "冬は海が凍って\n",
           "accent": false
         },
         {
-          "text": "ロシア",
+          "text": "徒歩で渡れるレベル！",
           "accent": "amber"
-        },
-        {
-          "text": "・東が",
-          "accent": false
-        },
-        {
-          "text": "アメリカ",
-          "accent": "cyan"
-        },
-        {
-          "text": "\n冬は海が凍って歩いて渡れる距離！",
-          "accent": false
         }
       ],
-      "sectionLabel": "3.8kmの国境海峡",
+      "sectionLabel": "歩けそうな国境",
       "cameraStart": {
         "center": [
           -169,
@@ -285,17 +261,17 @@
       "routeArc": null,
       "metricCard": null,
       "chart": {
-        "title": "わずか3.8kmのギャップ",
-        "subtitle": "アメリカ側からロシア側を見ると『明日』が見える",
+        "title": "3.8kmしか離れてないのに…",
+        "subtitle": "アメリカ側からロシア側を見ると『明日』",
         "bars": [
           {
-            "city": "2島間の時差",
+            "city": "2つの島の時差",
             "value": 21,
             "statText": "21時間差（ほぼ1日！）",
             "color": "#FF4D4F"
           },
           {
-            "city": "2島間の距離",
+            "city": "2つの島の距離",
             "value": 3.8,
             "statText": "わずか 3.8 km",
             "color": "#38BDF8"
@@ -303,26 +279,18 @@
         ]
       },
       "pins": [],
-      "text": "さらに面白いのが時刻のズレ！この3.8キロの隙間に『国際日付変更線』が通っているため、時差はなんと21時間もあります。",
+      "text": "でも本当にヤバいのは時間！この3.8キロのあいだに時差が21時間もあるんです。",
       "caption": [
         {
-          "text": "間に",
+          "text": "たった3.8kmで\n時差 ",
           "accent": false
         },
         {
-          "text": "国際日付変更線",
+          "text": "21時間！？",
           "accent": "amber"
-        },
-        {
-          "text": "が通り\n3.8km先が",
-          "accent": false
-        },
-        {
-          "text": "21時間後の未来！",
-          "accent": "cyan"
         }
       ],
-      "sectionLabel": "未来が見える島",
+      "sectionLabel": "タイムワープ！？",
       "cameraStart": {
         "center": [
           -169,
@@ -366,18 +334,10 @@
       },
       "chart": null,
       "pins": [],
-      "text": "たとえばアメリカ側が日曜日の朝9時のとき、目の前のロシア側はすでに月曜日の朝6時。文字通り『明日を眺める』ことができます。",
+      "text": "日付が変わる線が間を通ってるので、こっちが日曜朝9時なら向こうは月曜朝6時！",
       "caption": [
         {
-          "text": "米側が",
-          "accent": false
-        },
-        {
-          "text": "日曜 朝9時",
-          "accent": "cyan"
-        },
-        {
-          "text": "のとき\n目の前の露側は",
+          "text": "米：日曜 朝9時\n露：",
           "accent": false
         },
         {
@@ -385,7 +345,7 @@
           "accent": "amber"
         }
       ],
-      "sectionLabel": "タイムマシンみたいな海",
+      "sectionLabel": "明日が見える島",
       "cameraStart": {
         "center": [
           -169,
@@ -417,7 +377,7 @@
       "pins": [
         {
           "id": "ru",
-          "name": "ロシア（旧アラスカ領主）",
+          "name": "ロシア（昔の持ち主）",
           "sub": "1867年に売却",
           "lng": -174,
           "lat": 66,
@@ -426,28 +386,24 @@
         {
           "id": "ak",
           "name": "アラスカ（米国購入）",
-          "sub": "720万ドルで売買",
+          "sub": "約720万ドルで買収",
           "lng": -152,
           "lat": 64,
           "color": "#38BDF8"
         }
       ],
-      "text": "ちなみに1867年、ロシアがアラスカをアメリカに売却したときに、この2つの島の間に国境線が引かれました。",
+      "text": "昔ロシアがアメリカへアラスカを売った1867年に、この島の間が国境になりました。",
       "caption": [
         {
-          "text": "1867年の",
+          "text": "アラスカ売却で\n",
           "accent": false
         },
         {
-          "text": "アラスカ売却",
-          "accent": "amber"
-        },
-        {
-          "text": "で\n2つの島の間に国境が誕生！",
-          "accent": false
+          "text": "奇跡の国境が誕生！",
+          "accent": "cyan"
         }
       ],
-      "sectionLabel": "歴史が生んだ国境線",
+      "sectionLabel": "歴史の裏話",
       "cameraStart": {
         "center": [
           -165,
@@ -486,19 +442,15 @@
           "color": "#F59E0B"
         }
       ],
-      "text": "地図の端っこに描かれがちな2つの国が、実は地球儀の裏側ではお隣さんだったんですね！",
+      "text": "目の前の島を見るだけで『明日』が見えるって面白いですよね。あなたは知ってた？",
       "caption": [
         {
-          "text": "露米は実は",
+          "text": "3.8km先が明日！\n",
           "accent": false
         },
         {
-          "text": "3.8kmのお隣さん！",
+          "text": "あなたは知ってた？",
           "accent": "amber"
-        },
-        {
-          "text": "\nあなたは知ってた？",
-          "accent": "cyan"
         }
       ],
       "sectionLabel": "まとめ",

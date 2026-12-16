@@ -81,7 +81,7 @@ jobs:
             INPUT_KIND="${{ github.event.inputs.kind }}"
             if [ "$INPUT_KIND" = "map" ] || [ "$INPUT_KIND" = "moshimo" ]; then
               TARGET_KIND="$INPUT_KIND"
-            elif [ "${{ vars.MOSHIMO_ENABLED || 'false' }}" = "true" ] && { [ "${{ github.event.schedule }}" = "17 3 * * *" ] || [ "${{ github.event.schedule }}" = "17 9 * * *" ]; }; then
+            elif [ "${{ github.event.schedule }}" = "17 3 * * *" ] || [ "${{ github.event.schedule }}" = "17 9 * * *" ]; then
               TARGET_KIND="moshimo"
             else
               TARGET_KIND="map"

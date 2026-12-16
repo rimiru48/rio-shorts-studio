@@ -1,7 +1,7 @@
 {
   "slug": "south_america_east",
-  "title": "地図の錯覚！南アメリカ大陸は実は北アメリカよりはるかに『東』にある #雑学 #地理 #世界地図",
-  "topicBadge": "世界地図の錯覚検証",
+  "title": "南米は北米の『真下』じゃない！地図が脳をだます錯覚 #雑学 #地理",
+  "topicBadge": "9割がだまされる地図",
   "tags": [
     "雑学",
     "地理",
@@ -79,26 +79,18 @@
           "color": "#34D399"
         }
       ],
-      "text": "頭の中で世界地図を思い浮かべてみてください。南アメリカ大陸って、北アメリカの真下にあると思ってませんか？",
+      "text": "南アメリカって、北アメリカの真下にあると思ってませんか？それ錯覚です。",
       "caption": [
         {
-          "text": "南アメリカは北アメリカの\n",
+          "text": "南米は北米の真下？\n実は",
           "accent": false
         },
         {
-          "text": "真下にあると思ってない？",
+          "text": "大ウソ！",
           "accent": "amber"
-        },
-        {
-          "text": "\n実は",
-          "accent": false
-        },
-        {
-          "text": "大錯覚！",
-          "accent": "cyan"
         }
       ],
-      "sectionLabel": "脳内地図のワナ",
+      "sectionLabel": "脳のカン違い",
       "cameraStart": {
         "center": [
           -85,
@@ -135,7 +127,7 @@
         ],
         "color": "#FF4D4F",
         "arcLiftDeg": 0,
-        "label": "ほぼ真南のライン（西経74〜77°）"
+        "label": "NYのほぼ真南のライン"
       },
       "metricCard": null,
       "chart": null,
@@ -143,7 +135,7 @@
         {
           "id": "ny",
           "name": "ニューヨーク",
-          "sub": "西経 74.0°",
+          "sub": "アメリカ東海岸",
           "lng": -74.01,
           "lat": 40.71,
           "color": "#38BDF8"
@@ -151,24 +143,24 @@
         {
           "id": "lima",
           "name": "リマ（ペルー）",
-          "sub": "西経 77.0°",
+          "sub": "ほぼ同じ縦ライン",
           "lng": -77.04,
           "lat": -12.05,
           "color": "#FF4D4F"
         }
       ],
-      "text": "実際に地球儀で縦の線を引いてみるとびっくり！アメリカの東海岸・ニューヨークの真南に、南米の西の端が来ます。",
+      "text": "地球儀で線をまっすぐ下へ引くと、ニューヨークの真下が南米の西の端なんです。",
       "caption": [
         {
-          "text": "NY（西経74°）の真南が\nなんと",
+          "text": "NYの真下に\n",
           "accent": false
         },
         {
-          "text": "南米の西海岸！",
+          "text": "南米の西の端！",
           "accent": "emerald"
         }
       ],
-      "sectionLabel": "経度74°の垂直ライン",
+      "sectionLabel": "えっ、そんな東！？",
       "cameraStart": {
         "center": [
           -74,
@@ -205,7 +197,7 @@
         ],
         "color": "#F59E0B",
         "arcLiftDeg": 0,
-        "label": "NYより東にあるサンティアゴ"
+        "label": "NYより東にあるチリ"
       },
       "metricCard": null,
       "chart": null,
@@ -221,28 +213,24 @@
         {
           "id": "santiago",
           "name": "サンティアゴ（チリ）",
-          "sub": "西経 70.7°（NYより東！）",
+          "sub": "NYより東！",
           "lng": -70.67,
           "lat": -33.45,
           "color": "#F59E0B"
         }
       ],
-      "text": "つまり、チリやペルーなど南米の西側ですら、アメリカの東海岸ニューヨークやマイアミと同じ経度にあるんです！",
+      "text": "つまりチリやペルーみたいな南米の西側ですら、ニューヨークより東にあります。",
       "caption": [
         {
-          "text": "南米大陸は",
+          "text": "南米はほぼ全部\n",
           "accent": false
         },
         {
-          "text": "ほぼ丸ごと\nNYより東側",
+          "text": "NYより東側！",
           "accent": "amber"
-        },
-        {
-          "text": "にズレている！",
-          "accent": false
         }
       ],
-      "sectionLabel": "こんなに東へズレていた",
+      "sectionLabel": "想像の倍ズレてる",
       "cameraStart": {
         "center": [
           -74,
@@ -279,7 +267,7 @@
         ],
         "color": "#34D399",
         "arcLiftDeg": 0,
-        "label": "ブラジル東端 ↔ グリーンランド"
+        "label": "ブラジル東端 ↔ 北極圏"
       },
       "metricCard": null,
       "chart": null,
@@ -287,7 +275,7 @@
         {
           "id": "recife",
           "name": "ブラジル東端",
-          "sub": "西経 34.8°",
+          "sub": "かなり東へ突出",
           "lng": -34.8,
           "lat": -7.15,
           "color": "#34D399"
@@ -295,28 +283,24 @@
         {
           "id": "greenland",
           "name": "グリーンランド",
-          "sub": "ほぼ同じ経度！",
+          "sub": "ほぼ同じ縦ライン！",
           "lng": -40,
           "lat": 66,
           "color": "#38BDF8"
         }
       ],
-      "text": "じゃあブラジルの東端はどこまで東かというと、西経34度。なんとヨーロッパのすぐ西、グリーンランドの真ん中と同じくらい東なんです。",
+      "text": "しかもヤバいのがブラジルの東の端。なんとグリーンランドと同じくらい東なんです。",
       "caption": [
         {
-          "text": "ブラジル東端は",
+          "text": "ブラジル東端は\n",
           "accent": false
         },
         {
-          "text": "西経34°！",
+          "text": "グリーンランド並み！",
           "accent": "emerald"
-        },
-        {
-          "text": "\nグリーンランドと同じ東さ",
-          "accent": "cyan"
         }
       ],
-      "sectionLabel": "大西洋へ突き出すブラジル",
+      "sectionLabel": "大西洋に突き出てる",
       "cameraStart": {
         "center": [
           -50,
@@ -353,12 +337,12 @@
         ],
         "color": "#F59E0B",
         "arcLiftDeg": 4,
-        "label": "約2,850km（東京〜台北の約1.3倍）"
+        "label": "約2,850kmの海"
       },
       "metricCard": null,
       "chart": {
-        "title": "意外すぎる距離の比較",
-        "subtitle": "大西洋をまたぐ南米〜アフリカの方が短い",
+        "title": "意外と短い海",
+        "subtitle": "海をこえる方がアメリカ横断より短い",
         "bars": [
           {
             "city": "NY 〜 ロサンゼルス",
@@ -378,36 +362,32 @@
         {
           "id": "natal",
           "name": "ブラジル東端",
-          "sub": "ナタール付近",
+          "sub": "アフリカまで一直線",
           "lng": -34.8,
           "lat": -7.15,
           "color": "#34D399"
         },
         {
           "id": "dakar",
-          "name": "ダカール（アフリカ）",
-          "sub": "大西洋の最短区間",
+          "name": "アフリカ西端",
+          "sub": "最短2,850km",
           "lng": -17.44,
           "lat": 14.69,
           "color": "#F59E0B"
         }
       ],
-      "text": "そのためブラジル東端からアフリカ大陸まではたった約2,850キロ。アメリカのNYからロサンゼルスよりずっと近いんです。",
+      "text": "おかげで南米からアフリカまで約2,850キロ。アメリカを横に横断するより近いんです。",
       "caption": [
         {
-          "text": "ブラジル〜アフリカ間は\nたった",
+          "text": "南米〜アフリカは\n",
           "accent": false
         },
         {
-          "text": "約2,850km！",
+          "text": "米国横断より近い！",
           "accent": "amber"
-        },
-        {
-          "text": "\nアメリカ横断より短い",
-          "accent": "cyan"
         }
       ],
-      "sectionLabel": "実は近い南米とアフリカ",
+      "sectionLabel": "実はお隣さん",
       "cameraStart": {
         "center": [
           -26,
@@ -435,43 +415,39 @@
       "windFlow": null,
       "routeArc": null,
       "metricCard": {
-        "title": "経度のリアル比較",
+        "title": "実はこんなにズレてる",
         "items": [
           {
-            "label": "ロサンゼルス",
+            "label": "LA",
             "value": "西経 118°",
             "color": "#38BDF8"
           },
           {
-            "label": "ニューヨーク",
+            "label": "NY",
             "value": "西経 74°",
             "color": "#F59E0B"
           },
           {
-            "label": "リオデジャネイロ",
-            "value": "西経 43°",
+            "label": "リオ",
+            "value": "西経 43°（超東）",
             "color": "#34D399"
           }
         ]
       },
       "chart": null,
       "pins": [],
-      "text": "僕らが錯覚する理由は『北米と南米』という名前。名前が上下ペアだから、脳が勝手に真下に並べて記憶してしまうんです。",
+      "text": "だまされる犯人は『北米・南米』って名前。上下ペアだから脳が勝手に並べるんです。",
       "caption": [
         {
-          "text": "『北米・南米』という\n",
+          "text": "『北米・南米』の\n",
           "accent": false
         },
         {
-          "text": "名前のせいで脳が錯覚！",
+          "text": "名前にだまされた！",
           "accent": "amber"
-        },
-        {
-          "text": "\n実際は大きく斜め配置",
-          "accent": "cyan"
         }
       ],
-      "sectionLabel": "脳の思い込みメカニズム",
+      "sectionLabel": "犯人は名前だった",
       "cameraStart": {
         "center": [
           -70,
@@ -508,23 +484,19 @@
         ],
         "color": "#FF4D4F",
         "arcLiftDeg": 0,
-        "label": "NY 74°W → チリ 70.7°W"
+        "label": "NYより東に並ぶ南米"
       },
       "metricCard": null,
       "chart": null,
       "pins": [],
-      "text": "地図をじっと見直すだけで思い込みが覆る瞬間って面白いですよね。あなたは気づいてましたか？",
+      "text": "いま世界地図を見たら一生ズレて見えますよ。あなたは真下だと思ってた？",
       "caption": [
         {
-          "text": "南米はほぼ丸ごと\n",
+          "text": "南米は超東にある！\n",
           "accent": false
         },
         {
-          "text": "NYより東にあった！",
-          "accent": "emerald"
-        },
-        {
-          "text": "\nあなたは知ってた？",
+          "text": "あなたは気づいてた？",
           "accent": "cyan"
         }
       ],

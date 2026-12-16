@@ -223,12 +223,18 @@ function validateAndNormalizeMoshimo(raw, slugFallback) {
   const id = `${nowJstStamp()}_${slug}`;
   const validAccents = new Set(["amber", "red", "cyan", "emerald", false]);
 
-  const sanitizeMoshimoCam = (cam, fallbackPos = [10, 8, 18]) => ({
+  const validScales = new Set(["street", "city", "sky", "space"]);
+  const validActions = new Set([
+    "walk", "look_up", "jump_try", "brace", "cling_pole",
+    "run_flee", "swim_roof", "panic_flail", "punchline"
+  ]);
+
+  const sanitizeMoshimoCam = (cam, fallbackPos = [-2.5, 5.5, 17]) => ({
     pos: Array.isArray(cam?.pos) && cam.pos.length === 3
-      ? [clamp(cam.pos[0], -28, 28, fallbackPos[0]), clamp(cam.pos[1], 4, 30, fallbackPos[1]), clamp(cam.pos[2], -28, 28, fallbackPos[2])]
+      ? [clamp(cam.pos[0], -180, 180, fallbackPos[0]), clamp(cam.pos[1], 1.8, 240, fallbackPos[1]), clamp(cam.pos[2], -180, 180, fallbackPos[2])]
       : fallbackPos,
     lookAt: Array.isArray(cam?.lookAt) && cam.lookAt.length === 3
-      ? [clamp(cam.lookAt[0], -10, 10, 0), clamp(cam.lookAt[1], 1, 14, 2.5), clamp(cam.lookAt[2], -10, 10, 0)]
+      ? [clamp(cam.lookAt[0], -40, 40, 0), clamp(cam.lookAt[1], -40, 80, 2.5), clamp(cam.lookAt[2], -40, 40, 0)]
       : [0, 2.5, 0]
   });
 
@@ -252,6 +258,15 @@ function validateAndNormalizeMoshimo(raw, slugFallback) {
       color: /^#[0-9a-fA-F]{6}$/.test(b.metric?.color || "") ? b.metric.color : "#fbbf24"
     };
 
+    const endingCard = b.endingCard && b.endingCard.score
+      ? {
+          badge: String(b.endingCard.badge || "シミュレーション結果").slice(0, 18),
+          score: String(b.endingCard.score || "").slice(0, 22),
+          scoreColor: /^#[0-9a-fA-F]{6}$/.test(b.endingCard.scoreColor || "") ? b.endingCard.scoreColor : "#ff4d4f",
+          comment: String(b.endingCard.comment || "").slice(0, 36)
+        }
+      : null;
+
     return {
       id: `b${String(idx + 1).padStart(2, "0")}`,
       speaker,
@@ -260,10 +275,15 @@ function validateAndNormalizeMoshimo(raw, slugFallback) {
       subCaption: String(b.subCaption || "").slice(0, 44),
       sectionLabel: String(b.sectionLabel || "").slice(0, 16),
       speedBadge: String(b.speedBadge || "▶▶ ×5").slice(0, 14),
+      scale: validScales.has(b.scale) ? b.scale : "street",
+      heroAction: validActions.has(b.heroAction) ? b.heroAction : null,
+      heroBubble: String(b.heroBubble || "").slice(0, 22),
+      shake: clamp(b.shake ?? 0, 0, 1, 0),
       intensity: clamp(b.intensity ?? idx / Math.max(1, raw.beats.length - 1), 0, 1, 0.5),
       metric,
-      cameraStart: sanitizeMoshimoCam(b.cameraStart, [10, 8, 18]),
-      cameraEnd: sanitizeMoshimoCam(b.cameraEnd, [11, 6.5, 16])
+      endingCard,
+      cameraStart: sanitizeMoshimoCam(b.cameraStart, [-2.5, 5.5, 17]),
+      cameraEnd: sanitizeMoshimoCam(b.cameraEnd, [8, 9, 18])
     };
   });
 
@@ -602,48 +622,55 @@ async function main() {
 
   const isMoshimoTarget = targetKind === "moshimo";
   const prompt = isMoshimoTarget
-    ? `あなたはInstagram/YouTube Shortsでバズる「ローポリ3Dもしもシミュレーション」動画のディレクターです。
-48人の住民と車が動く3D街並み（Three.js）上で、タイマー・数値グラフ・物理演出・枠なし2段テロップがナレーションの1文ごとに完全同期する40〜46秒の日本語ショート用JSONを1本生成してください。
+    ? `あなたはYouTube Shortsで1,000万再生を狙う「中毒性MAX・3Dもしもシミュレーション」のディレクターです。
+主人公 YOU（左前歩道 -8.8, 0.16, 9.2 に立つオレンジ服キャラ、吹き出し付き）と40人の住民・信号待ちの車が動く3D街〜宇宙空間（Three.js）上で、スケールが「歩道 → 街全体 → 上空 → 宇宙・地球」と段階的に拡大し、最後にオチ＆判定カードが出る40〜48秒の日本語ショート用JSONを1本生成してください。
 
 【今回のテーマ指定】
-${customTopic ? `指定テーマ: ${customTopic}` : "お題：街に極端な物理・環境変化が段階的に起きたらどうなるか（気温・重力低下・重重力・暴風・浸水・歩行速度のいずれかを使い、切り口の新しいネタを1つ選定）"}
+${customTopic ? `指定テーマ: ${customTopic}` : "お題：もしも極端な物理変化が起きたら（重力・暴風・気温・浸水・歩行速度のいずれかを使い、新しい切り口を1つ選定）"}
 
 【すでに制作済みのネタ（絶対にかぶらせないこと）】
 ${pastTitles}
 
-【厳守ルール】
-1. simMode は必ず次の6つから1つ選ぶ: "heat" | "gravity_drop" | "gravity_heavy" | "wind" | "flood" | "speed"
-2. beats は必ず 7個（b01〜b06で段階的にエスカレートし、b07で元の状態へ戻るホッとする結末にする）。
-3. カメラ位置 pos は建物（±19以上）に隠れないよう道路上空・広場範囲（x,zは-14〜14、またはyを12以上）に置く。lookAt は [0, 2..10, 0] 付近にする。
-4. intensity は 0.0〜1.0 の数値。b07は 0.0 に戻す。
-5. caption は短い大見出し（18文字以内）、subCaption は1〜2行の簡潔な補足（各行14文字以内）。
-6. accent は "amber" | "red" | "cyan" | "emerald" | false のみ。
+【厳守ルール（バズる「もしも」の法則）】
+1. simMode は次の6つから1つ選ぶ: "heat" | "gravity_drop" | "gravity_heavy" | "wind" | "flood" | "speed"
+2. beats は必ず 7個。b01（最初2秒）は前置きゼロでいきなり主人公 YOU への異変から入る（heroBubble 必須、例「えっ、体かるっ！？」）。
+3. scale は段階的に拡大する: b01〜b02="street" → b03〜b04="city" → b05="sky"(カメラy:65〜95) → b06〜b07="space"(カメラy:140〜185, lookAt:[0,-25,0]) または極限アップ。
+4. heroAction は必ず次の9つから毎ビート指定: "walk" | "look_up" | "jump_try" | "brace" | "cling_pole" | "run_flee" | "swim_roof" | "panic_flail" | "punchline"。heroBubble は12文字以内の短い心の声（YOUの頭上に吹き出し表示）。
+5. 段階悪化に合わせて metric の指標自体を切り替えてもOK（例：体重 → 浮上高度 → 大気圏外 / 生存確率%）。
+6. b07 は「元に戻ってひと安心」禁止！必ずオチ（「宇宙のゴミになった」等のブラックユーモア or 生存確率判定）にし、endingCard（badge, score, scoreColor, comment）を必ず付ける。
+7. カメラ pos は建物（±17〜50）に隠れないよう広場・道路上空（|x|,|z|<=14 または y>=18）に置く。
+8. caption は2行以内・18文字以内、accent は "amber" | "red" | "cyan" | "emerald" | false のみ。
 
 【出力JSONフォーマット】
 {
   "renderer": "moshimo",
   "simMode": "wind",
   "slug": "english_snake_case_slug",
-  "title": "もしも〇〇になったら？3Dシミュレーション #もしも #3D #雑学",
-  "topicBadge": "3Dもしもシミュレーション",
+  "title": "もしも〇〇になったら生存確率◯%！？ #もしも #3D #雑学",
+  "topicBadge": "3Dもしも検証",
   "topTitle": [
     { "text": "もしも ", "accent": false },
     { "text": "強調語", "accent": "cyan" },
     { "text": " が\\n〇〇になったら？", "accent": false }
   ],
-  "timerLabel": "変化スタート",
+  "timerLabel": "異変発生",
   "tags": ["もしも", "3D", "雑学", "シミュレーション", "Shorts"],
   "beats": [
     {
-      "text": "ナレーション文（35〜55文字）",
+      "text": "ナレーション文（25〜48文字・中学生でも一発でわかる言葉）",
       "caption": [{ "text": "大見出し", "accent": "amber" }],
-      "subCaption": "1行目\\n2行目",
+      "subCaption": "短い補足（16文字以内）",
       "sectionLabel": "段階ラベル",
       "speedBadge": "▶▶ ×5",
+      "scale": "street",
+      "heroAction": "look_up",
+      "heroBubble": "えっ…空が近い!?",
+      "shake": 0.2,
       "intensity": 0.2,
       "metric": { "label": "指標", "num": 20, "unit": "m/s", "decimals": 0, "color": "#38bdf8" },
-      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2, 0] },
-      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [0, 2, 0] }
+      "endingCard": null,
+      "cameraStart": { "pos": [-2.5, 4.5, 16.5], "lookAt": [-8.5, 2.0, 9.0] },
+      "cameraEnd": { "pos": [-1.5, 5.0, 17.5], "lookAt": [-8.5, 2.2, 9.0] }
     }
   ]
 }`
@@ -656,14 +683,17 @@ ${customTopic ? `指定テーマ: ${customTopic}` : `カテゴリ枠: ${category
 【すでに制作済みのネタ（絶対にかぶらせないこと）】
 ${pastTitles}
 
-【厳守ルール】
-1. 座標 [lng, lat] は必ず実在の正確な経度・緯度を使うこと（例: 東京 [139.69, 35.69], 札幌 [141.35, 43.06], ローマ [12.50, 41.90], NY [-74.01, 40.71]）。
-2. 不確かな数値・都市伝説・誇張は禁止。確かな地理・気象・統計事実のみを使うこと。
-3. ビート数は必ず 7ビート（各セリフ35〜65文字、全体で45〜52秒になるテンポ）。
-4. 1ビートごとに「話している場所・仕組み」とカメラ・ピン・線（latitudeLine / routeArc / windFlow）を完全一致させること。
-5. caption は2〜3行（合計22〜32文字以内）、重要語だけ accent を "amber" / "cyan" / "emerald" にする。改行 \\n を適切に入れる。
-6. title は45文字前後の引きの強い日本語タイトル（末尾に #雑学 #地理 等を含める）。
-7. metricCard は最大2〜3ビートで使用し、各項目 value は短く（12文字以内）。chart を使う場合は全7ビート中1ビートまで（bars の value は正の数値、unitLabel は数値＋単位の短い表示）。
+【厳守ルール（中学生でも1回でわかる中毒性フォーマット）】
+1. 座標 [lng, lat] は必ず実在の正確な経度・緯度を使うこと（例: 東京 [139.69, 35.69], 札幌 [141.35, 43.06], ローマ [12.50, 41.90], NY [-74.01, 40.71]）。不確かな数値・都市伝説・誇張は禁止。
+2. b01（最初の2秒）は挨拶や前置き禁止。直感を裏切る断言か二択クイズ（20〜35文字）でいきなり本題に入る。
+3. 中学生でも1回でわかる簡単な言葉だけ使い、専門用語（大圏航路・偏西風・海洋性気候など）は使わないか直後に10文字以内で言い換える。
+4. ビート数は必ず 7ビート。1ビート＝1つの事実のみ、セリフは25〜48文字の短い文にする。数字は「東京〜大阪の◯倍」「新幹線で◯時間」など身近な例えを添える。
+5. 中盤（b04またはb05）に「でも本当にヤバいのはここから」「さらに意味がわからないのが…」のような引き（オープンループ）を入れる。
+6. 最終ビート b07 は「世界って奥が深いですね」等の教科書的なまとめ禁止。冒頭の問いへのオチ・回収＋「あなたは知ってた？」などコメント誘導を一言入れる。
+7. 1ビートごとに「話している場所・仕組み」とカメラ・ピン・線（latitudeLine / routeArc / windFlow）を完全一致させること。
+8. caption は2行以内・合計20文字以内、強調語1〜2個だけ accent（"amber" / "cyan" / "emerald"）にし、ナレーションの要点と一致させる。改行 \\n を適切に入れる。
+9. title は数字や意外性を入れた30文字以内＋ハッシュタグ（#雑学 #地理 等）。
+10. metricCard は最大2〜3ビートで使用し、各項目 value は短く（12文字以内）。chart を使う場合は全7ビート中1ビートまで（bars の value は正の数値、statText は数値＋単位の短い表示）。
 
 【出力JSONフォーマット（この構造に厳密準拠）】
 {

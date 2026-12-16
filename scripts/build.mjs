@@ -182,6 +182,9 @@ async function main() {
   const episodeArg = process.argv[2] || "episodes/sapporo-latitude.json";
   const episodePath = path.isAbsolute(episodeArg) ? episodeArg : path.join(STUDIO_ROOT, episodeArg);
   const episode = JSON.parse(fs.readFileSync(episodePath, "utf8"));
+  if (!episode.id) {
+    episode.id = episode.slug || path.basename(episodePath, ".json");
+  }
 
   const buildDir = path.join(STUDIO_ROOT, "build", episode.id);
   const outDir = path.join(STUDIO_ROOT, "output");

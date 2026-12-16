@@ -2,15 +2,31 @@
   "renderer": "moshimo",
   "simMode": "wind",
   "slug": "moshimo_wind_100m",
-  "title": "もしも街の風速が10秒ごとに20mずつ上がったら？風速100mの世界がヤバすぎた #もしも #3D #雑学",
-  "topicBadge": "3Dもしもシミュレーション",
+  "title": "もしも風が10秒ごとに20m強くなったら？秒速100mの悲劇 #もしも #3D",
+  "topicBadge": "3D暴風サバイバル",
   "topTitle": [
-    { "text": "もしも街の ", "accent": false },
-    { "text": "風速", "accent": "cyan" },
-    { "text": " が\n10秒ごとに＋20mしたら？", "accent": false }
+    {
+      "text": "もしも ",
+      "accent": false
+    },
+    {
+      "text": "風速",
+      "accent": "amber"
+    },
+    {
+      "text": " が\n10秒ごとに20m上がったら？",
+      "accent": false
+    }
   ],
-  "timerLabel": "強風スタート",
-  "tags": ["もしも", "3D", "風", "台風", "雑学", "Shorts"],
+  "timerLabel": "突風カウント",
+  "tags": [
+    "もしも",
+    "3D",
+    "風",
+    "台風",
+    "雑学",
+    "Shorts"
+  ],
   "tts": {
     "provider": "auto",
     "speakers": {
@@ -33,7 +49,11 @@
     },
     "pauseBetweenBeatsSec": 0.14
   },
-  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
   "licenses": [
     {
       "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
@@ -46,93 +66,392 @@
     {
       "id": "b01",
       "speaker": "host",
-      "text": "もしも街の風速が10秒ごとに秒速20メートルずつ上がっていったら、街はどうなるでしょうか？",
-      "caption": [{ "text": "街の風速が ", "accent": false }, { "text": "＋20m/sずつ", "accent": "cyan" }, { "text": " 上昇", "accent": false }],
-      "subCaption": "穏やかな街並みは\nどこまで持ちこたえられる？",
-      "sectionLabel": "スタート 3m/s（そよ風）",
+      "text": "いつもの交差点で散歩中のあなた。急に風が強くなってきました。",
+      "caption": [
+        {
+          "text": "街の風速が\n",
+          "accent": false
+        },
+        {
+          "text": "どんどん暴走！",
+          "accent": "amber"
+        }
+      ],
+      "subCaption": "秒速20m＝台風レベル開始",
+      "sectionLabel": "10s：風速 20m/s",
       "speedBadge": "▶ ×1.0",
-      "intensity": 0.0,
-      "metric": { "label": "風速", "num": 3, "unit": "m/s", "decimals": 0, "color": "#38bdf8" },
-      "cameraStart": { "pos": [5, 11, 24], "lookAt": [0, 2.5, -4] },
-      "cameraEnd": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] }
+      "scale": "street",
+      "heroAction": "look_up",
+      "heroBubble": "うわ、風つよっ!",
+      "shake": 0.05,
+      "intensity": 0.2,
+      "metric": {
+        "label": "風速",
+        "num": 20,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#38bdf8"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          2,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3.2,
+          4.5,
+          15.8
+        ],
+        "lookAt": [
+          -8.5,
+          2,
+          9.2
+        ]
+      }
     },
     {
       "id": "b02",
       "speaker": "partner",
-      "text": "まずは秒速20メートル。傘がひっくり返って、向かい風だと前に進みにくくなるレベルです。",
-      "caption": [{ "text": "20m/s：", "accent": "cyan" }, { "text": "傘が壊れる強風", "accent": false }],
-      "subCaption": "木々が大きく揺れ始め\n向かい風で歩きにくい",
-      "sectionLabel": "強風域 20m/s",
+      "text": "秒速40メートル突破！前を向いて歩くのがムリ！体はもう斜め45度です。",
+      "caption": [
+        {
+          "text": "40m/s：",
+          "accent": "amber"
+        },
+        {
+          "text": "前に進めない！",
+          "accent": false
+        }
+      ],
+      "subCaption": "踏ん張らないと飛ばされる",
+      "sectionLabel": "20s：風速 40m/s",
       "speedBadge": "▶▶ ×4",
-      "intensity": 0.25,
-      "metric": { "label": "風速", "num": 20, "unit": "m/s", "decimals": 0, "color": "#38bdf8" },
-      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] },
-      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] }
+      "scale": "street",
+      "heroAction": "brace",
+      "heroBubble": "前すすまない…!",
+      "shake": 0.2,
+      "intensity": 0.45,
+      "metric": {
+        "label": "風速",
+        "num": 40,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#fbbf24"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2.5,
+          4.6,
+          16.5
+        ],
+        "lookAt": [
+          -8.8,
+          1.8,
+          9.4
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          2,
+          6.2,
+          17.5
+        ],
+        "lookAt": [
+          -7.5,
+          2,
+          8.8
+        ]
+      }
     },
     {
       "id": "b03",
       "speaker": "host",
-      "text": "続いて40メートル突破！猛烈な台風クラスになり、人が立っていることすら困難になってきました。",
-      "caption": [{ "text": "40m/s突破！", "accent": "amber" }, { "text": " 猛烈な台風", "accent": false }],
-      "subCaption": "身体が大きく傾き\n外を歩くのは危険な水準",
-      "sectionLabel": "猛烈な風 40m/s",
+      "text": "秒速70メートル！あなた、ギリギリ街灯のポールにしがみついてこいのぼり状態！",
+      "caption": [
+        {
+          "text": "70m/s：",
+          "accent": "red"
+        },
+        {
+          "text": "こいのぼり状態！",
+          "accent": false
+        }
+      ],
+      "subCaption": "時速250kmの暴風！",
+      "sectionLabel": "35s：風速 70m/s",
       "speedBadge": "▶▶ ×8",
-      "intensity": 0.50,
-      "metric": { "label": "風速", "num": 40, "unit": "m/s", "decimals": 0, "color": "#fbbf24" },
-      "cameraStart": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] },
-      "cameraEnd": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] }
+      "scale": "street",
+      "heroAction": "cling_pole",
+      "heroBubble": "は、離せない!!",
+      "shake": 0.55,
+      "intensity": 0.72,
+      "metric": {
+        "label": "風速",
+        "num": 70,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#f97316"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -1.8,
+          4,
+          15.2
+        ],
+        "lookAt": [
+          -7.4,
+          2,
+          8.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -2.6,
+          4.8,
+          16.5
+        ],
+        "lookAt": [
+          -7.2,
+          2,
+          8.2
+        ]
+      }
     },
     {
       "id": "b04",
       "speaker": "partner",
-      "text": "そして70メートル！時速250キロを超える暴風で、街路樹も看板も横倒し寸前です。",
-      "caption": [{ "text": "70m/s（時速252km）！", "accent": "red" }],
-      "subCaption": "新幹線なみの暴風が\n街の交差点へ吹き荒れる",
-      "sectionLabel": "暴風域 70m/s",
+      "text": "でもヤバいのはここから！街全体が白い風のウズに飲み込まれていきます！",
+      "caption": [
+        {
+          "text": "街じゅうの住民が\n",
+          "accent": false
+        },
+        {
+          "text": "吹き飛ばされる！",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "時速300km級の竜巻パワー",
+      "sectionLabel": "45s：街がカオス",
       "speedBadge": "▶▶ ×12",
-      "intensity": 0.78,
-      "metric": { "label": "風速", "num": 70, "unit": "m/s", "decimals": 0, "color": "#f97316" },
-      "cameraStart": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] },
-      "cameraEnd": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] }
+      "scale": "city",
+      "heroAction": "cling_pole",
+      "heroBubble": "街が消える!!",
+      "shake": 0.75,
+      "intensity": 0.88,
+      "metric": {
+        "label": "風速",
+        "num": 85,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#ff4d4f"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          8,
+          12,
+          22
+        ],
+        "lookAt": [
+          -2,
+          3,
+          2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          16,
+          22,
+          30
+        ],
+        "lookAt": [
+          0,
+          6,
+          0
+        ]
+      }
     },
     {
       "id": "b05",
       "speaker": "host",
-      "text": "ついに秒速100メートル！時速360キロの世界では、車や構造物まで耐えられない極限状態です。",
-      "caption": [{ "text": "100m/s到達！", "accent": "red" }, { "text": " 時速360km", "accent": false }],
-      "subCaption": "地球上でも観測例がわずかな\n超極限の竜巻レベル",
-      "sectionLabel": "極限 100m/s",
-      "speedBadge": "▶▶ ×15",
-      "intensity": 0.98,
-      "metric": { "label": "風速", "num": 100, "unit": "m/s", "decimals": 0, "color": "#ff4d4f" },
-      "cameraStart": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] },
-      "cameraEnd": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] }
+      "text": "ついに秒速100メートル！新幹線より速い風がビルの上空まで吹き荒れます！",
+      "caption": [
+        {
+          "text": "100m/s：",
+          "accent": "red"
+        },
+        {
+          "text": "新幹線より速い風！",
+          "accent": false
+        }
+      ],
+      "subCaption": "時速360km！立つのも不可能",
+      "sectionLabel": "55s：秒速100m到達",
+      "speedBadge": "▶▶ ×20",
+      "scale": "sky",
+      "heroAction": "panic_flail",
+      "heroBubble": "",
+      "shake": 0.9,
+      "intensity": 1,
+      "metric": {
+        "label": "体感風圧",
+        "num": 360,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#ff4d4f"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          24,
+          48,
+          46
+        ],
+        "lookAt": [
+          0,
+          12,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          36,
+          75,
+          62
+        ],
+        "lookAt": [
+          0,
+          8,
+          0
+        ]
+      }
     },
     {
       "id": "b06",
       "speaker": "partner",
-      "text": "危ない危ない、ここで風が弱まり始めました！強風の日は頑丈な建物の中で待機するのが鉄則ですね。",
-      "caption": [{ "text": "暴風時は ", "accent": false }, { "text": "頑丈な屋内へ！", "accent": "cyan" }],
-      "subCaption": "風がおさまり始めて\n街にも落ち着きが戻る",
-      "sectionLabel": "減衰開始",
-      "speedBadge": "▶▶ ×2",
-      "intensity": 0.35,
-      "metric": { "label": "風速", "num": 25, "unit": "m/s", "decimals": 0, "color": "#38bdf8" },
-      "cameraStart": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] },
-      "cameraEnd": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] }
+      "text": "耐えられるのは地下シェルターだけ。地上の街灯にしがみついた握力が限界に…！",
+      "caption": [
+        {
+          "text": "人間の握力では\n",
+          "accent": false
+        },
+        {
+          "text": "絶対にムリ！",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "秒速100mの壁",
+      "sectionLabel": "60s：限界突破",
+      "speedBadge": "▶▶ ×25",
+      "scale": "city",
+      "heroAction": "cling_pole",
+      "heroBubble": "握力ゼロ…",
+      "shake": 0.85,
+      "intensity": 1,
+      "metric": {
+        "label": "生存確率",
+        "num": 4.2,
+        "unit": "%",
+        "decimals": 1,
+        "color": "#ff4d4f"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          12,
+          20,
+          28
+        ],
+        "lookAt": [
+          -6,
+          4,
+          6
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -1.5,
+          4.4,
+          15
+        ],
+        "lookAt": [
+          -7.5,
+          2,
+          8.2
+        ]
+      }
     },
     {
       "id": "b07",
       "speaker": "host",
-      "text": "秒速3メートルの穏やかなそよ風にリセット！静かな青空が戻ってひと安心ですね。",
-      "caption": [{ "text": "3m/sにリセット！", "accent": "emerald" }],
-      "subCaption": "いつもの穏やかな青空へ\n台風の備えは早めにしよう！",
-      "sectionLabel": "3m/sでひと安心",
-      "speedBadge": "▶ ×1.0",
-      "intensity": 0.0,
-      "metric": { "label": "風速", "num": 3, "unit": "m/s", "decimals": 0, "color": "#34d399" },
-      "cameraStart": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] },
-      "cameraEnd": { "pos": [6, 13, 24], "lookAt": [0, 2.2, -3] }
+      "text": "結果、街灯ごと吹き飛ばされて空の旅へ。風の強い日は外に出ちゃダメですよ！",
+      "caption": [
+        {
+          "text": "結論：",
+          "accent": "red"
+        },
+        {
+          "text": "こいのぼりエンド",
+          "accent": false
+        }
+      ],
+      "subCaption": "秒速何mまで耐えられそう？",
+      "sectionLabel": "最終結果",
+      "speedBadge": "END",
+      "scale": "city",
+      "heroAction": "punchline",
+      "heroBubble": "もうやだ…",
+      "shake": 0.15,
+      "intensity": 0.95,
+      "metric": {
+        "label": "生存確率",
+        "num": 4.2,
+        "unit": "%",
+        "decimals": 1,
+        "color": "#ff4d4f"
+      },
+      "endingCard": {
+        "badge": "シミュレーション結果",
+        "score": "生存確率 4.2%",
+        "scoreColor": "#ff4d4f",
+        "comment": "時速360kmの風に人間は勝てない。"
+      },
+      "cameraStart": {
+        "pos": [
+          -2,
+          5,
+          16
+        ],
+        "lookAt": [
+          -8,
+          2,
+          8.5
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          14,
+          18,
+          28
+        ],
+        "lookAt": [
+          -4,
+          4,
+          4
+        ]
+      }
     }
   ]
 }

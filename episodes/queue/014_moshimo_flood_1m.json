@@ -2,15 +2,31 @@
   "renderer": "moshimo",
   "simMode": "flood",
   "slug": "moshimo_flood_1m",
-  "title": "もしも街の水位が10秒ごとに1mずつ上がったら？6m沈む街のリアル #もしも #3D #雑学",
-  "topicBadge": "3Dもしもシミュレーション",
+  "title": "もしも街の水位が10秒ごとに1m上がったら？ビル3階で絶望 #もしも #3D",
+  "topicBadge": "3D浸水タイムアタック",
   "topTitle": [
-    { "text": "もしも街の ", "accent": false },
-    { "text": "水位", "accent": "cyan" },
-    { "text": " が\n10秒ごとに＋1mしたら？", "accent": false }
+    {
+      "text": "もしも街の ",
+      "accent": false
+    },
+    {
+      "text": "水位",
+      "accent": "cyan"
+    },
+    {
+      "text": " が\n10秒ごとに1m上がったら？",
+      "accent": false
+    }
   ],
   "timerLabel": "浸水スタート",
-  "tags": ["もしも", "3D", "防災", "雑学", "シミュレーション", "Shorts"],
+  "tags": [
+    "もしも",
+    "3D",
+    "防災",
+    "雑学",
+    "シミュレーション",
+    "Shorts"
+  ],
   "tts": {
     "provider": "auto",
     "speakers": {
@@ -33,7 +49,11 @@
     },
     "pauseBetweenBeatsSec": 0.14
   },
-  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
   "licenses": [
     {
       "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
@@ -46,93 +66,392 @@
     {
       "id": "b01",
       "speaker": "host",
-      "text": "もしも街の水位が10秒ごとに1メートルずつ上がっていったら、どこから動けなくなるでしょうか？",
-      "caption": [{ "text": "街の水位が ", "accent": false }, { "text": "＋1mずつ", "accent": "cyan" }, { "text": " 上昇", "accent": false }],
-      "subCaption": "街はどのタイミングで\n動けなくなってしまう？",
-      "sectionLabel": "スタート 0.0m",
+      "text": "信号待ちしていた交差点。いきなり足元から水が湧き出してきました！",
+      "caption": [
+        {
+          "text": "足元から急に\n",
+          "accent": false
+        },
+        {
+          "text": "水があふれた！？",
+          "accent": "cyan"
+        }
+      ],
+      "subCaption": "まだ水位0.3m、余裕？",
+      "sectionLabel": "05s：水深 0.3m",
       "speedBadge": "▶ ×1.0",
-      "intensity": 0.0,
-      "metric": { "label": "水位", "num": 0.0, "unit": "m", "decimals": 1, "color": "#38bdf8" },
-      "cameraStart": { "pos": [5, 11, 24], "lookAt": [0, 2.5, -4] },
-      "cameraEnd": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] }
+      "scale": "street",
+      "heroAction": "look_up",
+      "heroBubble": "靴ぬれた最悪!",
+      "shake": 0,
+      "intensity": 0.08,
+      "metric": {
+        "label": "水深",
+        "num": 0.3,
+        "unit": "m",
+        "decimals": 1,
+        "color": "#38bdf8"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -2.8,
+          4.5,
+          15.8
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      }
     },
     {
       "id": "b02",
       "speaker": "partner",
-      "text": "まずは水深0.7メートル！実は人間の膝から腰の高さでも、水圧で車のドアが開かなくなります。",
-      "caption": [{ "text": "0.7m：", "accent": "cyan" }, { "text": "車のドアが開かない！", "accent": false }],
-      "subCaption": "わずか膝上の深さでも\n歩くのも運転も危険ライン",
-      "sectionLabel": "危険開始 0.7m",
+      "text": "水深1メートル！実はこの深さ、水圧で車のドアすら開かなくなる危険ラインです。",
+      "caption": [
+        {
+          "text": "水深 1.0m：",
+          "accent": "cyan"
+        },
+        {
+          "text": "車から出られない！",
+          "accent": false
+        }
+      ],
+      "subCaption": "歩くだけで精一杯！",
+      "sectionLabel": "10s：水深 1.0m",
       "speedBadge": "▶▶ ×3",
-      "intensity": 0.18,
-      "metric": { "label": "水位", "num": 0.7, "unit": "m", "decimals": 1, "color": "#38bdf8" },
-      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] },
-      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] }
+      "scale": "street",
+      "heroAction": "run_flee",
+      "heroBubble": "やばい逃げろ!",
+      "shake": 0.1,
+      "intensity": 0.22,
+      "metric": {
+        "label": "水深",
+        "num": 1,
+        "unit": "m",
+        "decimals": 1,
+        "color": "#38bdf8"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2.5,
+          5.2,
+          17.5
+        ],
+        "lookAt": [
+          -7.5,
+          1.8,
+          8.5
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          4.5,
+          7.5,
+          19
+        ],
+        "lookAt": [
+          -4,
+          2,
+          5
+        ]
+      }
     },
     {
       "id": "b03",
       "speaker": "host",
-      "text": "続いて水深2.0メートル突破！普通の車や1階の天井付近まで水に沈んでしまいました。",
-      "caption": [{ "text": "2.0m突破！", "accent": "amber" }, { "text": " 車が完全に水没", "accent": false }],
-      "subCaption": "地下や1階は危険になり\n2階以上への避難が必須",
-      "sectionLabel": "1階水没 2.0m",
+      "text": "水深2.5メートル！車も自販機もスッポリ沈んで、あなたもついに泳ぐしかありません！",
+      "caption": [
+        {
+          "text": "2.5m：",
+          "accent": "amber"
+        },
+        {
+          "text": "車が完全に水没！",
+          "accent": false
+        }
+      ],
+      "subCaption": "道路が一瞬で海になった",
+      "sectionLabel": "25s：水深 2.5m",
       "speedBadge": "▶▶ ×6",
-      "intensity": 0.42,
-      "metric": { "label": "水位", "num": 2.0, "unit": "m", "decimals": 1, "color": "#fbbf24" },
-      "cameraStart": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] },
-      "cameraEnd": { "pos": [-11, 8, 16], "lookAt": [0, 3.0, 0] }
+      "scale": "city",
+      "heroAction": "swim_roof",
+      "heroBubble": "たすけてーー!!",
+      "shake": 0.2,
+      "intensity": 0.45,
+      "metric": {
+        "label": "水深",
+        "num": 2.5,
+        "unit": "m",
+        "decimals": 1,
+        "color": "#fbbf24"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          6,
+          10,
+          22
+        ],
+        "lookAt": [
+          -4,
+          2.5,
+          4
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          14,
+          15,
+          26
+        ],
+        "lookAt": [
+          0,
+          3.5,
+          0
+        ]
+      }
     },
     {
       "id": "b04",
       "speaker": "partner",
-      "text": "さらに4.0メートル！ビルの2階近くまで水面が上がり、街の道路が川のように変わっています。",
-      "caption": [{ "text": "4.0m到達！", "accent": "red" }, { "text": " 2階近くまで水", "accent": false }],
-      "subCaption": "交差点も車道もすべて\n巨大な水路に変化",
-      "sectionLabel": "2階到達 4.0m",
+      "text": "さらに4.5メートル！ビルの2階まで水に飲まれ、街の住民が全員プカプカ浮いています。",
+      "caption": [
+        {
+          "text": "4.5m：",
+          "accent": "red"
+        },
+        {
+          "text": "ビル2階まで水没！",
+          "accent": false
+        }
+      ],
+      "subCaption": "高いビルに登るしかない！",
+      "sectionLabel": "45s：水深 4.5m",
       "speedBadge": "▶▶ ×10",
-      "intensity": 0.70,
-      "metric": { "label": "水位", "num": 4.0, "unit": "m", "decimals": 1, "color": "#f97316" },
-      "cameraStart": { "pos": [-11, 8, 16], "lookAt": [0, 3.0, 0] },
-      "cameraEnd": { "pos": [-12, 13, -14], "lookAt": [0, 4.5, 0] }
+      "scale": "city",
+      "heroAction": "swim_roof",
+      "heroBubble": "2階もムリ!!",
+      "shake": 0.3,
+      "intensity": 0.72,
+      "metric": {
+        "label": "水深",
+        "num": 4.5,
+        "unit": "m",
+        "decimals": 1,
+        "color": "#f97316"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          15,
+          18,
+          28
+        ],
+        "lookAt": [
+          0,
+          5,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          24,
+          30,
+          36
+        ],
+        "lookAt": [
+          0,
+          7,
+          0
+        ]
+      }
     },
     {
       "id": "b05",
       "speaker": "host",
-      "text": "ついに水深6.0メートル！ビルの3階付近まで達し、高い建物の上階でなければ身を守れません。",
-      "caption": [{ "text": "6.0mの極限！", "accent": "red" }, { "text": " 3階レベルへ", "accent": false }],
-      "subCaption": "早めの垂直避難が\n命を守る最大のカギ",
-      "sectionLabel": "極限 6.0m",
-      "speedBadge": "▶▶ ×12",
-      "intensity": 0.95,
-      "metric": { "label": "水位", "num": 6.0, "unit": "m", "decimals": 1, "color": "#ff4d4f" },
-      "cameraStart": { "pos": [-12, 13, -14], "lookAt": [0, 4.5, 0] },
-      "cameraEnd": { "pos": [7, 19, -20], "lookAt": [0, 5.0, 0] }
+      "text": "水深6メートル突破！もはや街全体が巨大なプール！上空から見ても道路は跡形もありません。",
+      "caption": [
+        {
+          "text": "6.5m：",
+          "accent": "red"
+        },
+        {
+          "text": "街が丸ごと沈没！",
+          "accent": false
+        }
+      ],
+      "subCaption": "生き残れるのは高層階だけ",
+      "sectionLabel": "65s：都市水没",
+      "speedBadge": "▶▶ ×15",
+      "scale": "sky",
+      "heroAction": "swim_roof",
+      "heroBubble": "",
+      "shake": 0.25,
+      "intensity": 1,
+      "metric": {
+        "label": "水深",
+        "num": 6.5,
+        "unit": "m",
+        "decimals": 1,
+        "color": "#ff4d4f"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          28,
+          52,
+          48
+        ],
+        "lookAt": [
+          0,
+          6,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          40,
+          78,
+          65
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ]
+      }
     },
     {
       "id": "b06",
       "speaker": "partner",
-      "text": "ここから一気に排水スタート！水位は0.5メートルでも足元が見えず危険なので、早めの避難が大切ですね。",
-      "caption": [{ "text": "一気に排水開始！", "accent": "cyan" }],
-      "subCaption": "ハザードマップで避難場所を\n普段から確認しておこう",
-      "sectionLabel": "排水スタート",
-      "speedBadge": "▶▶ ×3",
-      "intensity": 0.30,
-      "metric": { "label": "水位", "num": 1.8, "unit": "m", "decimals": 1, "color": "#38bdf8" },
-      "cameraStart": { "pos": [7, 19, -20], "lookAt": [0, 5.0, 0] },
-      "cameraEnd": { "pos": [11, 8.5, 16], "lookAt": [0, 2.5, 0] }
+      "text": "しかも地下や1階にいた人は脱出困難…水深50cmでも避難を始めるべき理由がわかります。",
+      "caption": [
+        {
+          "text": "50cmの時点で\n",
+          "accent": false
+        },
+        {
+          "text": "逃げるのが鉄則！",
+          "accent": "cyan"
+        }
+      ],
+      "subCaption": "水圧は人間の想像以上",
+      "sectionLabel": "避難のタイムリミット",
+      "speedBadge": "▶▶ ×20",
+      "scale": "city",
+      "heroAction": "swim_roof",
+      "heroBubble": "上へ逃げろ!",
+      "shake": 0.1,
+      "intensity": 0.9,
+      "metric": {
+        "label": "屋上生存率",
+        "num": 32,
+        "unit": "%",
+        "decimals": 0,
+        "color": "#38bdf8"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          20,
+          26,
+          34
+        ],
+        "lookAt": [
+          -4,
+          6,
+          4
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          10,
+          14,
+          24
+        ],
+        "lookAt": [
+          -8,
+          6,
+          8
+        ]
+      }
     },
     {
       "id": "b07",
       "speaker": "host",
-      "text": "水位0メートルにリセット！乾いた道路が戻ってきて、いつもの街でひと安心です。",
-      "caption": [{ "text": "0.0mにリセット！", "accent": "emerald" }],
-      "subCaption": "乾いた街が戻ってひと安心\n水は甘く見ないのが鉄則！",
-      "sectionLabel": "0.0mでひと安心",
-      "speedBadge": "▶ ×1.0",
-      "intensity": 0.0,
-      "metric": { "label": "水位", "num": 0.0, "unit": "m", "decimals": 1, "color": "#34d399" },
-      "cameraStart": { "pos": [11, 8.5, 16], "lookAt": [0, 2.5, 0] },
-      "cameraEnd": { "pos": [6, 13, 24], "lookAt": [0, 2.2, -3] }
+      "text": "あなたはギリギリ泳ぎきれる？それとも3階以上へダッシュしますか？コメントで教えてね！",
+      "caption": [
+        {
+          "text": "生存のカギ＝\n",
+          "accent": false
+        },
+        {
+          "text": "1m前の垂直避難！",
+          "accent": "cyan"
+        }
+      ],
+      "subCaption": "水深何mまで逃げ切れそう？",
+      "sectionLabel": "最終結果",
+      "speedBadge": "END",
+      "scale": "city",
+      "heroAction": "punchline",
+      "heroBubble": "つかれた…",
+      "shake": 0,
+      "intensity": 0.9,
+      "metric": {
+        "label": "屋上生存率",
+        "num": 32,
+        "unit": "%",
+        "decimals": 0,
+        "color": "#38bdf8"
+      },
+      "endingCard": {
+        "badge": "シミュレーション結果",
+        "score": "生存確率 32.0%",
+        "scoreColor": "#38bdf8",
+        "comment": "1m超える前に高い建物へ逃げよう！"
+      },
+      "cameraStart": {
+        "pos": [
+          10,
+          14,
+          24
+        ],
+        "lookAt": [
+          -8,
+          6,
+          8
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          18,
+          22,
+          32
+        ],
+        "lookAt": [
+          -4,
+          6,
+          4
+        ]
+      }
     }
   ]
 }

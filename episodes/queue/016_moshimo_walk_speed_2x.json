@@ -2,15 +2,31 @@
   "renderer": "moshimo",
   "simMode": "speed",
   "slug": "moshimo_walk_speed_2x",
-  "title": "もしも人間の歩く速さが10秒ごとに2倍になったら？時速160kmの街がカオスすぎた #もしも #3D",
-  "topicBadge": "3Dもしもシミュレーション",
+  "title": "もしも歩く速さが10秒ごとに2倍になったら？時速160kmの悲劇 #もしも #3D",
+  "topicBadge": "3D超高速サバイバル",
   "topTitle": [
-    { "text": "もしも ", "accent": false },
-    { "text": "歩く速さ", "accent": "emerald" },
-    { "text": " が\n10秒ごとに2倍になったら？", "accent": false }
+    {
+      "text": "もしも ",
+      "accent": false
+    },
+    {
+      "text": "歩く速さ",
+      "accent": "emerald"
+    },
+    {
+      "text": " が\n10秒ごとに2倍になったら？",
+      "accent": false
+    }
   ],
   "timerLabel": "加速スタート",
-  "tags": ["もしも", "3D", "雑学", "スピード", "シミュレーション", "Shorts"],
+  "tags": [
+    "もしも",
+    "3D",
+    "雑学",
+    "スピード",
+    "シミュレーション",
+    "Shorts"
+  ],
   "tts": {
     "provider": "auto",
     "speakers": {
@@ -33,7 +49,11 @@
     },
     "pauseBetweenBeatsSec": 0.14
   },
-  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
   "licenses": [
     {
       "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
@@ -46,93 +66,392 @@
     {
       "id": "b01",
       "speaker": "host",
-      "text": "もしも人間の歩く速さが10秒ごとに2倍になっていったら、街はどう変わっていくでしょうか？",
-      "caption": [{ "text": "歩く速さが ", "accent": false }, { "text": "10秒ごとに2倍", "accent": "emerald" }],
-      "subCaption": "いつもの時速5kmから\nどこまで加速する？",
-      "sectionLabel": "スタート 時速5km",
+      "text": "普通に歩いてるあなた。もし10秒ごとに歩くスピードが2倍になっていったら…？",
+      "caption": [
+        {
+          "text": "歩く速さが\n",
+          "accent": false
+        },
+        {
+          "text": "10秒ごとに2倍！",
+          "accent": "emerald"
+        }
+      ],
+      "subCaption": "最初は普通の時速5km",
+      "sectionLabel": "00s：時速 5km",
       "speedBadge": "▶ ×1.0",
-      "intensity": 0.0,
-      "metric": { "label": "歩行速度", "num": 5, "unit": "km/h", "decimals": 0, "color": "#34d399" },
-      "cameraStart": { "pos": [5, 11, 24], "lookAt": [0, 2.5, -4] },
-      "cameraEnd": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] }
+      "scale": "street",
+      "heroAction": "walk",
+      "heroBubble": "お散歩なう",
+      "shake": 0,
+      "intensity": 0,
+      "metric": {
+        "label": "歩行速度",
+        "num": 5,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#34d399"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3.2,
+          4.6,
+          16
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      }
     },
     {
       "id": "b02",
       "speaker": "partner",
-      "text": "まずは時速10キロから20キロ！ちょっと歩くだけで自転車なみのスピードで通勤できちゃいます。",
-      "caption": [{ "text": "時速20km：", "accent": "emerald" }, { "text": "自転車なみ！", "accent": false }],
-      "subCaption": "普通に歩くだけで\n遅刻の心配がゼロに",
-      "sectionLabel": "快適ゾーン 20km/h",
+      "text": "時速20キロ！ちょっと歩くだけでママチャリ爆走レベル！遅刻ゼロで最高です。",
+      "caption": [
+        {
+          "text": "20km/h：",
+          "accent": "emerald"
+        },
+        {
+          "text": "徒歩なのにチャリ並！",
+          "accent": false
+        }
+      ],
+      "subCaption": "通勤・通学が秒で終わる",
+      "sectionLabel": "20s：時速 20km",
       "speedBadge": "▶▶ ×4",
+      "scale": "street",
+      "heroAction": "run_flee",
+      "heroBubble": "通学1分で着く!",
+      "shake": 0.1,
       "intensity": 0.25,
-      "metric": { "label": "歩行速度", "num": 20, "unit": "km/h", "decimals": 0, "color": "#38bdf8" },
-      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] },
-      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] }
+      "metric": {
+        "label": "歩行速度",
+        "num": 20,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#34d399"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.8,
+          17
+        ],
+        "lookAt": [
+          -9,
+          1.8,
+          9.5
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          3,
+          6.5,
+          19
+        ],
+        "lookAt": [
+          -5,
+          2,
+          5
+        ]
+      }
     },
     {
       "id": "b03",
       "speaker": "host",
-      "text": "続いて時速40キロ突破！街の車とほぼ同じ速度になり、信号待ちのタイミングが大変です。",
-      "caption": [{ "text": "時速40km！", "accent": "amber" }, { "text": " 車と並走", "accent": false }],
-      "subCaption": "もはや歩道では速すぎて\n曲がるのもひと苦労",
-      "sectionLabel": "車なみ 40km/h",
+      "text": "時速40キロ突破！ついに信号待ちしてる街の車と同じ速さになってきました！",
+      "caption": [
+        {
+          "text": "40km/h：",
+          "accent": "amber"
+        },
+        {
+          "text": "車とガチ並走！",
+          "accent": false
+        }
+      ],
+      "subCaption": "歩道が大混雑パニック",
+      "sectionLabel": "30s：時速 40km",
       "speedBadge": "▶▶ ×8",
-      "intensity": 0.50,
-      "metric": { "label": "歩行速度", "num": 40, "unit": "km/h", "decimals": 0, "color": "#fbbf24" },
-      "cameraStart": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] },
-      "cameraEnd": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] }
+      "scale": "city",
+      "heroAction": "run_flee",
+      "heroBubble": "止まり方わかんね!",
+      "shake": 0.25,
+      "intensity": 0.5,
+      "metric": {
+        "label": "歩行速度",
+        "num": 40,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#fbbf24"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          6,
+          9,
+          20
+        ],
+        "lookAt": [
+          -4,
+          2,
+          4
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          14,
+          15,
+          26
+        ],
+        "lookAt": [
+          0,
+          2.5,
+          0
+        ]
+      }
     },
     {
       "id": "b04",
       "speaker": "partner",
-      "text": "そして時速80キロ！高速道路レベルの速さで、街中の人が一瞬で視界から消えていきます！",
-      "caption": [{ "text": "時速80km！", "accent": "red" }, { "text": " 高速道路レベル", "accent": false }],
-      "subCaption": "風圧が凄まじく\nちょっとつまずくだけで大惨事",
-      "sectionLabel": "超高速 80km/h",
+      "text": "時速80キロ！もはや高速道路レベル！一歩踏み外したら即、大事故ゾーンに突入です。",
+      "caption": [
+        {
+          "text": "80km/h：",
+          "accent": "red"
+        },
+        {
+          "text": "高速道路を徒歩！？",
+          "accent": false
+        }
+      ],
+      "subCaption": "空気抵抗が台風なみ",
+      "sectionLabel": "40s：時速 80km",
       "speedBadge": "▶▶ ×16",
-      "intensity": 0.78,
-      "metric": { "label": "歩行速度", "num": 80, "unit": "km/h", "decimals": 0, "color": "#f97316" },
-      "cameraStart": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] },
-      "cameraEnd": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] }
+      "scale": "city",
+      "heroAction": "run_flee",
+      "heroBubble": "風圧すごすぎ!!",
+      "shake": 0.45,
+      "intensity": 0.75,
+      "metric": {
+        "label": "歩行速度",
+        "num": 80,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#f97316"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          14,
+          16,
+          26
+        ],
+        "lookAt": [
+          0,
+          2,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          22,
+          28,
+          36
+        ],
+        "lookAt": [
+          0,
+          3,
+          0
+        ]
+      }
     },
     {
       "id": "b05",
       "speaker": "host",
-      "text": "ついに時速160キロ！新幹線や特急列車に迫るスピードで、交差点が完全にカオス状態です！",
-      "caption": [{ "text": "時速160km！", "accent": "red" }, { "text": " 特急列車級", "accent": false }],
-      "subCaption": "東京から大阪まで約3時間\nただし止まるのが不可能",
-      "sectionLabel": "極限 160km/h",
+      "text": "ついに時速160キロ！新幹線クラスの人間が街じゅうを反復横跳びするカオス地獄に！",
+      "caption": [
+        {
+          "text": "160km/h：",
+          "accent": "red"
+        },
+        {
+          "text": "人間新幹線が爆走！",
+          "accent": false
+        }
+      ],
+      "subCaption": "街全体がカオスの渦！",
+      "sectionLabel": "50s：時速 160km",
       "speedBadge": "▶▶ ×32",
-      "intensity": 0.98,
-      "metric": { "label": "歩行速度", "num": 160, "unit": "km/h", "decimals": 0, "color": "#ff4d4f" },
-      "cameraStart": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] },
-      "cameraEnd": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] }
+      "scale": "sky",
+      "heroAction": "run_flee",
+      "heroBubble": "",
+      "shake": 0.7,
+      "intensity": 1,
+      "metric": {
+        "label": "歩行速度",
+        "num": 160,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#ff4d4f"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          26,
+          48,
+          46
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          38,
+          72,
+          62
+        ],
+        "lookAt": [
+          0,
+          2,
+          0
+        ]
+      }
     },
     {
       "id": "b06",
       "speaker": "partner",
-      "text": "さすがに速すぎなのでブレーキ！みんなゆっくり安全なスピードまで減速してきました。",
-      "caption": [{ "text": "ブレーキ開始！", "accent": "cyan" }],
-      "subCaption": "ゆっくり安全速度へ\n街が落ち着きを取り戻す",
-      "sectionLabel": "減速中",
-      "speedBadge": "▶▶ ×3",
-      "intensity": 0.30,
-      "metric": { "label": "歩行速度", "num": 25, "unit": "km/h", "decimals": 0, "color": "#38bdf8" },
-      "cameraStart": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] },
-      "cameraEnd": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] }
+      "text": "ちなみに160キロで曲がり角に突っ込むと遠心力で吹き飛び、靴底も摩擦で一瞬で溶けます。",
+      "caption": [
+        {
+          "text": "靴底が溶けて\n",
+          "accent": false
+        },
+        {
+          "text": "角も曲がれない！",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "東京〜大阪が徒歩3時間",
+      "sectionLabel": "60s：物理限界突破",
+      "speedBadge": "▶▶ ×40",
+      "scale": "city",
+      "heroAction": "run_flee",
+      "heroBubble": "靴が熱いぃ!!",
+      "shake": 0.5,
+      "intensity": 1,
+      "metric": {
+        "label": "安全に歩ける上限",
+        "num": 20,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#34d399"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          16,
+          20,
+          28
+        ],
+        "lookAt": [
+          -6,
+          2,
+          6
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -1.5,
+          4.8,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      }
     },
     {
       "id": "b07",
       "speaker": "host",
-      "text": "いつもの時速5キロにリセット！のんびり景色を見ながら歩ける今の速さが一番安心ですね。",
-      "caption": [{ "text": "時速5kmにリセット！", "accent": "emerald" }],
-      "subCaption": "景色を楽しめる\nいつもの速さがやっぱり最高！",
-      "sectionLabel": "5km/hでひと安心",
-      "speedBadge": "▶ ×1.0",
-      "intensity": 0.0,
-      "metric": { "label": "歩行速度", "num": 5, "unit": "km/h", "decimals": 0, "color": "#34d399" },
-      "cameraStart": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] },
-      "cameraEnd": { "pos": [6, 13, 24], "lookAt": [0, 2.2, -3] }
+      "text": "結局、10秒で靴が燃え尽きて強制終了！何キロまでなら使ってみたいかコメントで教えてね！",
+      "caption": [
+        {
+          "text": "結果：",
+          "accent": "amber"
+        },
+        {
+          "text": "靴が燃えて終了！",
+          "accent": false
+        }
+      ],
+      "subCaption": "やっぱり時速20kmが最強？",
+      "sectionLabel": "最終結果",
+      "speedBadge": "END",
+      "scale": "street",
+      "heroAction": "punchline",
+      "heroBubble": "足が限界…",
+      "shake": 0,
+      "intensity": 0.4,
+      "metric": {
+        "label": "生存確率",
+        "num": 12.5,
+        "unit": "%",
+        "decimals": 1,
+        "color": "#fbbf24"
+      },
+      "endingCard": {
+        "badge": "シミュレーション結果",
+        "score": "靴の寿命 10秒",
+        "scoreColor": "#34d399",
+        "comment": "時速20kmで止めるのが一番幸せ。"
+      },
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.6,
+          16.2
+        ],
+        "lookAt": [
+          -8.8,
+          1.6,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          10,
+          12,
+          22
+        ],
+        "lookAt": [
+          -4,
+          2,
+          4
+        ]
+      }
     }
   ]
 }
