@@ -103,9 +103,10 @@ async function renderChunk({
 
   const entryUrl = episode.renderer === "moshimo" ? `${url}/moshimo.html` : `${url}/index.html`;
   await page.goto(entryUrl, { waitUntil: "networkidle", timeout: 60000 });
+  const isCI = process.env.CI === "true" || process.platform !== "win32";
   await page.evaluate(
-    ([ep, tl, scale]) => window.initScene(ep, tl, scale),
-    [episode, timeline, renderScale]
+    ([ep, tl, scale, fast]) => window.initScene(ep, tl, scale, fast),
+    [episode, timeline, renderScale, isCI]
   );
 
   if (episode.renderer !== "moshimo") {
@@ -199,12 +200,12 @@ async function main() {
   const ffmpegBin = findBinary("ffmpeg");
 
   const isCI = process.env.CI === "true" || process.platform !== "win32";
-  const renderScale = Number(process.env.RENDER_SCALE || (isCI ? 2 / 3 : 1));
+  const renderScale = Number(process.env.RENDER_SCALE || (isCI ? 0.5 : 1));
   const vpW = Math.round(episode.video.width * renderScale);
   const vpH = Math.round(episode.video.height * renderScale);
-  // Keep FULL 30fps by default! Parallel workers make 30fps fast even on CPU-only CI runners.
+  // Keep FULL 30fps by default! On 4-vCPU CI runners, 2 workers avoids 3-way SwiftShader thread thrashing.
   const fps = Number(process.env.RENDER_FPS || episode.video.fps || 30);
-  const workers = Math.max(1, Math.min(4, Number(process.env.RENDER_WORKERS || (isCI ? 3 : 2))));
+  const workers = Math.max(1, Math.min(4, Number(process.env.RENDER_WORKERS || 2)));
 
   const totalFrames = Math.ceil(timeline.totalDurationSec * fps);
   const outMp4 = path.join(outDir, `${episode.id}.mp4`);

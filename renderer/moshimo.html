@@ -233,6 +233,11 @@
     .accent-red { color: #ff4d4f; }
     .accent-cyan { color: #38bdf8; }
     .accent-emerald { color: #34d399; }
+
+    body.ci-fast * {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
   </style>
 </head>
 <body>
@@ -819,9 +824,12 @@
       pAttr.needsUpdate = true;
     }
 
-    window.initScene = async function (ep, tl, renderScale = 1) {
+    window.initScene = async function (ep, tl, renderScale = 1, isFastCI = false) {
       episodeData = ep;
       timeline = tl;
+      if (isFastCI) {
+        document.body.classList.add("ci-fast");
+      }
 
       const topTitleEl = document.getElementById("top-title");
       if (Array.isArray(ep.topTitle)) {
@@ -843,7 +851,7 @@
       const canvas = document.getElementById("gl-canvas");
       renderer = new THREE.WebGLRenderer({
         canvas,
-        antialias: true,
+        antialias: !isFastCI,
         preserveDrawingBuffer: true
       });
       renderer.setSize(1080, 1920, false);
@@ -863,7 +871,8 @@
       dirLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
       dirLight.position.set(28, 46, 22);
       dirLight.castShadow = true;
-      dirLight.shadow.mapSize.set(1024, 1024);
+      const shadowSize = isFastCI ? 512 : 1024;
+      dirLight.shadow.mapSize.set(shadowSize, shadowSize);
       dirLight.shadow.camera.near = 5;
       dirLight.shadow.camera.far = 140;
       const d = 42;

@@ -282,6 +282,11 @@
     .maplibregl-ctrl-bottom-left {
       display: none !important;
     }
+
+    body.ci-fast * {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
   </style>
 </head>
 <body>
@@ -339,10 +344,13 @@
     const canvas = document.getElementById("overlay-canvas");
     const ctx = canvas.getContext("2d");
 
-    window.initScene = async function (ep, tl, renderScale = 1) {
+    window.initScene = async function (ep, tl, renderScale = 1, isFastCI = false) {
       episodeData = ep;
       timeline = tl;
       document.getElementById("topic-badge").textContent = ep.topicBadge || "地理検証";
+      if (isFastCI) {
+        document.body.classList.add("ci-fast");
+      }
       if (renderScale !== 1) {
         const stage = document.getElementById("stage");
         stage.style.transform = `scale(${renderScale})`;
@@ -411,6 +419,7 @@
         bearing: firstCam.bearing,
         interactive: false,
         attributionControl: false,
+        antialias: !isFastCI,
         fadeDuration: 0,
         preserveDrawingBuffer: true
       });
