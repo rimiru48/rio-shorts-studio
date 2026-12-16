@@ -9,11 +9,11 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body {
-      width: 1080px;
-      height: 1920px;
+      margin: 0;
+      padding: 0;
       overflow: hidden;
       background: #030712;
-      font-family: "Yu Gothic UI", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      font-family: "Noto Sans CJK JP", "Yu Gothic UI", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
       color: #ffffff;
       -webkit-font-smoothing: antialiased;
     }
@@ -23,6 +23,7 @@
       width: 1080px;
       height: 1920px;
       overflow: hidden;
+      transform-origin: top left;
       background: radial-gradient(circle at 50% 42%, #0c1a38 0%, #050b18 65%, #02040a 100%);
     }
 
@@ -338,10 +339,18 @@
     const canvas = document.getElementById("overlay-canvas");
     const ctx = canvas.getContext("2d");
 
-    window.initScene = async function (ep, tl) {
+    window.initScene = async function (ep, tl, renderScale = 1) {
       episodeData = ep;
       timeline = tl;
       document.getElementById("topic-badge").textContent = ep.topicBadge || "地理検証";
+      if (renderScale !== 1) {
+        const stage = document.getElementById("stage");
+        stage.style.transform = `scale(${renderScale})`;
+        document.documentElement.style.width = `${Math.round(1080 * renderScale)}px`;
+        document.documentElement.style.height = `${Math.round(1920 * renderScale)}px`;
+        document.body.style.width = `${Math.round(1080 * renderScale)}px`;
+        document.body.style.height = `${Math.round(1920 * renderScale)}px`;
+      }
 
       // Real cloudless satellite earth (EOX Sentinel-2 Cloudless 2021 - CC BY 4.0) + clean vector-like bright overlay labels/borders
       const style = {
@@ -836,7 +845,24 @@
       }
     }
 
-    window.renderAt = async function (timeSec) {
+    // Pre-warm map tiles at start/mid/end camera keyframes of every beat so frame rendering never stalls on network I/O
+    window.prewarmTiles = async function () {
+      for (const epBeat of episodeData.beats) {
+        const keys = [0, 0.5, 1];
+        for (const k of keys) {
+          const lng = lerpLng(epBeat.cameraStart.center[0], epBeat.cameraEnd.center[0], k);
+          const lat = lerp(epBeat.cameraStart.center[1], epBeat.cameraEnd.center[1], k);
+          const zoom = lerp(epBeat.cameraStart.zoom, epBeat.cameraEnd.zoom, k);
+          const pitch = lerp(epBeat.cameraStart.pitch, epBeat.cameraEnd.pitch, k);
+          const bearing = lerp(epBeat.cameraStart.bearing, epBeat.cameraEnd.bearing, k);
+          map.jumpTo({ center: [lng, lat], zoom, pitch, bearing });
+          await window.waitForTilesReady(1800);
+        }
+      }
+      return true;
+    };
+
+    window.renderAt = async function (timeSec, waitTiles = false) {
       const totalDuration = timeline.totalDurationSec;
       const t = Math.max(0, Math.min(totalDuration - 0.001, timeSec));
 
@@ -862,9 +888,11 @@
         bearing
       });
 
-      await window.waitForTilesReady(1800);
-      // Wait 1 rAF so MapLibre commits the WebGL frame cleanly
-      await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+      if (waitTiles) {
+        await window.waitForTilesReady(900);
+      }
+      // Wait 1 rAF so MapLibre commits the WebGL frame cleanly without double-rendering
+      await new Promise((r) => requestAnimationFrame(r));
 
       const progressFill = updateBeatDOM(epBeat, beatProg);
       progressFill.style.width = `${clamp01(t / totalDuration) * 100}%`;

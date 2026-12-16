@@ -2,8 +2,8 @@ name: Daily Synced Map Shorts -> Google Drive Queue
 
 on:
   schedule:
-    # 毎日 09:00 / 15:00 / 20:00 JST (= 00:00 / 06:00 / 11:00 UTC) の1日3本を自動生成（PC電源OFFで動作）
-    - cron: "0 0,6,11 * * *"
+    # 毎日 09:17 / 15:17 / 20:17 JST (= 00:17 / 06:17 / 11:17 UTC) の1日3本を自動生成（混雑する :00 を回避）
+    - cron: "17 0,6,11 * * *"
   workflow_dispatch:
     inputs:
       topic:
@@ -26,7 +26,7 @@ permissions:
 jobs:
   generate-render-upload:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
