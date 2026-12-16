@@ -6,6 +6,16 @@
       "title": "実は『札幌』、ローマやニューヨークとほぼ同じ緯度なのに雪が5m降る理由 #雑学 #地理 #札幌",
       "topicBadge": "地理パラドックス検証",
       "generatedAt": "2026-12-16T02:27:10+09:00"
+    },
+    {
+      "id": "20261216_18_greenland_africa_mercator",
+      "slug": "greenland_africa_mercator",
+      "title": "世界地図の最大の嘘？グリーンランドとアフリカは同じ大きさに見えるのに実は14倍差 #雑学 #地理 #世界地図",
+      "topicBadge": "地図の錯覚",
+      "kind": "map",
+      "source": "gdrive-gemini",
+      "driveFileName": "20261216_02_greenland_africa_mercator.json",
+      "generatedAt": "2026-12-16T09:47:00.812Z"
     }
   ]
 }

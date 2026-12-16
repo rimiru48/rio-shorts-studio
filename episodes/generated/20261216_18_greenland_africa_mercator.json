@@ -1,0 +1,549 @@
+{
+  "id": "20261216_18_greenland_africa_mercator",
+  "title": "世界地図の最大の嘘？グリーンランドとアフリカは同じ大きさに見えるのに実は14倍差 #雑学 #地理 #世界地図",
+  "topicBadge": "地図の錯覚",
+  "tags": [
+    "雑学",
+    "地理",
+    "世界地図",
+    "科学",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    },
+    {
+      "asset": "Statistics Greenland / Encyclopaedia Britannica",
+      "url": "https://www.worldatlas.com/geography/why-greenland-looks-so-big-on-maps.html",
+      "license": "公的統計データ",
+      "attribution": "出典：グリーンランド統計局・Britannica"
+    },
+    {
+      "asset": "SimpleMapLab（メルカトル図法歪み解析）",
+      "url": "https://www.simplemaplab.com/blog/why-does-greenland-look-bigger-than-africa",
+      "license": "地理統計データ",
+      "attribution": "出典：CIA World Factbook等"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "いつもの世界地図を見ると、グリーンランドとアフリカ大陸はほぼ同じ大きさに見えますよね。実はこれ巨大な錯覚です。",
+      "caption": [
+        {
+          "text": "世界地図では同じサイズ？\n実は",
+          "accent": false
+        },
+        {
+          "text": "とんでもない錯覚",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "世界地図の違和感",
+      "cameraStart": {
+        "center": [
+          -12,
+          38
+        ],
+        "zoom": 1.7,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -12,
+          42
+        ],
+        "zoom": 2.1,
+        "pitch": 26,
+        "bearing": 4
+      },
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "pins": [
+        {
+          "id": "greenland",
+          "name": "グリーンランド",
+          "sub": "地図上では巨大",
+          "lng": -42.6,
+          "lat": 71.71,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "africa",
+          "name": "アフリカ大陸",
+          "sub": "実は圧倒的に広い",
+          "lng": 20,
+          "lat": 2,
+          "color": "#F59E0B"
+        }
+      ],
+      "metricCard": null,
+      "chart": null
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "実際の面積を比べると、グリーンランドは約217万平方kmなのに対し、アフリカ大陸は約3037万平方kmもあります。",
+      "caption": [
+        {
+          "text": "実際の面積を比べると\n",
+          "accent": false
+        },
+        {
+          "text": "アフリカが約14倍も広い",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "実面積の衝撃",
+      "cameraStart": {
+        "center": [
+          20,
+          2
+        ],
+        "zoom": 2.2,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          20,
+          2
+        ],
+        "zoom": 2.8,
+        "pitch": 30,
+        "bearing": -5
+      },
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -42.6,
+          71.71
+        ],
+        "to": [
+          20,
+          2
+        ],
+        "color": "#F59E0B",
+        "arcLiftDeg": 10,
+        "label": "実際の面積差 約14倍"
+      },
+      "pins": [
+        {
+          "id": "greenland",
+          "name": "グリーンランド",
+          "sub": "約217万km²",
+          "lng": -42.6,
+          "lat": 71.71,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "africa",
+          "name": "アフリカ大陸",
+          "sub": "約3,037万km²",
+          "lng": 20,
+          "lat": 2,
+          "color": "#F59E0B"
+        }
+      ],
+      "metricCard": {
+        "title": "実際の面積比較",
+        "items": [
+          {
+            "label": "アフリカ大陸",
+            "value": "約3,037万km²",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "グリーンランド",
+            "value": "約217万km²",
+            "color": "#38BDF8"
+          }
+        ]
+      },
+      "chart": null
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "なんとアフリカはグリーンランド約14個分。アフリカの中のコンゴ民主共和国1国にすら、実は面積で負けているのです。",
+      "caption": [
+        {
+          "text": "コンゴ民主共和国",
+          "accent": "emerald"
+        },
+        {
+          "text": "1国より\nグリーンランドは",
+          "accent": false
+        },
+        {
+          "text": "実は小さい",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "1国にも負ける広さ",
+      "cameraStart": {
+        "center": [
+          23.66,
+          -2.88
+        ],
+        "zoom": 3.5,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          23.66,
+          -2.88
+        ],
+        "zoom": 4.5,
+        "pitch": 36,
+        "bearing": 6
+      },
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "pins": [
+        {
+          "id": "drc",
+          "name": "コンゴ民主共和国",
+          "sub": "約234万km²",
+          "lng": 23.66,
+          "lat": -2.88,
+          "color": "#34D399"
+        }
+      ],
+      "metricCard": null,
+      "chart": null
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "原因は1569年に作られたメルカトル図法。丸い地球を円筒に開くため、極に近づくほど面積が猛烈に引き伸ばされます。",
+      "caption": [
+        {
+          "text": "メルカトル図法",
+          "accent": "cyan"
+        },
+        {
+          "text": "の性質で\n高緯度ほど",
+          "accent": false
+        },
+        {
+          "text": "面積が極端に膨張",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "メルカトル図法の罠",
+      "cameraStart": {
+        "center": [
+          -42.6,
+          65
+        ],
+        "zoom": 2.4,
+        "pitch": 25,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -42.6,
+          71.71
+        ],
+        "zoom": 3.4,
+        "pitch": 36,
+        "bearing": -6
+      },
+      "projection": "globe",
+      "latitudeLine": {
+        "lat": 72,
+        "startLng": 0,
+        "endLng": 140,
+        "label": "北緯 72°（面積約10倍超）"
+      },
+      "windFlow": null,
+      "routeArc": null,
+      "pins": [
+        {
+          "id": "greenland",
+          "name": "グリーンランド",
+          "sub": "中心は北緯72°付近",
+          "lng": -42.6,
+          "lat": 71.71,
+          "color": "#38BDF8"
+        }
+      ],
+      "metricCard": {
+        "title": "地図上の拡大率",
+        "items": [
+          {
+            "label": "北緯60°",
+            "value": "面積 4.0倍",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "北緯72°",
+            "value": "面積 約10.5倍",
+            "color": "#FF4D4F"
+          }
+        ]
+      },
+      "chart": null
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "グリーンランドは北緯72度付近にあるため地図上で十数倍に膨らみ、赤道直下のアフリカはほぼ実寸のまま描かれます。",
+      "caption": [
+        {
+          "text": "赤道直下の",
+          "accent": false
+        },
+        {
+          "text": "アフリカはほぼ実寸\n",
+          "accent": "emerald"
+        },
+        {
+          "text": "極に近い地域だけ",
+          "accent": false
+        },
+        {
+          "text": "巨大化",
+          "accent": "amber"
+        }
+      ],
+      "sectionLabel": "赤道と極の格差",
+      "cameraStart": {
+        "center": [
+          15,
+          0
+        ],
+        "zoom": 2.4,
+        "pitch": 24,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          15,
+          0
+        ],
+        "zoom": 3,
+        "pitch": 32,
+        "bearing": 5
+      },
+      "projection": "globe",
+      "latitudeLine": {
+        "lat": 0,
+        "startLng": 0,
+        "endLng": 140,
+        "label": "赤道（緯度 0°・歪み最小）"
+      },
+      "windFlow": null,
+      "routeArc": null,
+      "pins": [
+        {
+          "id": "africa",
+          "name": "アフリカ大陸",
+          "sub": "赤道をまたぐ",
+          "lng": 20,
+          "lat": 2,
+          "color": "#F59E0B"
+        }
+      ],
+      "metricCard": null,
+      "chart": null
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "同じ理由で、実はグリーンランドの本当の広さは中東のサウジアラビアとほぼ同じ約215万平方kmしかありません。",
+      "caption": [
+        {
+          "text": "グリーンランドの真の広さは\n",
+          "accent": false
+        },
+        {
+          "text": "サウジアラビア",
+          "accent": "cyan"
+        },
+        {
+          "text": "とほぼ同じ",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "本当のライバル",
+      "cameraStart": {
+        "center": [
+          45.08,
+          23.89
+        ],
+        "zoom": 3.6,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          45.08,
+          23.89
+        ],
+        "zoom": 4.6,
+        "pitch": 38,
+        "bearing": -8
+      },
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [
+          -42.6,
+          71.71
+        ],
+        "to": [
+          45.08,
+          23.89
+        ],
+        "color": "#38BDF8",
+        "arcLiftDeg": 10,
+        "label": "ほぼ同じ実面積（約215万km²）"
+      },
+      "pins": [
+        {
+          "id": "saudi",
+          "name": "サウジアラビア",
+          "sub": "約215万km²",
+          "lng": 45.08,
+          "lat": 23.89,
+          "color": "#38BDF8"
+        }
+      ],
+      "metricCard": {
+        "title": "ほぼ同面積の2地域",
+        "items": [
+          {
+            "label": "グリーンランド",
+            "value": "約217万km²",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "サウジアラビア",
+            "value": "約215万km²",
+            "color": "#34D399"
+          }
+        ]
+      },
+      "chart": null
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "航海で角度を正確に保つために生まれたメルカトル図法。普段見る世界地図は、面積より方角を優先していたのです。",
+      "caption": [
+        {
+          "text": "世界地図は",
+          "accent": false
+        },
+        {
+          "text": "面積より方角",
+          "accent": "amber"
+        },
+        {
+          "text": "を優先\n地球儀で",
+          "accent": false
+        },
+        {
+          "text": "本当の広さ",
+          "accent": "emerald"
+        },
+        {
+          "text": "がわかる",
+          "accent": false
+        }
+      ],
+      "sectionLabel": "地図に隠された目的",
+      "cameraStart": {
+        "center": [
+          10,
+          25
+        ],
+        "zoom": 1.8,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          10,
+          25
+        ],
+        "zoom": 2.3,
+        "pitch": 30,
+        "bearing": 6
+      },
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "pins": [
+        {
+          "id": "greenland",
+          "name": "グリーンランド",
+          "sub": "実寸はアフリカの7%",
+          "lng": -42.6,
+          "lat": 71.71,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "africa",
+          "name": "アフリカ大陸",
+          "sub": "世界第2位の大陸",
+          "lng": 20,
+          "lat": 2,
+          "color": "#F59E0B"
+        }
+      ],
+      "metricCard": null,
+      "chart": null
+    }
+  ]
+}
