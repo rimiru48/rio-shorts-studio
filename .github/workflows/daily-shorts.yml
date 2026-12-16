@@ -99,7 +99,7 @@ jobs:
         run: node scripts/build.mjs "${{ steps.ep.outputs.episode_path }}"
 
       - name: Upload MP4 + JSON to Google Drive 投稿待ち (for existing GAS)
-        if: ${{ !github.event.inputs.skip_upload }}
+        if: ${{ github.event.inputs.skip_upload != 'true' }}
         env:
           GDRIVE_CLIENT_ID: ${{ secrets.GDRIVE_CLIENT_ID }}
           GDRIVE_CLIENT_SECRET: ${{ secrets.GDRIVE_CLIENT_SECRET }}
