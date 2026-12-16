@@ -1,6 +1,6 @@
 # 24時間完全自動化（PC電源OFF運用）セットアップ手順（初回5分）
 
-既存の Google ドライブ `YouTubeKids_自動投稿 / 投稿待ち`（ID: `1eZTzWHzJX8wAxNVJmv151A7NpfLllEaV`）と GAS `uploadNextVideo()` を**そのまま無改造で**使い続けます。
+既存の Google ドライブ `YouTubeKids_自動投稿 / 投稿待ち`（ID: `<YOUR_QUEUE_FOLDER_ID>`）と GAS `uploadNextVideo()` を**そのまま無改造で**使い続けます。
 
 ---
 
@@ -25,12 +25,12 @@ git push -u origin main
 ```
 
 ### Step 2: Gemini API キーを用意
-- Google AI Studio（`https://aistudio.google.com/apikey`）で `rioota48@gmail.com` の API キーを取得（無料枠 / 既存GCP `my-blog-auto` でOK）。
+- Google AI Studio（`https://aistudio.google.com/apikey`）で `your-email@gmail.com` の API キーを取得（無料枠 / 既存GCP `your-gcp-project` でOK）。
 
 ### Step 3: Google Drive OAuth2 のリフレッシュトークンを取得（1回だけ）
-1. Google Cloud Console（既存プロジェクト `my-blog-auto`）で **Google Drive API** を有効化
+1. Google Cloud Console（既存プロジェクト `your-gcp-project`）で **Google Drive API** を有効化
 2. **認証情報 ＞ 認証情報を作成 ＞ OAuth クライアント ID** → 種類「**デスクトップ アプリ**」を作成し、`クライアント ID` と `クライアント シークレット` を控える
-   - ※OAuth同意画面の「テストユーザー」に `rioota48@gmail.com` を追加しておく
+   - ※OAuth同意画面の「テストユーザー」に `your-email@gmail.com` を追加しておく
    - ※注意：OAuth同意画面が「テスト」状態のままだとリフレッシュトークンが7日で切れるため、同意画面のステータスを「**本番環境に公開**」にしておくと無期限で止まらなくなります（個人利用なのでGoogle審査は不要・ログイン時に「詳細→移動」を押すだけ）。
 3. PowerShell で付属の認証ヘルパーを1回実行：
 ```powershell
@@ -39,7 +39,7 @@ $env:GDRIVE_CLIENT_ID = "取得したクライアントID"
 $env:GDRIVE_CLIENT_SECRET = "取得したクライアントシークレット"
 & "C:\Program Files\nodejs\node.exe" scripts/setup_gdrive_oauth.mjs
 ```
-4. 表示されたURLをブラウザで開いて `rioota48@gmail.com` で許可 → ターミナルに表示された `GDRIVE_REFRESH_TOKEN` をコピー。
+4. 表示されたURLをブラウザで開いて `your-email@gmail.com` で許可 → ターミナルに表示された `GDRIVE_REFRESH_TOKEN` をコピー。
 
 ### Step 4: GitHub Secrets に4つ登録してテスト実行
 GitHub リポジトリの **Settings ＞ Secrets and variables ＞ Actions ＞ New repository secret** に以下4つを登録：
