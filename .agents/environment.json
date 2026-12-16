@@ -1,0 +1,9 @@
+{
+  "install": "bash scripts/setup-env.sh",
+  "terminals": [
+    {
+      "name": "voicevox-engine",
+      "command": "bash -lc 'exec \"$HOME/.local/bin/voicevox-engine\" run'"
+    }
+  ]
+}
