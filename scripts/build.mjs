@@ -101,23 +101,23 @@ async function renderChunk({
 
   page.on("pageerror", (err) => console.error(`[W${workerIdx} PageError]`, err.message));
 
-  await page.goto(url, { waitUntil: "networkidle", timeout: 60000 });
+  const entryUrl = episode.renderer === "moshimo" ? `${url}/moshimo.html` : `${url}/index.html`;
+  await page.goto(entryUrl, { waitUntil: "networkidle", timeout: 60000 });
   await page.evaluate(
     ([ep, tl, scale]) => window.initScene(ep, tl, scale),
     [episode, timeline, renderScale]
   );
 
-  // Pre-warm only the beats overlapping this worker's frame slice
-  const sliceStartSec = startFrame / fps;
-  const sliceEndSec = endFrame / fps;
-  await page.evaluate(
-    async ([sSec, eSec]) => {
-      const clamp = (x) => Math.max(0, Math.min(1, x));
-      for (let i = 0; i < window.episodeData?.beats?.length || 0; i++) {}
-      await window.prewarmTiles();
-    },
-    [sliceStartSec, sliceEndSec]
-  );
+  if (episode.renderer !== "moshimo") {
+    const sliceStartSec = startFrame / fps;
+    const sliceEndSec = endFrame / fps;
+    await page.evaluate(
+      async ([sSec, eSec]) => {
+        await window.prewarmTiles();
+      },
+      [sliceStartSec, sliceEndSec]
+    );
+  }
 
   const cdp = await page.context().newCDPSession(page);
   const vfArgs = renderScale !== 1

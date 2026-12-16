@@ -1,0 +1,157 @@
+{
+  "renderer": "moshimo",
+  "simMode": "gravity_drop",
+  "slug": "moshimo_gravity_half",
+  "title": "もしも地球の重力が10秒ごとに半分になったら？街と人が空へ浮かび出す！ #もしも #3D #雑学",
+  "topicBadge": "3Dもしもシミュレーション",
+  "topTitle": [
+    { "text": "もしも地球の ", "accent": false },
+    { "text": "重力", "accent": "cyan" },
+    { "text": " が\n10秒ごとに半分になったら？", "accent": false }
+  ],
+  "timerLabel": "重力減少スタート",
+  "tags": ["もしも", "3D", "重力", "雑学", "シミュレーション", "Shorts"],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "もしも地球の重力が10秒ごとに半分になっていったら、街の人や車はどうなるでしょうか？",
+      "caption": [
+        { "text": "地球の重力が ", "accent": false },
+        { "text": "10秒ごとに半分", "accent": "cyan" }
+      ],
+      "subCaption": "街の48人と車は\nどうなってしまうのか？",
+      "sectionLabel": "スタート 1.00G",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "重力", "num": 1.00, "unit": "G", "decimals": 2, "color": "#38bdf8" },
+      "cameraStart": { "pos": [5, 11, 24], "lookAt": [0, 2.5, -4] },
+      "cameraEnd": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "まずは0.5G、体重が一気に半分に！一歩踏み出すだけでフワッと高くジャンプできてしまいます。",
+      "caption": [
+        { "text": "0.50G：", "accent": "cyan" },
+        { "text": "体重が半分に！", "accent": false }
+      ],
+      "subCaption": "一歩踏み出すだけで\nフワッと空へ跳び上がる",
+      "sectionLabel": "第1段階 0.50G",
+      "speedBadge": "▶▶ ×4",
+      "intensity": 0.28,
+      "metric": { "label": "重力", "num": 0.50, "unit": "G", "decimals": 2, "color": "#38bdf8" },
+      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 2.0, -2] },
+      "cameraEnd": { "pos": [11, 8.5, 16], "lookAt": [0, 4.5, 0] }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "続いて0.25G！タイヤのグリップが消えて、走っていた車まで空へ浮かび始めました！",
+      "caption": [
+        { "text": "0.25G突破！", "accent": "amber" },
+        { "text": " 車まで浮上", "accent": false }
+      ],
+      "subCaption": "タイヤの摩擦も効かなくなり\n街ごとゆっくり空へ浮かぶ",
+      "sectionLabel": "浮遊開始 0.25G",
+      "speedBadge": "×1/2 スロー",
+      "intensity": 0.56,
+      "metric": { "label": "重力", "num": 0.25, "unit": "G", "decimals": 2, "color": "#fbbf24" },
+      "cameraStart": { "pos": [11, 8.5, 16], "lookAt": [0, 4.5, 0] },
+      "cameraEnd": { "pos": [-11, 13, 18], "lookAt": [0, 7.5, 0] }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "さらに0.12G、なんと月より軽い重力です。街中の人が空中でクルクル回り出しました！",
+      "caption": [
+        { "text": "0.12G（月より軽い）", "accent": "amber" }
+      ],
+      "subCaption": "街中の人が無重力のように\n空中でクルクル回り出す",
+      "sectionLabel": "月以下の重力 0.12G",
+      "speedBadge": "×1/4 スロー",
+      "intensity": 0.80,
+      "metric": { "label": "重力", "num": 0.12, "unit": "G", "decimals": 2, "color": "#f97316" },
+      "cameraStart": { "pos": [-11, 13, 18], "lookAt": [0, 7.5, 0] },
+      "cameraEnd": { "pos": [-13, 20, -14], "lookAt": [0, 11, 0] }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "ついに0.03G！空気まで宇宙へ逃げ始めるため、地球が星として保てなくなる超危険ラインです。",
+      "caption": [
+        { "text": "0.03Gの限界！", "accent": "red" },
+        { "text": " 空気が逃げる", "accent": false }
+      ],
+      "subCaption": "大気まで宇宙へ吹き飛び\n星として保てない危険ライン",
+      "sectionLabel": "極限 0.03G",
+      "speedBadge": "▶▶ ×12",
+      "intensity": 0.98,
+      "metric": { "label": "重力", "num": 0.03, "unit": "G", "decimals": 2, "color": "#ff4d4f" },
+      "cameraStart": { "pos": [-13, 20, -14], "lookAt": [0, 11, 0] },
+      "cameraEnd": { "pos": [7, 25, -20], "lookAt": [0, 12, 0] }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "危ない危ない、そろそろ重力を元に戻しましょう！みんなゆっくり地上へ降りてきます。",
+      "caption": [
+        { "text": "重力を戻して ", "accent": false },
+        { "text": "ソフト着陸！", "accent": "cyan" }
+      ],
+      "subCaption": "みんなゆっくり地上へ\n無事に降りてきた",
+      "sectionLabel": "重力回復中",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.45,
+      "metric": { "label": "重力", "num": 0.55, "unit": "G", "decimals": 2, "color": "#38bdf8" },
+      "cameraStart": { "pos": [7, 25, -20], "lookAt": [0, 12, 0] },
+      "cameraEnd": { "pos": [11, 11, 17], "lookAt": [0, 4, 0] }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "1.0Gに完全復帰！地面を歩けるのって、実は地球の重力のおかげなんですね。",
+      "caption": [
+        { "text": "1.00Gに復帰！", "accent": "emerald" }
+      ],
+      "subCaption": "地面を普通に歩けるのって\n実は重力のおかげ！",
+      "sectionLabel": "1.00Gでひと安心",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "重力", "num": 1.00, "unit": "G", "decimals": 2, "color": "#34d399" },
+      "cameraStart": { "pos": [11, 11, 17], "lookAt": [0, 4, 0] },
+      "cameraEnd": { "pos": [6, 13, 24], "lookAt": [0, 2.2, -3] }
+    }
+  ]
+}

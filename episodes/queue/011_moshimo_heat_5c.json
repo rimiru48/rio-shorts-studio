@@ -1,0 +1,159 @@
+{
+  "renderer": "moshimo",
+  "simMode": "heat",
+  "slug": "moshimo_heat_5c",
+  "title": "もしも街の気温が10秒ごとに5℃ずつ上がったら？65℃の世界がヤバすぎた #もしも #3D #雑学",
+  "topicBadge": "3Dもしもシミュレーション",
+  "topTitle": [
+    { "text": "もしも街の ", "accent": false },
+    { "text": "気温", "accent": "amber" },
+    { "text": " が\n10秒ごとに＋5℃したら？", "accent": false }
+  ],
+  "timerLabel": "気温上昇スタート",
+  "tags": ["もしも", "3D", "雑学", "シミュレーション", "科学", "Shorts"],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": { "width": 1080, "height": 1920, "fps": 30 },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "もしも街の気温が10秒ごとに5℃ずつ上がっていったら、人々はどこまで耐えられるでしょうか？",
+      "caption": [
+        { "text": "街の気温が ", "accent": false },
+        { "text": "＋5℃ずつ", "accent": "amber" },
+        { "text": " 上昇", "accent": false }
+      ],
+      "subCaption": "48人が暮らす街は\nどこまで耐えられる？",
+      "sectionLabel": "スタート 20℃（快適）",
+      "speedBadge": "▶▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "気温", "num": 20, "unit": "℃", "decimals": 0, "color": "#38bdf8" },
+      "cameraStart": { "pos": [5, 11, 24], "lookAt": [0, 2.5, -4] },
+      "cameraEnd": { "pos": [10, 6.5, 17], "lookAt": [0, 1.8, -2] }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "まずは25度から30度。少し汗ばむくらいの陽気ですが、街の人はまだ元気に歩いています。",
+      "caption": [
+        { "text": "25〜30℃：", "accent": "amber" },
+        { "text": "夏日の陽気", "accent": false }
+      ],
+      "subCaption": "少し汗ばむ程度で\nまだ普通に歩ける",
+      "sectionLabel": "第1段階 25〜30℃",
+      "speedBadge": "▶▶ ×5",
+      "intensity": 0.2,
+      "metric": { "label": "気温", "num": 28, "unit": "℃", "decimals": 0, "color": "#fbbf24" },
+      "cameraStart": { "pos": [10, 6.5, 17], "lookAt": [0, 1.8, -2] },
+      "cameraEnd": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "35度から40度を突破！アスファルトの照り返しがきつくなり、歩くスピードが一気に落ちてきました。",
+      "caption": [
+        { "text": "40℃突破！", "accent": "red" },
+        { "text": " 地面が灼熱に", "accent": false }
+      ],
+      "subCaption": "アスファルトの照り返しで\n歩くスピードが一気に低下",
+      "sectionLabel": "危険域 40℃",
+      "speedBadge": "▶▶ ×10",
+      "intensity": 0.48,
+      "metric": { "label": "気温", "num": 40, "unit": "℃", "decimals": 0, "color": "#f97316" },
+      "cameraStart": { "pos": [11, 5.2, 16], "lookAt": [2, 1.8, 0] },
+      "cameraEnd": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "そして50度！人間の体温をはるかに超え、外に出るだけで数分で危険なレベルに突入です。",
+      "caption": [
+        { "text": "50℃到達！", "accent": "red" },
+        { "text": " 体温超え", "accent": false }
+      ],
+      "subCaption": "外に出るだけで\n数分で危険なレベルに突入",
+      "sectionLabel": "非常事態 50℃",
+      "speedBadge": "▶▶ ×15",
+      "intensity": 0.72,
+      "metric": { "label": "気温", "num": 50, "unit": "℃", "decimals": 0, "color": "#ef4444" },
+      "cameraStart": { "pos": [-11, 5.5, 16], "lookAt": [0, 1.8, 0] },
+      "cameraEnd": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "ついに60度から65度！スマホも熱暴走で電源が落ち、街全体が巨大なサウナ状態になります。",
+      "caption": [
+        { "text": "65℃の灼熱！", "accent": "red" },
+        { "text": " 巨大サウナ状態", "accent": false }
+      ],
+      "subCaption": "スマホも熱暴走で停止し\n外での活動は限界",
+      "sectionLabel": "極限 65℃",
+      "speedBadge": "▶▶ ×20",
+      "intensity": 0.95,
+      "metric": { "label": "気温", "num": 65, "unit": "℃", "decimals": 0, "color": "#ff4d4f" },
+      "cameraStart": { "pos": [-12, 11, -13], "lookAt": [0, 2.5, 0] },
+      "cameraEnd": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "もし本当にこんな日が来たら、建物や車の中ですぐに体を冷やすしかありませんね。",
+      "caption": [
+        { "text": "迷わず ", "accent": false },
+        { "text": "涼しい室内へ避難！", "accent": "cyan" }
+      ],
+      "subCaption": "直射日光を避けて\nすぐに体を冷やすことが重要",
+      "sectionLabel": "クールダウン開始",
+      "speedBadge": "▶▶ ×2",
+      "intensity": 0.55,
+      "metric": { "label": "気温", "num": 40, "unit": "℃", "decimals": 0, "color": "#fbbf24" },
+      "cameraStart": { "pos": [7, 17, -20], "lookAt": [0, 3.0, 0] },
+      "cameraEnd": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "ここで22度にリセット！いつもの涼しい街に戻ってひと安心。夏はこまめに水分補給しましょう！",
+      "caption": [
+        { "text": "22℃にリセット！", "accent": "emerald" }
+      ],
+      "subCaption": "いつもの涼しい街に戻ってひと安心\n夏はこまめに水分補給を！",
+      "sectionLabel": "22℃でひと安心",
+      "speedBadge": "▶ ×1.0",
+      "intensity": 0.0,
+      "metric": { "label": "気温", "num": 22, "unit": "℃", "decimals": 0, "color": "#34d399" },
+      "cameraStart": { "pos": [11, 7.5, 16], "lookAt": [0, 2.0, 0] },
+      "cameraEnd": { "pos": [6, 13, 24], "lookAt": [0, 2.2, -3] }
+    }
+  ]
+}

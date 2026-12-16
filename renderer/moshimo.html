@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+  <title>Rio Shorts Studio — 3D Low-Poly Moshimo Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #0f172a;
+      font-family: "Noto Sans CJK JP", "Yu Gothic UI", "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      color: #ffffff;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #stage {
+      position: relative;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      transform-origin: top left;
+      background: #1e293b;
+    }
+
+    #gl-canvas {
+      position: absolute;
+      inset: 0;
+      width: 1080px;
+      height: 1920px;
+      display: block;
+    }
+
+    /* Subtle top & bottom gradient so borderless text pops cleanly */
+    #vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(2, 6, 23, 0.62) 0%, rgba(2, 6, 23, 0.22) 22%, rgba(2, 6, 23, 0) 36%, rgba(2, 6, 23, 0) 64%, rgba(2, 6, 23, 0.45) 78%, rgba(2, 6, 23, 0.80) 100%);
+    }
+
+    /* Top bar: Borderless title + left millisecond timer/speed/bar + compact right graph */
+    #top-bar {
+      position: absolute;
+      top: 56px;
+      left: 44px;
+      right: 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      pointer-events: none;
+    }
+
+    #top-title {
+      width: 100%;
+      text-align: center;
+      font-size: 40px;
+      line-height: 1.26;
+      font-weight: 900;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      -webkit-text-stroke: 2px rgba(2, 6, 23, 0.88);
+      paint-order: stroke fill;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+    }
+
+    .hud-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    /* Left block: @basuragnews + @yoneapp + @sekai_no_moshimo style timer block */
+    .timer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 340px;
+    }
+
+    .timer-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .timer-label {
+      font-size: 22px;
+      font-weight: 800;
+      color: rgba(248, 250, 252, 0.94);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+    }
+
+    .speed-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: #facc15;
+      color: #0f172a;
+      font-size: 20px;
+      font-weight: 900;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    .ms-timer {
+      font-size: 62px;
+      line-height: 1.04;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      -webkit-text-stroke: 2px rgba(2, 6, 23, 0.78);
+      paint-order: stroke fill;
+      text-shadow: 0 5px 18px rgba(0, 0, 0, 0.85);
+    }
+
+    .timer-progress-track {
+      width: 310px;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.28);
+      overflow: hidden;
+      margin-top: 2px;
+    }
+
+    .timer-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: #38bdf8;
+      box-shadow: 0 0 12px #38bdf8;
+    }
+
+    .stage-pill {
+      margin-top: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+      font-size: 20px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Compact transparent top-right telemetry graph (290px wide, @basuragnews style) */
+    #telemetry-hud {
+      width: 290px;
+      padding: 12px 16px 12px;
+      border-radius: 18px;
+      background: rgba(9, 15, 30, 0.54);
+      border: 1.5px solid rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .tele-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .tele-label {
+      font-size: 19px;
+      font-weight: 800;
+      color: rgba(248, 250, 252, 0.9);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+
+    .tele-value {
+      font-size: 38px;
+      line-height: 1;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
+    }
+
+    #graph-canvas {
+      width: 256px;
+      height: 88px;
+      display: block;
+    }
+
+    /* Bottom safe-zone borderless 2-tier caption (@yoneapp & @sekai_no_moshimo style) */
+    #caption-wrap {
+      position: absolute;
+      left: 48px;
+      right: 112px;
+      bottom: 274px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      text-align: center;
+      pointer-events: none;
+    }
+
+    #caption-headline {
+      font-size: 48px;
+      line-height: 1.28;
+      font-weight: 900;
+      letter-spacing: 0.015em;
+      white-space: pre-line;
+      color: #ffffff;
+      -webkit-text-stroke: 3px rgba(2, 6, 23, 0.92);
+      paint-order: stroke fill;
+      text-shadow:
+        0 6px 20px rgba(0, 0, 0, 0.95),
+        0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+
+    #caption-sub {
+      margin-top: 10px;
+      font-size: 27px;
+      line-height: 1.38;
+      font-weight: 800;
+      white-space: pre-line;
+      color: #f8fafc;
+      -webkit-text-stroke: 1.8px rgba(2, 6, 23, 0.88);
+      paint-order: stroke fill;
+      text-shadow: 0 3px 12px rgba(0, 0, 0, 0.95);
+    }
+
+    .accent-amber { color: #fbbf24; }
+    .accent-red { color: #ff4d4f; }
+    .accent-cyan { color: #38bdf8; }
+    .accent-emerald { color: #34d399; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl-canvas" width="1080" height="1920"></canvas>
+    <div id="vignette"></div>
+
+    <div id="top-bar">
+      <div id="top-title"></div>
+      <div class="hud-row">
+        <div class="timer-block">
+          <div class="timer-meta-row">
+            <span class="timer-label" id="timer-label">経過時間</span>
+            <span class="speed-badge" id="speed-badge">▶▶ ×1.0</span>
+          </div>
+          <div class="ms-timer" id="sim-timer">00:00.000</div>
+          <div class="timer-progress-track">
+            <div class="timer-progress-fill" id="progress-fill"></div>
+          </div>
+          <div class="stage-pill" id="section-label"></div>
+        </div>
+        <div id="telemetry-hud">
+          <div class="tele-head">
+            <span class="tele-label" id="metric-label">気温</span>
+            <span class="tele-value" id="metric-value">20℃</span>
+          </div>
+          <canvas id="graph-canvas" width="256" height="88"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div id="caption-wrap">
+      <div id="caption-headline"></div>
+      <div id="caption-sub"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import * as THREE from "https://unpkg.com/three@0.160.0/build/three.module.js";
+
+    const clamp01 = (x) => Math.max(0, Math.min(1, x));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function () {
+        a |= 0;
+        a = (a + 0x6d2b79f5) | 0;
+        let t = Math.imul(a ^ (a >>> 15), 1 | a);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    let episodeData = null;
+    let timeline = null;
+    let renderer = null;
+    let scene = null;
+    let camera = null;
+    let dirLight = null;
+    let hemiLight = null;
+    let waterMesh = null;
+    let particlePoints = null;
+    let particleSeeds = [];
+    let citizens = [];
+    let cars = [];
+    let trees = [];
+    let buildings = [];
+    let lastRenderedBeatId = null;
+
+    const graphCanvas = document.getElementById("graph-canvas");
+    const gctx = graphCanvas.getContext("2d");
+
+    function createCitizen(jacketColor, skinColor, pantsColor) {
+      const group = new THREE.Group();
+      const matJacket = new THREE.MeshLambertMaterial({ color: jacketColor });
+      const matSkin = new THREE.MeshLambertMaterial({ color: skinColor });
+      const matPants = new THREE.MeshLambertMaterial({ color: pantsColor });
+      const matHair = new THREE.MeshLambertMaterial({ color: 0x1e293b });
+      const matEye = new THREE.MeshBasicMaterial({ color: 0x0f172a });
+
+      const legGeo = new THREE.BoxGeometry(0.16, 0.58, 0.16);
+      const leftLeg = new THREE.Mesh(legGeo, matPants);
+      leftLeg.position.set(-0.11, 0.29, 0);
+      leftLeg.castShadow = true;
+      const rightLeg = new THREE.Mesh(legGeo, matPants);
+      rightLeg.position.set(0.11, 0.29, 0);
+      rightLeg.castShadow = true;
+
+      const torso = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.64, 0.26), matJacket);
+      torso.position.set(0, 0.90, 0);
+      torso.castShadow = true;
+
+      const armGeo = new THREE.BoxGeometry(0.14, 0.56, 0.14);
+      const leftArm = new THREE.Mesh(armGeo, matJacket);
+      leftArm.position.set(-0.32, 0.90, 0);
+      const rightArm = new THREE.Mesh(armGeo, matJacket);
+      rightArm.position.set(0.32, 0.90, 0);
+
+      const headGroup = new THREE.Group();
+      headGroup.position.set(0, 1.44, 0);
+
+      const head = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.34, 0.34), matSkin);
+      head.castShadow = true;
+      headGroup.add(head);
+
+      const hair = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.12, 0.36), matHair);
+      hair.position.set(0, 0.15, -0.01);
+      headGroup.add(hair);
+
+      const eyeGeo = new THREE.BoxGeometry(0.045, 0.045, 0.03);
+      const eyeL = new THREE.Mesh(eyeGeo, matEye);
+      eyeL.position.set(-0.075, 0.01, 0.17);
+      const eyeR = new THREE.Mesh(eyeGeo, matEye);
+      eyeR.position.set(0.075, 0.01, 0.17);
+      headGroup.add(eyeL, eyeR);
+
+      group.add(leftLeg, rightLeg, torso, leftArm, rightArm, headGroup);
+      group.userData = { leftLeg, rightLeg, leftArm, rightArm, headGroup, torso };
+      return group;
+    }
+
+    function createLowPolyCar(color) {
+      const g = new THREE.Group();
+      const bodyMat = new THREE.MeshLambertMaterial({ color });
+      const cabinMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
+      const wheelMat = new THREE.MeshLambertMaterial({ color: 0x111827 });
+
+      const base = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.62, 3.2), bodyMat);
+      base.position.y = 0.52;
+      base.castShadow = true;
+      const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.42, 0.56, 1.7), cabinMat);
+      cabin.position.set(0, 1.06, -0.15);
+      cabin.castShadow = true;
+      g.add(base, cabin);
+
+      const wGeo = new THREE.BoxGeometry(0.24, 0.42, 0.42);
+      for (const [wx, wz] of [[-0.82, 0.95], [0.82, 0.95], [-0.82, -0.95], [0.82, -0.95]]) {
+        const w = new THREE.Mesh(wGeo, wheelMat);
+        w.position.set(wx, 0.24, wz);
+        g.add(w);
+      }
+      return g;
+    }
+
+    function buildCityDiorama(seed = 20261216) {
+      const rand = mulberry32(seed);
+
+      const ground = new THREE.Mesh(
+        new THREE.PlaneGeometry(180, 180),
+        new THREE.MeshLambertMaterial({ color: 0x64b36b })
+      );
+      ground.rotation.x = -Math.PI / 2;
+      ground.receiveShadow = true;
+      scene.add(ground);
+
+      const roadMat = new THREE.MeshLambertMaterial({ color: 0x334155 });
+      const sideMat = new THREE.MeshLambertMaterial({ color: 0xcbd5e1 });
+      const stripeMat = new THREE.MeshBasicMaterial({ color: 0xf8fafc });
+
+      const roadNS = new THREE.Mesh(new THREE.BoxGeometry(12, 0.06, 160), roadMat);
+      roadNS.position.y = 0.03;
+      roadNS.receiveShadow = true;
+      const roadEW = new THREE.Mesh(new THREE.BoxGeometry(160, 0.06, 12), roadMat);
+      roadEW.position.y = 0.035;
+      roadEW.receiveShadow = true;
+      scene.add(roadNS, roadEW);
+
+      for (const [qx, qz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+        const sw = new THREE.Mesh(new THREE.BoxGeometry(44, 0.16, 44), sideMat);
+        sw.position.set(qx * 29, 0.08, qz * 29);
+        sw.receiveShadow = true;
+        scene.add(sw);
+      }
+
+      for (let i = -4; i <= 4; i += 2) {
+        const z1 = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.07, 3.2), stripeMat);
+        z1.position.set(i * 1.15, 0.04, 8.2);
+        const z2 = z1.clone();
+        z2.position.set(i * 1.15, 0.04, -8.2);
+        scene.add(z1, z2);
+      }
+
+      const bColors = [0xe2e8f0, 0xbfdbfe, 0xfde68a, 0xfecdd3, 0xc7d2fe, 0xd1fae5];
+      const winMat = new THREE.MeshBasicMaterial({ color: 0xfef08a });
+      const placements = [
+        [-19, -19], [-19, -31], [-31, -19], [-31, -33], [-42, -22], [-22, -42],
+        [19, -19], [19, -31], [31, -19], [31, -33], [42, -22], [22, -42],
+        [-19, 19], [-19, 31], [-31, 19], [-31, 33], [-42, 22], [-22, 42],
+        [19, 19], [19, 31], [31, 19], [31, 33], [42, 22], [22, 42]
+      ];
+
+      placements.forEach(([bx, bz], idx) => {
+        const w = 6 + rand() * 4.2;
+        const d = 6 + rand() * 4.2;
+        const h = 8 + rand() * 19;
+        const mat = new THREE.MeshLambertMaterial({ color: bColors[idx % bColors.length] });
+        const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        b.position.set(bx, h / 2, bz);
+        b.castShadow = true;
+        b.receiveShadow = true;
+        scene.add(b);
+        buildings.push({ mesh: b, baseY: h / 2 });
+
+        const rows = Math.floor(h / 3.4);
+        for (let r = 1; r <= rows; r++) {
+          for (const wx of [-w * 0.24, w * 0.24]) {
+            const win = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.3, 0.15), winMat);
+            win.position.set(bx + wx, r * 3.0, bz + (bz < 0 ? d / 2 + 0.05 : -d / 2 - 0.05));
+            scene.add(win);
+          }
+        }
+      });
+
+      const trunkMat = new THREE.MeshLambertMaterial({ color: 0x78350f });
+      const leafMat = new THREE.MeshLambertMaterial({ color: 0x22c55e });
+      for (let i = 0; i < 18; i++) {
+        const angle = (i / 18) * Math.PI * 2;
+        const rad = 11 + (i % 3) * 9;
+        const tx = Math.cos(angle) * rad;
+        const tz = Math.sin(angle) * rad;
+        if (Math.abs(tx) < 7.5 || Math.abs(tz) < 7.5) continue;
+        const tGroup = new THREE.Group();
+        tGroup.position.set(tx, 0, tz);
+        const trunk = new THREE.Mesh(new THREE.BoxGeometry(0.45, 2.0, 0.45), trunkMat);
+        trunk.position.y = 1.0;
+        const crown = new THREE.Mesh(new THREE.ConeGeometry(1.6, 3.4, 6), leafMat);
+        crown.position.y = 3.2;
+        crown.castShadow = true;
+        tGroup.add(trunk, crown);
+        scene.add(tGroup);
+        trees.push({ group: tGroup, phase: rand() * Math.PI * 2 });
+      }
+
+      const jacketPalette = [0xef4444, 0x3b82f6, 0x10b981, 0xf59e0b, 0xec4899, 0x8b5cf6, 0x06b6d4, 0xf97316];
+      const skinPalette = [0xfde68a, 0xfed7aa, 0xf5d0a9];
+      const pantsPalette = [0x1e293b, 0x334155, 0x475569];
+
+      for (let i = 0; i < 48; i++) {
+        const mesh = createCitizen(
+          jacketPalette[i % jacketPalette.length],
+          skinPalette[i % skinPalette.length],
+          pantsPalette[i % pantsPalette.length]
+        );
+        // Keep all 48 citizens lively inside the open central plaza, sidewalks, and crosswalks (never hidden behind outer buildings)
+        const zone = i % 4;
+        const baseX = zone === 0 ? -8 - rand() * 5.5 : zone === 1 ? 8 + rand() * 5.5 : (rand() - 0.5) * 22;
+        const baseZ = zone === 2 ? -8 - rand() * 5.5 : zone === 3 ? 8 + rand() * 5.5 : (rand() - 0.5) * 22;
+        const dirAngle = rand() * Math.PI * 2;
+        const walkSpeed = 1.1 + rand() * 1.1;
+        mesh.position.set(baseX, 0.16, baseZ);
+        mesh.rotation.y = dirAngle;
+        scene.add(mesh);
+
+        citizens.push({
+          mesh,
+          baseX,
+          baseZ,
+          dirAngle,
+          walkSpeed,
+          phase: rand() * Math.PI * 2,
+          floatSeed: rand()
+        });
+      }
+
+      const carColors = [0xff4d4f, 0x38bdf8, 0xfbbf24, 0x34d399, 0xa855f7, 0xf8fafc, 0xf97316, 0x60a5fa];
+      for (let i = 0; i < 8; i++) {
+        const car = createLowPolyCar(carColors[i]);
+        const axis = i % 2 === 0 ? "z" : "x";
+        const lane = i < 4 ? -2.8 : 2.8;
+        const dir = i < 4 ? 1 : -1;
+        const startPos = -55 + (i * 15) % 110;
+        if (axis === "z") {
+          car.position.set(lane, 0.08, startPos);
+          car.rotation.y = dir > 0 ? 0 : Math.PI;
+        } else {
+          car.position.set(startPos, 0.08, lane);
+          car.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+        }
+        scene.add(car);
+        cars.push({ mesh: car, axis, lane, dir, startPos, speed: 7 + (i % 3) * 2, floatSeed: rand() });
+      }
+
+      waterMesh = new THREE.Mesh(
+        new THREE.PlaneGeometry(180, 180),
+        new THREE.MeshLambertMaterial({ color: 0x0284c7, transparent: true, opacity: 0.62 })
+      );
+      waterMesh.rotation.x = -Math.PI / 2;
+      waterMesh.position.y = -2;
+      waterMesh.visible = false;
+      scene.add(waterMesh);
+
+      const pCount = 350;
+      const pGeo = new THREE.BufferGeometry();
+      const positions = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        const px = (rand() - 0.5) * 70;
+        const py = rand() * 28;
+        const pz = (rand() - 0.5) * 70;
+        positions[i * 3] = px;
+        positions[i * 3 + 1] = py;
+        positions[i * 3 + 2] = pz;
+        particleSeeds.push({ x: px, y: py, z: pz, speed: 0.6 + rand() * 1.4, phase: rand() * Math.PI * 2 });
+      }
+      pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
+      const pMat = new THREE.PointsMaterial({ color: 0xfbbf24, size: 0.45, transparent: true, opacity: 0 });
+      particlePoints = new THREE.Points(pGeo, pMat);
+      scene.add(particlePoints);
+    }
+
+    function drawTelemetryGraph(beatIdx, beatProg, totalBeats) {
+      gctx.clearRect(0, 0, 256, 88);
+
+      gctx.strokeStyle = "rgba(255, 255, 255, 0.14)";
+      gctx.lineWidth = 1;
+      for (const y of [16, 44, 72]) {
+        gctx.beginPath();
+        gctx.moveTo(0, y);
+        gctx.lineTo(256, y);
+        gctx.stroke();
+      }
+
+      const values = episodeData.beats.map((b) => Number(b.metric?.num ?? 0));
+      const minV = Math.min(...values);
+      const maxV = Math.max(...values);
+      const span = Math.max(1e-5, maxV - minV);
+
+      const xFor = (i) => 12 + (i / Math.max(1, totalBeats - 1)) * 232;
+      const yFor = (v) => 76 - ((v - minV) / span) * 60;
+
+      const exactIdx = Math.max(0, beatIdx - 1 + easeOutCubic(clamp01(beatProg / 0.35)));
+      const pts = [];
+      const steps = 60;
+      for (let s = 0; s <= steps; s++) {
+        const u = (s / steps) * exactIdx;
+        const i0 = Math.min(totalBeats - 1, Math.floor(u));
+        const i1 = Math.min(totalBeats - 1, i0 + 1);
+        const f = u - i0;
+        const v = lerp(values[i0], values[i1], easeInOutCubic(f));
+        pts.push([xFor(u), yFor(v)]);
+      }
+
+      if (pts.length >= 2) {
+        const curBeat = episodeData.beats[beatIdx];
+        const lineColor = curBeat.metric?.color || "#fbbf24";
+
+        const grad = gctx.createLinearGradient(0, 8, 0, 84);
+        grad.addColorStop(0, lineColor + "66");
+        grad.addColorStop(1, lineColor + "00");
+        gctx.fillStyle = grad;
+        gctx.beginPath();
+        gctx.moveTo(pts[0][0], 84);
+        pts.forEach(([x, y]) => gctx.lineTo(x, y));
+        gctx.lineTo(pts[pts.length - 1][0], 84);
+        gctx.closePath();
+        gctx.fill();
+
+        gctx.strokeStyle = lineColor;
+        gctx.lineWidth = 3.5;
+        gctx.lineCap = "round";
+        gctx.lineJoin = "round";
+        gctx.beginPath();
+        pts.forEach(([x, y], idx) => (idx === 0 ? gctx.moveTo(x, y) : gctx.lineTo(x, y)));
+        gctx.stroke();
+
+        const [tx, ty] = pts[pts.length - 1];
+        gctx.fillStyle = "#ffffff";
+        gctx.shadowColor = lineColor;
+        gctx.shadowBlur = 10;
+        gctx.beginPath();
+        gctx.arc(tx, ty, 5.5, 0, Math.PI * 2);
+        gctx.fill();
+        gctx.shadowBlur = 0;
+      }
+    }
+
+    function renderStyledSegments(el, segments) {
+      el.innerHTML = "";
+      for (const seg of segments || []) {
+        const span = document.createElement("span");
+        span.textContent = seg.text;
+        if (seg.accent === "amber") span.className = "accent-amber";
+        else if (seg.accent === "red") span.className = "accent-red";
+        else if (seg.accent === "cyan") span.className = "accent-cyan";
+        else if (seg.accent === "emerald") span.className = "accent-emerald";
+        el.appendChild(span);
+      }
+    }
+
+    function updateBeatHUD(beat, beatProg, timeSec, prevBeat) {
+      const progressFill = document.getElementById("progress-fill");
+      const sectionLabel = document.getElementById("section-label");
+      const speedBadge = document.getElementById("speed-badge");
+      const headlineEl = document.getElementById("caption-headline");
+      const subEl = document.getElementById("caption-sub");
+      const metricLabel = document.getElementById("metric-label");
+      const metricValue = document.getElementById("metric-value");
+      const simTimer = document.getElementById("sim-timer");
+
+      // Millisecond timer: MM:SS.mmm
+      const mins = String(Math.floor(timeSec / 60)).padStart(2, "0");
+      const wholeSecs = Math.floor(timeSec % 60);
+      const millis = String(Math.floor((timeSec % 1) * 1000)).padStart(3, "0");
+      simTimer.textContent = `${mins}:${String(wholeSecs).padStart(2, "0")}.${millis}`;
+
+      // Ramp smoothly from previous beat's metric to THIS beat's target in first 35% of beat, then hold so caption & HUD match!
+      const mPrev = prevBeat?.metric || beat.metric || { label: "指数", num: 0, unit: "", decimals: 0, color: "#fbbf24" };
+      const mCur = beat.metric || { label: "指数", num: 0, unit: "", decimals: 0, color: "#fbbf24" };
+      const rampT = easeOutCubic(clamp01(beatProg / 0.35));
+      const curNum = lerp(mPrev.num, mCur.num, rampT);
+      const decimals = mCur.decimals ?? 0;
+      const activeColor = mCur.color || "#38bdf8";
+
+      metricLabel.textContent = mCur.label;
+      metricValue.textContent = `${curNum.toFixed(decimals)}${mCur.unit || ""}`;
+      metricValue.style.color = activeColor;
+
+      progressFill.style.width = `${clamp01(timeSec / timeline.totalDurationSec) * 100}%`;
+      progressFill.style.background = activeColor;
+      progressFill.style.boxShadow = `0 0 12px ${activeColor}`;
+
+      if (lastRenderedBeatId !== beat.id) {
+        lastRenderedBeatId = beat.id;
+        sectionLabel.textContent = beat.sectionLabel || "";
+        if (beat.speedBadge) {
+          speedBadge.style.display = "inline-flex";
+          speedBadge.textContent = beat.speedBadge;
+        } else {
+          speedBadge.style.display = "none";
+        }
+        renderStyledSegments(headlineEl, beat.caption);
+        if (beat.subCaption) {
+          subEl.style.display = "block";
+          subEl.textContent = beat.subCaption;
+        } else {
+          subEl.style.display = "none";
+        }
+      }
+
+      const capEnter = easeOutCubic(clamp01(beatProg / 0.09));
+      const capWrap = document.getElementById("caption-wrap");
+      capWrap.style.opacity = String(capEnter);
+      capWrap.style.transform = `translateY(${(1 - capEnter) * 14}px)`;
+    }
+
+    function applySimulationState(simMode, intensity, timeSec) {
+      let skyColor = new THREE.Color(0x60a5fa);
+      let fogColor = new THREE.Color(0x93c5fd);
+
+      if (simMode === "heat") {
+        const c1 = new THREE.Color(0x60a5fa);
+        const c2 = new THREE.Color(0xf59e0b);
+        const c3 = new THREE.Color(0x991b1b);
+        skyColor = intensity < 0.5 ? c1.clone().lerp(c2, intensity * 2) : c2.clone().lerp(c3, (intensity - 0.5) * 2);
+        fogColor = skyColor.clone().lerp(new THREE.Color(0xfef3c7), 0.25);
+        dirLight.intensity = 1.3 + intensity * 0.9;
+      } else if (simMode === "gravity_drop") {
+        const c1 = new THREE.Color(0x38bdf8);
+        const c2 = new THREE.Color(0x1e1b4b);
+        skyColor = c1.clone().lerp(c2, intensity * 0.85);
+        fogColor = skyColor.clone();
+      } else if (simMode === "wind" || simMode === "flood") {
+        const c1 = new THREE.Color(0x60a5fa);
+        const c2 = new THREE.Color(0x334155);
+        skyColor = c1.clone().lerp(c2, intensity * 0.85);
+        fogColor = skyColor.clone();
+      }
+
+      scene.background = skyColor;
+      scene.fog.color = fogColor;
+
+      const speedMult = simMode === "speed" ? 1 + intensity * 6 : simMode === "heat" ? Math.max(0.25, 1 - intensity * 0.7) : 1;
+      citizens.forEach((c) => {
+        const walkDist = timeSec * c.walkSpeed * speedMult;
+        const wrap = (v, lim = 24) => {
+          const period = lim * 2;
+          const m = ((((v + lim) % period) + period) % period);
+          return m > lim ? period - m - lim : m - lim;
+        };
+        const px = wrap(c.baseX + Math.cos(c.dirAngle) * walkDist, 24);
+        const pz = wrap(c.baseZ + Math.sin(c.dirAngle) * walkDist, 24);
+
+        let py = 0.16;
+        let rx = 0;
+        let rz = 0;
+        let scaleY = 1;
+        const swing = Math.sin(timeSec * 6 * speedMult + c.phase) * 0.45;
+
+        if (simMode === "gravity_drop") {
+          const lift = Math.max(0, intensity - 0.12) * (10 + c.floatSeed * 18);
+          py = 0.16 + lift + Math.sin(timeSec * 1.6 + c.phase) * (intensity * 1.4);
+          rx = intensity * Math.sin(timeSec * 1.3 + c.phase) * 0.8;
+          rz = intensity * Math.cos(timeSec * 1.1 + c.phase) * 0.8;
+        } else if (simMode === "gravity_heavy") {
+          scaleY = Math.max(0.42, 1 - intensity * 0.55);
+        } else if (simMode === "heat") {
+          if (intensity > 0.65) {
+            rx = (intensity - 0.65) * 0.8;
+          }
+        } else if (simMode === "wind") {
+          rz = -intensity * 0.55;
+        } else if (simMode === "flood") {
+          const waterH = intensity * 6.5;
+          py = Math.max(0.16, waterH - 0.6 + Math.sin(timeSec * 3 + c.phase) * 0.15);
+        }
+
+        c.mesh.position.set(px, py, pz);
+        c.mesh.rotation.set(rx, c.dirAngle, rz);
+        c.mesh.scale.set(1, scaleY, 1);
+
+        const { leftLeg, rightLeg, leftArm, rightArm } = c.mesh.userData;
+        leftLeg.rotation.x = swing;
+        rightLeg.rotation.x = -swing;
+        leftArm.rotation.x = simMode === "gravity_drop" && intensity > 0.25 ? -1.4 : -swing * 0.8;
+        rightArm.rotation.x = simMode === "gravity_drop" && intensity > 0.25 ? -1.4 : swing * 0.8;
+      });
+
+      cars.forEach((car) => {
+        const carSpeed = simMode === "speed" ? car.speed * (1 + intensity * 4) : car.speed * Math.max(0.2, 1 - intensity * 0.5);
+        const travel = (((car.startPos + car.dir * timeSec * carSpeed + 60) % 120 + 120) % 120) - 60;
+        let cy = 0.08;
+        let crx = 0;
+        let crz = 0;
+        if (simMode === "gravity_drop" && intensity > 0.28) {
+          cy = 0.08 + (intensity - 0.28) * (8 + car.floatSeed * 14);
+          crx = Math.sin(timeSec * 1.1 + car.floatSeed * 6) * 0.45 * intensity;
+          crz = Math.cos(timeSec * 0.9 + car.floatSeed * 6) * 0.35 * intensity;
+        } else if (simMode === "flood") {
+          cy = Math.max(0.08, intensity * 6.5 - 0.4);
+        }
+        if (car.axis === "z") {
+          car.mesh.position.set(car.lane, cy, travel);
+        } else {
+          car.mesh.position.set(travel, cy, car.lane);
+        }
+        car.mesh.rotation.x = crx;
+        car.mesh.rotation.z = crz;
+      });
+
+      trees.forEach((t) => {
+        const swayAmp = simMode === "wind" ? 0.08 + intensity * 0.48 : 0.03;
+        t.group.rotation.z = Math.sin(timeSec * 3.5 + t.phase) * swayAmp + (simMode === "wind" ? -intensity * 0.25 : 0);
+      });
+
+      if (simMode === "flood" && intensity > 0.05) {
+        waterMesh.visible = true;
+        waterMesh.position.y = intensity * 6.5;
+      } else {
+        waterMesh.visible = false;
+      }
+
+      const pAttr = particlePoints.geometry.getAttribute("position");
+      const pMat = particlePoints.material;
+      if (simMode === "heat") {
+        pMat.color.setHex(intensity > 0.5 ? 0xff4d4f : 0xfbbf24);
+        pMat.opacity = Math.max(0, (intensity - 0.15) * 0.85);
+        for (let i = 0; i < particleSeeds.length; i++) {
+          const s = particleSeeds[i];
+          const py = ((s.y + timeSec * (3 + intensity * 8) * s.speed) % 28);
+          const px = s.x + Math.sin(timeSec * 2 + s.phase) * 0.8;
+          pAttr.setXYZ(i, px, py, s.z);
+        }
+      } else if (simMode === "gravity_drop") {
+        pMat.color.setHex(0x38bdf8);
+        pMat.opacity = Math.max(0, (intensity - 0.1) * 0.85);
+        for (let i = 0; i < particleSeeds.length; i++) {
+          const s = particleSeeds[i];
+          const py = ((s.y + timeSec * (2 + intensity * 10) * s.speed) % 30);
+          pAttr.setXYZ(i, s.x, py, s.z);
+        }
+      } else if (simMode === "wind") {
+        pMat.color.setHex(0xe2e8f0);
+        pMat.opacity = Math.max(0, intensity * 0.8);
+        for (let i = 0; i < particleSeeds.length; i++) {
+          const s = particleSeeds[i];
+          const px = ((((s.x + timeSec * (12 + intensity * 26) * s.speed) + 35) % 70) - 35);
+          pAttr.setXYZ(i, px, s.y * 0.7, s.z);
+        }
+      } else {
+        pMat.opacity = 0;
+      }
+      pAttr.needsUpdate = true;
+    }
+
+    window.initScene = async function (ep, tl, renderScale = 1) {
+      episodeData = ep;
+      timeline = tl;
+
+      const topTitleEl = document.getElementById("top-title");
+      if (Array.isArray(ep.topTitle)) {
+        renderStyledSegments(topTitleEl, ep.topTitle);
+      } else {
+        topTitleEl.textContent = ep.topTitle || ep.topicBadge || "もしもシミュレーション";
+      }
+      document.getElementById("timer-label").textContent = ep.timerLabel || "シミュレーション経過";
+
+      if (renderScale !== 1) {
+        const stage = document.getElementById("stage");
+        stage.style.transform = `scale(${renderScale})`;
+        document.documentElement.style.width = `${Math.round(1080 * renderScale)}px`;
+        document.documentElement.style.height = `${Math.round(1920 * renderScale)}px`;
+        document.body.style.width = `${Math.round(1080 * renderScale)}px`;
+        document.body.style.height = `${Math.round(1920 * renderScale)}px`;
+      }
+
+      const canvas = document.getElementById("gl-canvas");
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        antialias: true,
+        preserveDrawingBuffer: true
+      });
+      renderer.setSize(1080, 1920, false);
+      renderer.setPixelRatio(1);
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x60a5fa);
+      scene.fog = new THREE.FogExp2(0x93c5fd, 0.0065);
+
+      camera = new THREE.PerspectiveCamera(46, 1080 / 1920, 0.5, 250);
+
+      hemiLight = new THREE.HemisphereLight(0xffffff, 0x334155, 0.85);
+      scene.add(hemiLight);
+
+      dirLight = new THREE.DirectionalLight(0xfffbeb, 1.35);
+      dirLight.position.set(28, 46, 22);
+      dirLight.castShadow = true;
+      dirLight.shadow.mapSize.set(1024, 1024);
+      dirLight.shadow.camera.near = 5;
+      dirLight.shadow.camera.far = 140;
+      const d = 42;
+      dirLight.shadow.camera.left = -d;
+      dirLight.shadow.camera.right = d;
+      dirLight.shadow.camera.top = d;
+      dirLight.shadow.camera.bottom = -d;
+      scene.add(dirLight);
+
+      buildCityDiorama(20261216);
+      return true;
+    };
+
+    window.prewarmTiles = async function () {
+      return true;
+    };
+
+    window.renderAt = async function (timeSec) {
+      const totalDuration = timeline.totalDurationSec;
+      const t = Math.max(0, Math.min(totalDuration - 0.001, timeSec));
+
+      let beatIdx = timeline.beats.findIndex((b) => t >= b.startSec && t < b.endSec);
+      if (beatIdx === -1) beatIdx = timeline.beats.length - 1;
+
+      const tlBeat = timeline.beats[beatIdx];
+      const epBeat = episodeData.beats[beatIdx];
+      const prevEpBeat = episodeData.beats[Math.max(0, beatIdx - 1)];
+      const beatProg = clamp01((t - tlBeat.startSec) / Math.max(0.05, tlBeat.durationSec));
+      const camT = easeInOutCubic(beatProg);
+
+      const c0 = epBeat.cameraStart || { pos: [8, 12, 24], lookAt: [0, 2.5, 0] };
+      const c1 = epBeat.cameraEnd || c0;
+      camera.position.set(
+        lerp(c0.pos[0], c1.pos[0], camT),
+        lerp(c0.pos[1], c1.pos[1], camT),
+        lerp(c0.pos[2], c1.pos[2], camT)
+      );
+      camera.lookAt(
+        lerp(c0.lookAt[0], c1.lookAt[0], camT),
+        lerp(c0.lookAt[1], c1.lookAt[1], camT),
+        lerp(c0.lookAt[2], c1.lookAt[2], camT)
+      );
+
+      const iPrev = Number(prevEpBeat?.intensity ?? epBeat.intensity ?? 0);
+      const iCur = Number(epBeat.intensity ?? 0);
+      const curIntensity = clamp01(lerp(iPrev, iCur, easeOutCubic(clamp01(beatProg / 0.4))));
+
+      applySimulationState(episodeData.simMode || "heat", curIntensity, t);
+      renderer.render(scene, camera);
+
+      updateBeatHUD(epBeat, beatProg, t, prevEpBeat);
+      drawTelemetryGraph(beatIdx, beatProg, episodeData.beats.length);
+    };
+  </script>
+</body>
+</html>
