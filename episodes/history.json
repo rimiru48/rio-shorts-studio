@@ -71,6 +71,15 @@
       "kind": "map",
       "source": "queue",
       "generatedAt": "2026-12-17T13:04:06.192Z"
+    },
+    {
+      "id": "20261218_00_moshimo_gravity_heavy",
+      "slug": "moshimo_gravity_heavy",
+      "title": "もしも重力が10秒ごとに2倍になったら？人間が耐えられる限界 #もしも #3D",
+      "topicBadge": "3D超重力テスト",
+      "kind": "moshimo",
+      "source": "queue",
+      "generatedAt": "2026-12-17T15:53:09.713Z"
     }
   ]
 }
