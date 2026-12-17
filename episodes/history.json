@@ -53,6 +53,15 @@
       "kind": "map",
       "source": "queue",
       "generatedAt": "2026-12-17T03:15:06.694Z"
+    },
+    {
+      "id": "20261217_19_moshimo_flood_1m",
+      "slug": "moshimo_flood_1m",
+      "title": "もしも街の水位が10秒ごとに1m上がったら？ビル3階で絶望 #もしも #3D",
+      "topicBadge": "3D浸水タイムアタック",
+      "kind": "moshimo",
+      "source": "queue",
+      "generatedAt": "2026-12-17T10:00:54.622Z"
     }
   ]
 }
