@@ -116,6 +116,15 @@
       "kind": "map",
       "source": "queue",
       "generatedAt": "2026-12-18T12:45:03.329Z"
+    },
+    {
+      "id": "20261219_02_tokyo_ny_great_circle",
+      "slug": "tokyo_ny_great_circle",
+      "title": "東京→NYの飛行機がアラスカへ『遠回り』する意外な理由 #雑学 #地理",
+      "topicBadge": "飛行機のワープルート",
+      "kind": "map",
+      "source": "queue",
+      "generatedAt": "2026-12-18T17:42:37.134Z"
     }
   ]
 }
