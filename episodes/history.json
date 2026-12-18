@@ -98,6 +98,15 @@
       "kind": "map",
       "source": "queue",
       "generatedAt": "2026-12-18T02:17:25.709Z"
+    },
+    {
+      "id": "20261218_18_moshimo_walk_speed_2x",
+      "slug": "moshimo_walk_speed_2x",
+      "title": "もしも歩く速さが10秒ごとに2倍になったら？時速160kmの悲劇 #もしも #3D",
+      "topicBadge": "3D超高速サバイバル",
+      "kind": "moshimo",
+      "source": "queue",
+      "generatedAt": "2026-12-18T09:49:15.409Z"
     }
   ]
 }
