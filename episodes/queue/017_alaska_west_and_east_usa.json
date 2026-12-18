@@ -1,0 +1,357 @@
+{
+  "slug": "alaska_west_and_east_usa",
+  "title": "アメリカの最北・最西・さらに『最東端』も実は全部アラスカ州！？ #雑学 #地理 #世界地図",
+  "topicBadge": "180度線のトリック",
+  "tags": [
+    "雑学",
+    "地理",
+    "アメリカ",
+    "アラスカ",
+    "世界地図",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    },
+    {
+      "asset": "USGS Geographic Extremes of the United States",
+      "url": "https://www.usgs.gov/",
+      "license": "Public Domain",
+      "attribution": "出典：USGS（アメリカ地質調査所）"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "maine",
+          "name": "メイン州",
+          "sub": "本土の東の端 66.9°W",
+          "lng": -66.95,
+          "lat": 44.81,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "ny",
+          "name": "ニューヨーク",
+          "sub": "東海岸 74.0°W",
+          "lng": -74.01,
+          "lat": 40.71,
+          "color": "#34D399"
+        }
+      ],
+      "text": "アメリカで一番『東』にある州ってどこ？実はニューヨークでもメイン州でもありません！",
+      "caption": [
+        { "text": "アメリカ最東端の州は\n", "accent": false },
+        { "text": "NYでもメイン州でもない！", "accent": "amber" }
+      ],
+      "sectionLabel": "9割が引っかかるクイズ",
+      "cameraStart": { "center": [-72.0, 42.0], "zoom": 3.8, "pitch": 28, "bearing": 0 },
+      "cameraEnd": { "center": [-68.0, 44.0], "zoom": 4.5, "pitch": 34, "bearing": -4 }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [-66.95, 44.81],
+        "to": [-149.90, 61.22],
+        "color": "#F59E0B",
+        "arcLiftDeg": 8,
+        "label": "なんと西の端アラスカが正解！"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "alaska",
+          "name": "アラスカ州",
+          "sub": "北・西…そして東も！",
+          "lng": -149.90,
+          "lat": 61.22,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "maine",
+          "name": "メイン州",
+          "sub": "本土東端 66.9°W",
+          "lng": -66.95,
+          "lat": 44.81,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "正解はまさかのアラスカ州！最北と最西だけでなく、経度で見ると『最東端』もアラスカなんです。",
+      "caption": [
+        { "text": "正解はまさかの", "accent": false },
+        { "text": "アラスカ！", "accent": "amber" },
+        { "text": "\n最北・最西・", "accent": false },
+        { "text": "最東の三冠", "accent": "cyan" }
+      ],
+      "sectionLabel": "地球儀を回すと判明",
+      "cameraStart": { "center": [-100.0, 52.0], "zoom": 2.2, "pitch": 18, "bearing": 0 },
+      "cameraEnd": { "center": [-149.90, 58.0], "zoom": 2.8, "pitch": 26, "bearing": 4 }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [-150.0, 56.0],
+        "to": [179.77, 51.96],
+        "color": "#38BDF8",
+        "arcLiftDeg": 4,
+        "label": "列島が西経180°を突破！"
+      },
+      "metricCard": {
+        "title": "180度線またぎのカラクリ",
+        "items": [
+          { "label": "アマティグナク島", "value": "西経 179.1°", "color": "#38BDF8" },
+          { "label": "セミソポクノイ島", "value": "東経 179.8°", "color": "#FF4D4F" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "amatignak",
+          "name": "アマティグナク島",
+          "sub": "西半球の端 179.1°W",
+          "lng": -179.15,
+          "lat": 51.26,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "semisopochnoi",
+          "name": "セミソポクノイ島",
+          "sub": "東半球へ 179.8°E",
+          "lng": 179.77,
+          "lat": 51.96,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "理由はアラスカ南西の島々が長すぎて、地球の表と裏を分ける『経度180度線』を飛び越えているから。",
+      "caption": [
+        { "text": "列島が長すぎて\n", "accent": false },
+        { "text": "経度180度線", "accent": "cyan" },
+        { "text": "を突破！", "accent": false }
+      ],
+      "sectionLabel": "東半球にはみ出した島",
+      "cameraStart": { "center": [-170.0, 53.0], "zoom": 3.4, "pitch": 28, "bearing": 0 },
+      "cameraEnd": { "center": [179.8, 51.7], "zoom": 4.8, "pitch": 36, "bearing": 0 }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "semisopochnoi",
+          "name": "セミソポクノイ島",
+          "sub": "東経 179°46′（日本と同じ東側）",
+          "lng": 179.77,
+          "lat": 51.96,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "japan",
+          "name": "日本の東京",
+          "sub": "東経 139.7°（同じ東半球）",
+          "lng": 139.69,
+          "lat": 35.69,
+          "color": "#34D399"
+        }
+      ],
+      "text": "しかもこれ、ただの言葉遊びじゃないんです。東半球に一歩入ったセミソポクノイ島は東経179度46分。",
+      "caption": [
+        { "text": "でも実はここから！\n", "accent": "amber" },
+        { "text": "日本と同じ東半球", "accent": "cyan" },
+        { "text": "に入っている", "accent": false }
+      ],
+      "sectionLabel": "東経179.8°の衝撃",
+      "cameraStart": { "center": [179.77, 51.96], "zoom": 5.0, "pitch": 36, "bearing": 0 },
+      "cameraEnd": { "center": [162.0, 45.0], "zoom": 2.8, "pitch": 22, "bearing": 0 }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "アラスカ州の3つの端（経度・緯度）",
+        "subtitle": "1つの州にアメリカの東西北の端がすべて集結",
+        "bars": [
+          { "city": "最東端：セミソポクノイ島", "value": 179.8, "statText": "東経 179.8°（東半球）", "color": "#FF4D4F" },
+          { "city": "最西端：アマティグナク島", "value": 179.1, "statText": "西経 179.1°（西半球）", "color": "#38BDF8" },
+          { "city": "本土最東端：メイン州", "value": 66.9, "statText": "西経 66.9°（2位）", "color": "#34D399" }
+        ]
+      },
+      "pins": [
+        {
+          "id": "semisopochnoi",
+          "name": "最東・セミソポクノイ",
+          "sub": "東経 179.8°",
+          "lng": 179.77,
+          "lat": 51.96,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "maine",
+          "name": "メイン州",
+          "sub": "本土東端 66.9°W",
+          "lng": -66.95,
+          "lat": 44.81,
+          "color": "#34D399"
+        }
+      ],
+      "text": "経度のルールで比べると、西経66度のメイン州どころか、東経179度のアラスカがぶっちぎりの東端になります！",
+      "caption": [
+        { "text": "東経179.8°で\n", "accent": false },
+        { "text": "アラスカが堂々の最東端！", "accent": "amber" }
+      ],
+      "sectionLabel": "経度データを比較",
+      "cameraStart": { "center": [-140.0, 48.0], "zoom": 1.8, "pitch": 12, "bearing": 0 },
+      "cameraEnd": { "center": [-120.0, 48.0], "zoom": 1.8, "pitch": 12, "bearing": 0 }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [172.92, 52.88],
+        "to": [-130.0, 54.7],
+        "color": "#34D399",
+        "arcLiftDeg": 5,
+        "label": "島々の幅だけで東京〜シドニー級"
+      },
+      "metricCard": {
+        "title": "アラスカの異常なスケール",
+        "items": [
+          { "label": "日本の面積比", "value": "約4.5倍", "color": "#FF4D4F" },
+          { "label": "東京との時差", "value": "実は日本寄り", "color": "#38BDF8" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "attu",
+          "name": "アッツ島（西側）",
+          "sub": "東経 172.9°",
+          "lng": 172.92,
+          "lat": 52.88,
+          "color": "#34D399"
+        },
+        {
+          "id": "barrow",
+          "name": "ウトキアグヴィク",
+          "sub": "最北端 71.3°N",
+          "lng": -156.79,
+          "lat": 71.29,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "実はアメリカで最も北の町もアラスカ。広さは日本の約4.5倍もあって、1つの州だけで方角がバグるんです。",
+      "caption": [
+        { "text": "日本の", "accent": false },
+        { "text": "約4.5倍の広さ", "accent": "amber" },
+        { "text": "で\n", "accent": false },
+        { "text": "東西南北の感覚がバグる", "accent": "cyan" }
+      ],
+      "sectionLabel": "日本の4.5倍の巨大州",
+      "cameraStart": { "center": [-172.0, 58.0], "zoom": 2.7, "pitch": 24, "bearing": 0 },
+      "cameraEnd": { "center": [-156.0, 62.0], "zoom": 2.9, "pitch": 28, "bearing": 6 }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [-179.15, 51.26],
+        "to": [179.77, 51.96],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 3,
+        "label": "最西も最東もアラスカ！"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "semisopochnoi",
+          "name": "最東＆最西＝アラスカ",
+          "sub": "180度線またぎの奇跡",
+          "lng": 179.77,
+          "lat": 51.96,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "アメリカで一番北・西・東が全部同じアラスカ州。次に地図クイズで誰かに出してみたくなりますよね！",
+      "caption": [
+        { "text": "最北・最西・最東が全部\n", "accent": false },
+        { "text": "アラスカ州！", "accent": "amber" },
+        { "text": " 知ってた？", "accent": "cyan" }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": { "center": [179.77, 51.96], "zoom": 4.2, "pitch": 30, "bearing": 0 },
+      "cameraEnd": { "center": [-170.0, 54.0], "zoom": 2.4, "pitch": 18, "bearing": 0 }
+    }
+  ]
+}

@@ -1,0 +1,342 @@
+{
+  "slug": "africa_true_size_comparison",
+  "title": "アフリカ大陸の本当の広さ：中国・アメリカ・インド・日本を全部入れてもまだ余る！ #雑学 #地理",
+  "topicBadge": "大陸スケール検証",
+  "tags": [
+    "雑学",
+    "地理",
+    "アフリカ",
+    "世界地図",
+    "サイズ比較",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    },
+    {
+      "asset": "UN / CIA World Factbook Land Area Statistics",
+      "url": "https://www.cia.gov/the-world-factbook/",
+      "license": "Public Domain",
+      "attribution": "出典：国連統計・CIA World Factbook"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "africa",
+          "name": "アフリカ大陸",
+          "sub": "面積 約3,037万km²",
+          "lng": 20.0,
+          "lat": 2.0,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "世界地図だと小さく見えがちなアフリカ大陸、実は『中国・アメリカ・インド・日本』を全部入れてもまだ余ります！",
+      "caption": [
+        { "text": "アフリカに", "accent": false },
+        { "text": "中・米・印・日", "accent": "amber" },
+        { "text": "を\n全部入れても", "accent": false },
+        { "text": "まだ余る！？", "accent": "cyan" }
+      ],
+      "sectionLabel": "世界の面積バグ",
+      "cameraStart": { "center": [20.0, 2.0], "zoom": 2.1, "pitch": 18, "bearing": 0 },
+      "cameraEnd": { "center": [20.0, 2.0], "zoom": 2.6, "pitch": 24, "bearing": 4 }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [104.0, 35.5],
+        "to": [20.0, 8.0],
+        "color": "#38BDF8",
+        "arcLiftDeg": 8,
+        "label": "中国(960万km²)＋アメリカ(983万km²)"
+      },
+      "metricCard": {
+        "title": "まず2大国を合計すると",
+        "items": [
+          { "label": "中国＋アメリカ", "value": "約 1,943万km²", "color": "#38BDF8" },
+          { "label": "アフリカ大陸", "value": "約 3,037万km²", "color": "#F59E0B" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "africa",
+          "name": "アフリカ",
+          "sub": "3,037万km²",
+          "lng": 20.0,
+          "lat": 2.0,
+          "color": "#F59E0B"
+        },
+        {
+          "id": "china",
+          "name": "中国",
+          "sub": "960万km²",
+          "lng": 104.0,
+          "lat": 35.5,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "アフリカの総面積は約3,037万平方キロ。広い中国とアメリカを丸ごと足しても、まだ1,000万平方キロ以上余るんです。",
+      "caption": [
+        { "text": "中国＋アメリカでも\nまだ", "accent": false },
+        { "text": "1,000万km²以上", "accent": "amber" },
+        { "text": "の空き！", "accent": false }
+      ],
+      "sectionLabel": "大国を足し算してみる",
+      "cameraStart": { "center": [55.0, 18.0], "zoom": 1.8, "pitch": 14, "bearing": 0 },
+      "cameraEnd": { "center": [25.0, 10.0], "zoom": 2.2, "pitch": 20, "bearing": 0 }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [138.25, 36.20],
+        "to": [20.0, 2.0],
+        "color": "#34D399",
+        "arcLiftDeg": 8,
+        "label": "さらにインド＆日本を追加！"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "india",
+          "name": "インド",
+          "sub": "329万km²",
+          "lng": 78.96,
+          "lat": 20.59,
+          "color": "#34D399"
+        },
+        {
+          "id": "japan",
+          "name": "日本",
+          "sub": "38万km²（アフリカの約1/80）",
+          "lng": 138.25,
+          "lat": 36.20,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "そこにインドと日本を全部押し込んでも合計約2,310万平方キロ。日本が丸ごと80個も入るサイズなんです！",
+      "caption": [
+        { "text": "日本が丸ごと", "accent": false },
+        { "text": "約80個分！", "accent": "emerald" },
+        { "text": "\nインドを入れても余裕", "accent": false }
+      ],
+      "sectionLabel": "日本80個分の衝撃",
+      "cameraStart": { "center": [95.0, 26.0], "zoom": 2.0, "pitch": 16, "bearing": 0 },
+      "cameraEnd": { "center": [60.0, 16.0], "zoom": 1.9, "pitch": 14, "bearing": 0 }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "アフリカ大陸 vs 大国合計の面積",
+        "subtitle": "中国＋米＋印＋日を入れてもオーストラリア1個分余る",
+        "bars": [
+          { "city": "アフリカ大陸", "value": 3037, "statText": "3,037万 km²", "color": "#F59E0B" },
+          { "city": "中＋米＋印＋日 合計", "value": 2310, "statText": "2,310万 km²", "color": "#38BDF8" },
+          { "city": "残りの余白スペース", "value": 727, "statText": "約727万 km²余る！", "color": "#34D399" }
+        ]
+      },
+      "pins": [
+        {
+          "id": "africa",
+          "name": "アフリカ大陸",
+          "sub": "余白だけで豪州レベル",
+          "lng": 20.0,
+          "lat": 2.0,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "しかも驚くのはまだ早くて、4カ国を全部入れたあとの余白だけで約727万平方キロ。ほぼオーストラリア1個分です！",
+      "caption": [
+        { "text": "なんと残りの余白だけで\n", "accent": false },
+        { "text": "ほぼオーストラリア1個分！", "accent": "amber" }
+      ],
+      "sectionLabel": "余白の広さも桁違い",
+      "cameraStart": { "center": [20.0, 4.0], "zoom": 2.1, "pitch": 16, "bearing": 0 },
+      "cameraEnd": { "center": [20.0, 0.0], "zoom": 2.3, "pitch": 20, "bearing": 0 }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": {
+        "lat": 0.0,
+        "startLng": -10.0,
+        "endLng": 52.0,
+        "label": "赤道直下＝地図で縮んで見える"
+      },
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "equator",
+          "name": "赤道直下のアフリカ",
+          "sub": "本来のサイズに近い",
+          "lng": 20.0,
+          "lat": 0.0,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "europe",
+          "name": "北の国々",
+          "sub": "平らな地図では大きく引き伸ばされる",
+          "lng": 15.0,
+          "lat": 54.0,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "なのに地図で小さく見えるのは、アフリカが赤道の上にあるから。北の国ほど横長に引き伸ばされて描かれるんです。",
+      "caption": [
+        { "text": "赤道にあるせいで\n", "accent": false },
+        { "text": "北の国より小さく見える", "accent": "cyan" },
+        { "text": "\nという目の錯覚！", "accent": false }
+      ],
+      "sectionLabel": "地図の引き伸ばしトリック",
+      "cameraStart": { "center": [18.0, 22.0], "zoom": 1.9, "pitch": 14, "bearing": 0 },
+      "cameraEnd": { "center": [18.0, 12.0], "zoom": 2.1, "pitch": 18, "bearing": 0 }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [-17.5, 14.7],
+        "to": [51.4, 11.9],
+        "color": "#F59E0B",
+        "arcLiftDeg": 4,
+        "label": "東西 約7,400km・南北 約8,000km"
+      },
+      "metricCard": {
+        "title": "アフリカのスケール実測",
+        "items": [
+          { "label": "南北の長さ", "value": "約 8,000km", "color": "#F59E0B" },
+          { "label": "国連加盟国", "value": "54カ国", "color": "#34D399" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "west_af",
+          "name": "西端・ダカール",
+          "sub": "セネガル",
+          "lng": -17.44,
+          "lat": 14.69,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "east_af",
+          "name": "東端・ハフーン岬",
+          "sub": "ソマリア",
+          "lng": 51.41,
+          "lat": 10.42,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "実際に東西は約7,400キロ、南北は8,000キロもあって、54の国がひしめく地球で2番目に巨大な大陸です。",
+      "caption": [
+        { "text": "東西", "accent": false },
+        { "text": "7,400km", "accent": "amber" },
+        { "text": "×南北", "accent": false },
+        { "text": "8,000km！", "accent": "cyan" },
+        { "text": "\n地球第2の巨大大陸", "accent": false }
+      ],
+      "sectionLabel": "地球第2の巨大大陸",
+      "cameraStart": { "center": [18.0, 8.0], "zoom": 2.3, "pitch": 20, "bearing": 0 },
+      "cameraEnd": { "center": [20.0, 4.0], "zoom": 2.5, "pitch": 24, "bearing": -5 }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "africa",
+          "name": "アフリカ大陸",
+          "sub": "中・米・印・日＋豪州級の広さ",
+          "lng": 20.0,
+          "lat": 2.0,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "中国もアメリカも日本もすっぽり呑み込むアフリカ。地球儀で見るとイメージが180度変わりますよね！",
+      "caption": [
+        { "text": "中・米・印・日が全部入る\n", "accent": false },
+        { "text": "アフリカ大陸！", "accent": "amber" },
+        { "text": " 想像以上だった？", "accent": "cyan" }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": { "center": [20.0, 2.0], "zoom": 2.5, "pitch": 22, "bearing": -4 },
+      "cameraEnd": { "center": [20.0, 2.0], "zoom": 1.9, "pitch": 12, "bearing": 0 }
+    }
+  ]
+}

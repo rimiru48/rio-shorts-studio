@@ -1,0 +1,366 @@
+{
+  "slug": "double_landlocked_countries",
+  "title": "海にたどり着くのに『2回以上』国境を越えるしかない！世界に2つだけの二重内陸国 #雑学 #地理",
+  "topicBadge": "レアすぎる国境の罠",
+  "tags": [
+    "雑学",
+    "地理",
+    "国境",
+    "世界地図",
+    "リヒテンシュタイン",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    },
+    {
+      "asset": "UN OHRLLS / Landlocked Countries Data",
+      "url": "https://www.un.org/ohrlls/",
+      "license": "公的統計データ",
+      "attribution": "出典：国連 OHRLLS（内陸開発途上国統計）"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "liechtenstein",
+          "name": "リヒテンシュタイン",
+          "sub": "ヨーロッパの超小国",
+          "lng": 9.52,
+          "lat": 47.14,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "uzbekistan",
+          "name": "ウズベキスタン",
+          "sub": "中央アジア",
+          "lng": 64.59,
+          "lat": 41.38,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "海がない『内陸国』は世界に44カ国ありますが、海へ行くのに最低2回も国境を越える国は地球に2つだけです！",
+      "caption": [
+        { "text": "海に出るのに", "accent": false },
+        { "text": "最低2回", "accent": "amber" },
+        { "text": "国境を越える\n", "accent": false },
+        { "text": "世界に2つだけの国！", "accent": "cyan" }
+      ],
+      "sectionLabel": "二重内陸国とは？",
+      "cameraStart": { "center": [35.0, 44.0], "zoom": 2.2, "pitch": 18, "bearing": 0 },
+      "cameraEnd": { "center": [36.0, 44.0], "zoom": 2.7, "pitch": 24, "bearing": 0 }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [9.52, 47.14],
+        "to": [12.3, 45.4],
+        "color": "#38BDF8",
+        "arcLiftDeg": 3,
+        "label": "オーストリア→イタリアでやっと海！"
+      },
+      "metricCard": {
+        "title": "リヒテンシュタインの隣国",
+        "items": [
+          { "label": "西の隣国", "value": "スイス（海なし）", "color": "#38BDF8" },
+          { "label": "東の隣国", "value": "オーストリア（海なし）", "color": "#F59E0B" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "liech",
+          "name": "リヒテンシュタイン",
+          "sub": "面積 160km²",
+          "lng": 9.52,
+          "lat": 47.14,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "ch",
+          "name": "スイス",
+          "sub": "内陸国",
+          "lng": 8.0,
+          "lat": 46.8,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "at",
+          "name": "オーストリア",
+          "sub": "内陸国",
+          "lng": 13.5,
+          "lat": 47.4,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "1つ目はヨーロッパの超小国リヒテンシュタイン。隣がスイスとオーストリアだけで、その両方も海がないんです。",
+      "caption": [
+        { "text": "① ", "accent": false },
+        { "text": "リヒテンシュタイン", "accent": "amber" },
+        { "text": "\n隣の", "accent": false },
+        { "text": "スイス・オーストリアも海なし", "accent": "cyan" }
+      ],
+      "sectionLabel": "1つ目：アルプスの小国",
+      "cameraStart": { "center": [10.0, 47.0], "zoom": 5.2, "pitch": 34, "bearing": 0 },
+      "cameraEnd": { "center": [10.5, 46.8], "zoom": 5.8, "pitch": 38, "bearing": 6 }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "vaduz",
+          "name": "首都ファドゥーツ",
+          "sub": "東京23区の約1/4サイズ",
+          "lng": 9.52,
+          "lat": 47.14,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "しかも国の広さは東京23区のわずか4分の1ほど。海がないのに歯医者用などの超精密機械で世界的に有名です。",
+      "caption": [
+        { "text": "広さは", "accent": false },
+        { "text": "東京23区の約1/4！", "accent": "amber" },
+        { "text": "\n海なしでも超お金持ち国家", "accent": "emerald" }
+      ],
+      "sectionLabel": "23区の1/4の精密大国",
+      "cameraStart": { "center": [9.52, 47.14], "zoom": 6.4, "pitch": 40, "bearing": 6 },
+      "cameraEnd": { "center": [9.52, 47.14], "zoom": 7.4, "pitch": 46, "bearing": -4 }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [64.59, 41.38],
+        "to": [55.0, 26.5],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 5,
+        "label": "外海まで最短でも約1,500km！"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "uzb",
+          "name": "ウズベキスタン",
+          "sub": "隣接5カ国すべて海なし",
+          "lng": 64.59,
+          "lat": 41.38,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "kaz",
+          "name": "カザフスタン等",
+          "sub": "周り全部が内陸国",
+          "lng": 67.0,
+          "lat": 47.5,
+          "color": "#38BDF8"
+        }
+      ],
+      "text": "でも本当に海が遠いのは2つ目、中央アジアのウズベキスタン！周り5つの隣国すべてが内陸国なんです。",
+      "caption": [
+        { "text": "でも本当に遠いのは②", "accent": false },
+        { "text": "ウズベキスタン！", "accent": "amber" },
+        { "text": "\n周囲5カ国すべて海なし", "accent": "cyan" }
+      ],
+      "sectionLabel": "2つ目：中央アジアの要",
+      "cameraStart": { "center": [40.0, 44.0], "zoom": 2.6, "pitch": 20, "bearing": 0 },
+      "cameraEnd": { "center": [64.59, 41.38], "zoom": 3.8, "pitch": 28, "bearing": 0 }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "世界の『内陸国』データ比較",
+        "subtitle": "国境2回以上の二重内陸国は44カ国中わずか2つ",
+        "bars": [
+          { "city": "通常の内陸国（国境1回で海）", "value": 42, "statText": "42カ国", "color": "#38BDF8" },
+          { "city": "二重内陸国（国境2回以上で海）", "value": 2, "statText": "たった2カ国！", "color": "#FF4D4F" }
+        ]
+      },
+      "pins": [
+        {
+          "id": "caspian",
+          "name": "カスピ海",
+          "sub": "実は外海に出られない湖",
+          "lng": 51.0,
+          "lat": 41.5,
+          "color": "#F59E0B"
+        },
+        {
+          "id": "uzb",
+          "name": "ウズベキスタン",
+          "sub": "二重内陸国",
+          "lng": 64.59,
+          "lat": 41.38,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "すぐ西のカザフスタンやトルクメニスタンはカスピ海に面していますが、あれは海と繋がっていない世界最大の湖なんです。",
+      "caption": [
+        { "text": "カスピ海は海じゃなく", "accent": false },
+        { "text": "世界最大の湖！", "accent": "amber" },
+        { "text": "\nだから外海に出られない", "accent": false }
+      ],
+      "sectionLabel": "カスピ海の落とし穴",
+      "cameraStart": { "center": [58.0, 41.5], "zoom": 3.8, "pitch": 28, "bearing": 0 },
+      "cameraEnd": { "center": [56.0, 41.5], "zoom": 4.2, "pitch": 32, "bearing": 0 }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [64.59, 41.38],
+        "to": [56.28, 27.18],
+        "color": "#34D399",
+        "arcLiftDeg": 5,
+        "label": "ペルシャ湾まで最低2カ国通過"
+      },
+      "metricCard": {
+        "title": "海の物流がないハンデ",
+        "items": [
+          { "label": "ウズベク面積", "value": "日本の約1.2倍", "color": "#FF4D4F" },
+          { "label": "輸出ルート", "value": "陸路×最低2国", "color": "#38BDF8" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "uzb",
+          "name": "ウズベキスタン",
+          "sub": "シルクロードの交差点",
+          "lng": 64.59,
+          "lat": 41.38,
+          "color": "#FF4D4F"
+        },
+        {
+          "id": "bandar",
+          "name": "イラン・バンダレアッバス",
+          "sub": "最短の外海港まで約1,600km",
+          "lng": 56.28,
+          "lat": 27.18,
+          "color": "#34D399"
+        }
+      ],
+      "text": "だからウズベキスタンから船で世界へ荷物を送るには、まず陸路で最低2つの国を通らないと港に着けないんです。",
+      "caption": [
+        { "text": "港に着くまでに", "accent": false },
+        { "text": "2カ国以上の陸路", "accent": "amber" },
+        { "text": "\nシルクロードが命綱だった", "accent": "cyan" }
+      ],
+      "sectionLabel": "貿易の大ハンデ",
+      "cameraStart": { "center": [60.0, 35.0], "zoom": 3.5, "pitch": 28, "bearing": 0 },
+      "cameraEnd": { "center": [60.0, 33.0], "zoom": 3.9, "pitch": 32, "bearing": -4 }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [9.52, 47.14],
+        "to": [64.59, 41.38],
+        "color": "#38BDF8",
+        "arcLiftDeg": 8,
+        "label": "世界にたった2つの二重内陸国"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "liech",
+          "name": "リヒテンシュタイン",
+          "sub": "欧州",
+          "lng": 9.52,
+          "lat": 47.14,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "uzb",
+          "name": "ウズベキスタン",
+          "sub": "中央アジア",
+          "lng": 64.59,
+          "lat": 41.38,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "海に出るまで国境2回以上の『二重内陸国』は、リヒテンシュタインとウズベキスタンだけ。あなたはいくつ言えましたか？",
+      "caption": [
+        { "text": "二重内陸国は世界で", "accent": false },
+        { "text": "2カ国だけ！", "accent": "amber" },
+        { "text": "\nあなたは両方知ってた？", "accent": "cyan" }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": { "center": [37.0, 44.0], "zoom": 2.4, "pitch": 20, "bearing": 0 },
+      "cameraEnd": { "center": [37.0, 44.0], "zoom": 2.1, "pitch": 14, "bearing": 0 }
+    }
+  ]
+}

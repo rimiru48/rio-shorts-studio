@@ -131,20 +131,51 @@
     }
 
     .glass-card {
-      background: rgba(9, 15, 30, 0.80);
-      border: 1.5px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+      background: rgba(9, 15, 30, 0.84);
+      border: 1.5px solid rgba(255, 255, 255, 0.20);
       border-radius: 26px;
-      padding: 26px 30px;
+      padding: 24px 30px 26px;
       backdrop-filter: blur(18px);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #38bdf8, #fbbf24, #34d399);
+    }
+
+    .card-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
     }
 
     .card-title {
       font-size: 30px;
       font-weight: 800;
       color: #f8fafc;
-      margin-bottom: 6px;
       letter-spacing: 0.02em;
+    }
+
+    .card-tag {
+      flex-shrink: 0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
     }
 
     .card-subtitle {
@@ -162,7 +193,8 @@
 
     .metric-item {
       flex: 1;
-      background: rgba(255, 255, 255, 0.06);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 18px;
       padding: 16px 18px;
       border-top: 4px solid #38bdf8;
@@ -176,7 +208,7 @@
     }
 
     .metric-value {
-      font-size: 26px;
+      font-size: 28px;
       line-height: 1.25;
       font-weight: 900;
       color: #ffffff;
@@ -198,7 +230,11 @@
     .bar-city {
       font-size: 26px;
       font-weight: 800;
-      color: #f8fafc;
+      color: #e2e8f0;
+    }
+
+    .bar-row.is-top .bar-city {
+      color: #ffffff;
     }
 
     .bar-stats {
@@ -216,8 +252,22 @@
     }
 
     .bar-fg {
+      position: relative;
       height: 100%;
       border-radius: 999px;
+    }
+
+    .bar-fg::after {
+      content: "";
+      position: absolute;
+      right: 2px;
+      top: 50%;
+      width: 14px;
+      height: 14px;
+      transform: translateY(-50%);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
     }
 
     /* Caption zone (above YouTube Shorts bottom 260px UI overlay) */
@@ -262,9 +312,30 @@
         0 2px 6px rgba(0, 0, 0, 0.95);
     }
 
-    .accent-amber { color: #fbbf24; }
-    .accent-cyan { color: #38bdf8; }
-    .accent-emerald { color: #34d399; }
+    .accent-amber {
+      color: #fbbf24;
+      font-size: 1.05em;
+      text-shadow:
+        0 0 18px rgba(251, 191, 36, 0.45),
+        0 6px 20px rgba(0, 0, 0, 0.92),
+        0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+    .accent-cyan {
+      color: #38bdf8;
+      font-size: 1.05em;
+      text-shadow:
+        0 0 18px rgba(56, 189, 248, 0.45),
+        0 6px 20px rgba(0, 0, 0, 0.92),
+        0 2px 6px rgba(0, 0, 0, 0.95);
+    }
+    .accent-emerald {
+      color: #34d399;
+      font-size: 1.05em;
+      text-shadow:
+        0 0 18px rgba(52, 211, 153, 0.45),
+        0 6px 20px rgba(0, 0, 0, 0.92),
+        0 2px 6px rgba(0, 0, 0, 0.95);
+    }
 
     /* Attribution tucked subtly in top-right below top bar */
     #attribution {
@@ -490,13 +561,18 @@
           const rowsHtml = beat.chart.bars
             .map((b, idx) => {
               const num = Number(b.value ?? b.snowCm ?? 0);
+              const isTop = num === maxVal;
               const statText = b.statText
                 ? b.statText
                 : b.unitLabel
                 ? b.unitLabel
-                : `雪 ${num <= 2 ? "ほぼ0cm" : num + "cm"} ／ 1月 ${b.temp || ""}`;
+                : b.snowCm !== undefined && b.value === undefined
+                ? `雪 ${num <= 2 ? "ほぼ0cm" : num + "cm"}${b.temp ? ` ／ 1月 ${b.temp}` : ""}`
+                : b.temp
+                ? `${num} ／ ${b.temp}`
+                : String(num);
               return `
-              <div class="bar-row">
+              <div class="bar-row${isTop ? " is-top" : ""}">
                 <div class="bar-head">
                   <span class="bar-city">${b.city}</span>
                   <span class="bar-stats" style="color:${b.color}">${statText}</span>
@@ -510,7 +586,10 @@
             .join("");
           panelEl.innerHTML = `
             <div class="glass-card">
-              <div class="card-title">${beat.chart.title}</div>
+              <div class="card-header-row">
+                <div class="card-title">${beat.chart.title}</div>
+                <span class="card-tag">DATA</span>
+              </div>
               <div class="card-subtitle">${beat.chart.subtitle}</div>
               ${rowsHtml}
             </div>
@@ -526,7 +605,10 @@
             .join("");
           panelEl.innerHTML = `
             <div class="glass-card">
-              <div class="card-title">${beat.metricCard.title}</div>
+              <div class="card-header-row">
+                <div class="card-title">${beat.metricCard.title}</div>
+                <span class="card-tag">${beat.metricCard.items.length >= 2 ? "COMPARE" : "FACT"}</span>
+              </div>
               <div class="metric-grid">${itemsHtml}</div>
             </div>
           `;
@@ -556,17 +638,116 @@
         panelEl.style.opacity = "0";
       }
 
-      // Caption pop-in
+      // Kinetic caption pop-in
       const capEnter = easeOutCubic(clamp01(beatProgress / 0.09));
+      const capScale = lerp(0.93, 1.0, capEnter);
       const capWrap = document.getElementById("caption-wrap");
       capWrap.style.opacity = String(capEnter);
-      capWrap.style.transform = `translateY(${(1 - capEnter) * 14}px)`;
+      capWrap.style.transform = `translateY(${(1 - capEnter) * 16}px) scale(${capScale})`;
 
       return progressFill;
     }
 
+    function computeOverlapArea(a, b, pad = 10) {
+      const ix = Math.max(0, Math.min(a.x + a.w + pad, b.x + b.w + pad) - Math.max(a.x - pad, b.x - pad));
+      const iy = Math.max(0, Math.min(a.y + a.h + pad, b.y + b.h + pad) - Math.max(a.y - pad, b.y - pad));
+      return ix * iy;
+    }
+
+    function placeNonOverlappingBox(anchorX, anchorY, boxW, boxH, placedBoxes, minX, maxX, minY, maxY, preferBelow = false) {
+      const clampX = (x) => Math.max(minX, Math.min(maxX - boxW, x));
+      const clampY = (y) => Math.max(minY, Math.min(maxY - boxH, y));
+
+      const aboveY = anchorY - boxH - 28;
+      const belowY = anchorY + 28;
+      const shiftX = Math.max(120, boxW * 0.62);
+
+      const candidates = preferBelow
+        ? [
+            [anchorX - boxW / 2, belowY],
+            [anchorX - boxW / 2, aboveY],
+            [anchorX - boxW - 22, belowY],
+            [anchorX + 22, belowY],
+            [anchorX - boxW - 22, aboveY],
+            [anchorX + 22, aboveY],
+            [anchorX - shiftX, belowY + 86],
+            [anchorX + shiftX - boxW, belowY + 86],
+            [anchorX - boxW / 2, aboveY - 94],
+            [anchorX - boxW / 2, belowY + 94],
+            [anchorX - boxW / 2, aboveY - 188],
+            [anchorX - boxW / 2, belowY + 188]
+          ]
+        : [
+            [anchorX - boxW / 2, aboveY],
+            [anchorX - boxW / 2, belowY],
+            [anchorX - boxW - 22, aboveY],
+            [anchorX + 22, aboveY],
+            [anchorX - boxW - 22, belowY],
+            [anchorX + 22, belowY],
+            [anchorX - shiftX, aboveY - 86],
+            [anchorX + shiftX - boxW, aboveY - 86],
+            [anchorX - boxW / 2, aboveY - 94],
+            [anchorX - boxW / 2, belowY + 94],
+            [anchorX - boxW / 2, aboveY - 188],
+            [anchorX - boxW / 2, belowY + 188]
+          ];
+
+      let bestBox = null;
+      let bestScore = Infinity;
+
+      for (const [rawX, rawY] of candidates) {
+        const bx = clampX(rawX);
+        const by = clampY(rawY);
+        const cand = { x: bx, y: by, w: boxW, h: boxH };
+        let overlap = 0;
+        for (const existing of placedBoxes) {
+          overlap += computeOverlapArea(cand, existing, 12);
+        }
+        const distPenalty = (Math.abs(bx + boxW / 2 - anchorX) + Math.abs(by + boxH / 2 - anchorY)) * 0.01;
+        const score = overlap * 1000 + distPenalty;
+        if (overlap === 0) {
+          placedBoxes.push(cand);
+          return cand;
+        }
+        if (score < bestScore) {
+          bestScore = score;
+          bestBox = cand;
+        }
+      }
+
+      placedBoxes.push(bestBox);
+      return bestBox;
+    }
+
+    function drawLeaderStem(ctx, ptX, ptY, box, color = "rgba(255,255,255,0.78)") {
+      const targetX = Math.max(box.x + 14, Math.min(box.x + box.w - 14, ptX));
+      const targetY = ptY < box.y ? box.y : ptY > box.y + box.h ? box.y + box.h : box.y + box.h / 2;
+      const dx = targetX - ptX;
+      const dy = targetY - ptY;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= 16) return;
+      const startX = ptX + (dx / dist) * 14;
+      const startY = ptY + (dy / dist) * 14;
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      ctx.lineTo(targetX, targetY);
+      ctx.stroke();
+      ctx.restore();
+    }
+
     function drawOverlay(beat, beatProgress, globalTime, centerLng, centerLat) {
       ctx.clearRect(0, 0, 1080, 1920);
+
+      const hasPanel = Boolean(beat.chart || beat.metricCard);
+      const safeMaxY = hasPanel ? 970 : 1380;
+      const placedBoxes = [];
+      if (hasPanel) {
+        placedBoxes.push({ x: 46, y: 980, w: 940, h: 430 });
+      }
+      const pendingLineLabels = [];
 
       // 1. Animated latitude line
       if (beat.latitudeLine) {
@@ -610,7 +791,7 @@
         ctx.stroke();
         ctx.restore();
 
-        // Moving tip dot + floating label
+        // Moving tip dot + queue floating label (placed after pins for zero overlap)
         const lastValid = [...pts].reverse().find(Boolean);
         if (lastValid) {
           ctx.save();
@@ -620,29 +801,24 @@
           ctx.beginPath();
           ctx.arc(lastValid[0], lastValid[1], 10, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
 
           if (label && !beat.chart) {
-            ctx.shadowBlur = 0;
-            ctx.font = '800 24px "Yu Gothic UI", "Meiryo", sans-serif';
-            const tw = ctx.measureText(label).width;
-            const bx = Math.max(40, Math.min(1080 - tw - 80, lastValid[0] - tw / 2 - 16));
-            // Place latitude pill BELOW the line so it never collides with city pin badges above
-            const by = Math.max(220, Math.min(1060, lastValid[1] + 24));
-            ctx.fillStyle = "rgba(127, 29, 29, 0.90)";
-            ctx.strokeStyle = "rgba(252, 165, 165, 0.85)";
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.roundRect(bx, by, tw + 32, 42, 999);
-            ctx.fill();
-            ctx.stroke();
-            ctx.fillStyle = "#ffffff";
-            ctx.fillText(label, bx + 16, by + 29);
+            pendingLineLabels.push({
+              anchorX: lastValid[0],
+              anchorY: lastValid[1],
+              text: label,
+              fillStyle: "rgba(127, 29, 29, 0.92)",
+              strokeStyle: "rgba(252, 165, 165, 0.85)",
+              textColor: "#ffffff",
+              radius: 999,
+              preferBelow: true
+            });
           }
-          ctx.restore();
         }
       }
 
-      // 2. Animated wind/moisture flow arrows (Siberia -> Sea of Japan -> Sapporo)
+      // 2. Animated wind/moisture flow arrows
       if (beat.windFlow) {
         const { from, via, to, label } = beat.windFlow;
         const drawT = easeOutCubic(clamp01(beatProgress / 0.65));
@@ -678,7 +854,6 @@
           curvePts.forEach((pt, i) => (i === 0 ? ctx.moveTo(pt[0], pt[1]) : ctx.lineTo(pt[0], pt[1])));
           ctx.stroke();
 
-          // Arrowhead at tip
           if (curvePts.length >= 2) {
             const [tx, ty] = curvePts[curvePts.length - 1];
             const [px, py] = curvePts[curvePts.length - 2];
@@ -698,26 +873,20 @@
 
         if (label) {
           const mid = map.project(via);
-          ctx.save();
-          ctx.font = '800 24px "Yu Gothic UI", "Meiryo", sans-serif';
-          const tw = ctx.measureText(label).width;
-          const bx = Math.max(40, Math.min(1080 - tw - 80, mid.x - tw / 2 - 18));
-          // Place wind label well below the via pin dot to prevent overlap
-          const by = Math.max(240, Math.min(1050, mid.y + 84));
-          ctx.fillStyle = "rgba(15, 23, 42, 0.88)";
-          ctx.strokeStyle = "#f59e0b";
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.roundRect(bx, by, tw + 36, 46, 14);
-          ctx.fill();
-          ctx.stroke();
-          ctx.fillStyle = "#fef3c7";
-          ctx.fillText(label, bx + 18, by + 31);
-          ctx.restore();
+          pendingLineLabels.push({
+            anchorX: mid.x,
+            anchorY: mid.y + 40,
+            text: label,
+            fillStyle: "rgba(15, 23, 42, 0.90)",
+            strokeStyle: "#f59e0b",
+            textColor: "#fef3c7",
+            radius: 14,
+            preferBelow: true
+          });
         }
       }
 
-      // 2.5. Animated geodesic route arc between two cities (e.g., canal shortcut, flight route, distance)
+      // 2.5. Animated geodesic route arc + traveling pulse comet
       if (beat.routeArc) {
         const { from, to, color = "#38bdf8", label } = beat.routeArc;
         const drawT = easeInOutCubic(clamp01(beatProgress / 0.72));
@@ -757,29 +926,42 @@
         ctx.stroke();
         ctx.restore();
 
-        const midValid = pts[Math.floor(pts.length / 2)] || [...pts].reverse().find(Boolean);
-        if (label && midValid && !beat.chart) {
+        // Traveling glowing pulse dot along the route arc
+        const validPts = pts.filter(Boolean);
+        if (validPts.length > 0) {
+          const pulsePt = drawT < 1
+            ? validPts[validPts.length - 1]
+            : validPts[Math.min(validPts.length - 1, Math.floor(((globalTime * 0.85) % 1) * validPts.length))];
           ctx.save();
-          ctx.font = '800 24px "Yu Gothic UI", "Meiryo", sans-serif';
-          const tw = ctx.measureText(label).width;
-          const bx = Math.max(40, Math.min(1080 - tw - 80, midValid[0] - tw / 2 - 16));
-          const by = Math.max(220, Math.min(1060, midValid[1] + 24));
-          ctx.fillStyle = "rgba(15, 23, 42, 0.90)";
-          ctx.strokeStyle = color;
-          ctx.lineWidth = 2.5;
-          ctx.beginPath();
-          ctx.roundRect(bx, by, tw + 32, 44, 999);
-          ctx.fill();
-          ctx.stroke();
           ctx.fillStyle = "#ffffff";
-          ctx.fillText(label, bx + 16, by + 30);
+          ctx.shadowColor = color;
+          ctx.shadowBlur = 20;
+          ctx.beginPath();
+          ctx.arc(pulsePt[0], pulsePt[1], 9, 0, Math.PI * 2);
+          ctx.fill();
           ctx.restore();
+        }
+
+        const midValid = pts[Math.floor(pts.length / 2)] || validPts[validPts.length - 1];
+        if (label && midValid && !beat.chart) {
+          pendingLineLabels.push({
+            anchorX: midValid[0],
+            anchorY: midValid[1],
+            text: label,
+            fillStyle: "rgba(15, 23, 42, 0.92)",
+            strokeStyle: color,
+            textColor: "#ffffff",
+            radius: 999,
+            preferBelow: true
+          });
         }
       }
 
-      // 3. Real-coordinate GPS Pins with pulsing rings & crisp glass labels
+      // 3. Real-coordinate GPS Pins (draw all dots first, then place non-overlapping badges)
       if (beat.pins && beat.pins.length > 0) {
         const pinScale = easeOutCubic(clamp01(beatProgress / 0.18));
+        const visiblePins = [];
+
         beat.pins.forEach((pin, idx) => {
           if (!isFrontHemisphere(pin.lng, pin.lat, centerLng, centerLat, 78)) return;
           const pt = map.project([pin.lng, pin.lat]);
@@ -787,6 +969,16 @@
 
           const pulse = (globalTime * 1.4 + idx * 0.33) % 1;
           ctx.save();
+
+          // Subtle focus halo on primary pin
+          if (idx === 0) {
+            ctx.strokeStyle = pin.color;
+            ctx.globalAlpha = 0.28 * pinScale;
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 28 * pinScale, 0, Math.PI * 2);
+            ctx.stroke();
+          }
 
           // Expanding radar ring
           ctx.strokeStyle = pin.color;
@@ -810,8 +1002,17 @@
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 5.5 * pinScale, 0, Math.PI * 2);
           ctx.fill();
+          ctx.restore();
 
-          // Label badge above pin
+          // Reserve small circle around the pin dot so badges avoid covering other pin dots
+          placedBoxes.push({ x: pt.x - 16, y: pt.y - 16, w: 32, h: 32 });
+          visiblePins.push({ pin, pt });
+        });
+
+        // Place pin badges with strict non-overlapping solver
+        visiblePins.forEach(({ pin, pt }) => {
+          ctx.save();
+          ctx.globalAlpha = pinScale;
           ctx.font = '900 30px "Yu Gothic UI", "Meiryo", sans-serif';
           const nameW = ctx.measureText(pin.name).width;
           ctx.font = '700 22px "Yu Gothic UI", "Meiryo", sans-serif';
@@ -819,38 +1020,62 @@
           const boxW = Math.max(nameW, subW) + 34;
           const boxH = pin.sub ? 78 : 50;
 
-          const bx = Math.max(36, Math.min(1080 - boxW - 36, pt.x - boxW / 2));
-          const by = Math.max(195, pt.y - boxH - 26);
+          const box = placeNonOverlappingBox(pt.x, pt.y, boxW, boxH, placedBoxes, 36, 1044, 195, safeMaxY, false);
 
-          // Stem connector
-          ctx.strokeStyle = "rgba(255,255,255,0.75)";
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.moveTo(pt.x, pt.y - 14);
-          ctx.lineTo(pt.x, by + boxH);
-          ctx.stroke();
+          drawLeaderStem(ctx, pt.x, pt.y, box, "rgba(255, 255, 255, 0.78)");
 
-          // Badge bg
-          ctx.fillStyle = "rgba(9, 15, 30, 0.88)";
+          ctx.fillStyle = "rgba(9, 15, 30, 0.90)";
           ctx.strokeStyle = pin.color;
           ctx.lineWidth = 3;
           ctx.beginPath();
-          ctx.roundRect(bx, by, boxW, boxH, 16);
+          ctx.roundRect(box.x, box.y, box.w, box.h, 16);
           ctx.fill();
           ctx.stroke();
 
           ctx.fillStyle = "#ffffff";
           ctx.font = '900 30px "Yu Gothic UI", "Meiryo", sans-serif';
-          ctx.fillText(pin.name, bx + 17, by + 36);
+          ctx.fillText(pin.name, box.x + 17, box.y + 36);
 
           if (pin.sub) {
             ctx.fillStyle = "#cbd5e1";
             ctx.font = '700 22px "Yu Gothic UI", "Meiryo", sans-serif';
-            ctx.fillText(pin.sub, bx + 17, by + 64);
+            ctx.fillText(pin.sub, box.x + 17, box.y + 64);
           }
 
           ctx.restore();
         });
+      }
+
+      // 4. Draw floating line/arc/wind labels using the same non-overlapping solver
+      for (const lbl of pendingLineLabels) {
+        ctx.save();
+        ctx.font = '800 24px "Yu Gothic UI", "Meiryo", sans-serif';
+        const tw = ctx.measureText(lbl.text).width;
+        const boxW = tw + 34;
+        const boxH = 44;
+        const box = placeNonOverlappingBox(
+          lbl.anchorX,
+          lbl.anchorY,
+          boxW,
+          boxH,
+          placedBoxes,
+          40,
+          1040,
+          210,
+          safeMaxY,
+          lbl.preferBelow
+        );
+
+        ctx.fillStyle = lbl.fillStyle;
+        ctx.strokeStyle = lbl.strokeStyle;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(box.x, box.y, box.w, box.h, lbl.radius);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = lbl.textColor;
+        ctx.fillText(lbl.text, box.x + 17, box.y + 30);
+        ctx.restore();
       }
     }
 
