@@ -152,6 +152,15 @@
       "kind": "map",
       "source": "queue",
       "generatedAt": "2026-12-19T12:06:36.419Z"
+    },
+    {
+      "id": "20261220_00_moshimo_wind_2x",
+      "slug": "moshimo_wind_2x",
+      "title": "もし風速が3秒ごとに2倍になったら？30秒で時速500km超え！ #もしも #3D #雑学",
+      "topicBadge": "3D暴風テスト",
+      "kind": "moshimo",
+      "source": "queue",
+      "generatedAt": "2026-12-19T15:03:40.471Z"
     }
   ]
 }
