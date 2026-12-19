@@ -1,0 +1,527 @@
+{
+  "renderer": "moshimo",
+  "simMode": "gravity_drop",
+  "slug": "moshimo_jump_2x",
+  "title": "もしジャンプするたびに高さが2倍になったら？21回で宇宙突破！ #もしも #3D #雑学",
+  "topicBadge": "3Dもしも検証",
+  "topTitle": [
+    {
+      "text": "もしジャンプの高さが\n",
+      "accent": false
+    },
+    {
+      "text": "跳ぶたびに2倍",
+      "accent": "amber"
+    },
+    {
+      "text": "になったら？",
+      "accent": false
+    }
+  ],
+  "timerLabel": "ジャンプ回数",
+  "tags": [
+    "もしも",
+    "3D",
+    "ジャンプ",
+    "雑学",
+    "シミュレーション",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "21回目のジャンプで、あなたは宇宙へ突き抜けます。",
+      "caption": [
+        {
+          "text": "21回目で\n",
+          "accent": false
+        },
+        {
+          "text": "宇宙へ突破！？",
+          "accent": "amber"
+        }
+      ],
+      "subCaption": "跳ぶたびに高さが2倍になると…",
+      "sectionLabel": "クライマックス先出し",
+      "speedBadge": "PREVIEW",
+      "isTeaser": true,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "ジャンプ",
+        "text": "21回目"
+      },
+      "spaceBadge": "高度 2,097km",
+      "vfx": "trail",
+      "npcReaction": "hands_up",
+      "scale": "space",
+      "heroAction": "panic_flail",
+      "heroBubble": "",
+      "shake": 0.35,
+      "intensity": 1,
+      "metric": {
+        "label": "最高到達点",
+        "num": 2097,
+        "unit": "km",
+        "decimals": 0,
+        "color": "#fbbf24",
+        "sub": "地球の直径の約1/6"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          62,
+          130,
+          115
+        ],
+        "lookAt": [
+          0,
+          -25,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          76,
+          158,
+          132
+        ],
+        "lookAt": [
+          0,
+          -30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "最初はただのヒマつぶし。信号待ちで軽くぴょんと跳んだだけでした。",
+      "caption": [
+        {
+          "text": "最初はただの\n",
+          "accent": false
+        },
+        {
+          "text": "軽いジャンプ",
+          "accent": "cyan"
+        }
+      ],
+      "subCaption": "高さ1m、いつもの感覚",
+      "sectionLabel": "00:00 スタート",
+      "speedBadge": "▶ ×1.0",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "ジャンプ",
+        "text": "1回目"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "normal",
+      "scale": "street",
+      "heroAction": "jump_try",
+      "heroBubble": "ひまだし跳ぼ〜",
+      "shake": 0,
+      "intensity": 0.08,
+      "metric": {
+        "label": "最高到達点",
+        "num": 1,
+        "unit": "m",
+        "decimals": 0,
+        "color": "#38bdf8",
+        "sub": "ふつうのジャンプ"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          2,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3,
+          4.6,
+          15.8
+        ],
+        "lookAt": [
+          -8.5,
+          2.2,
+          9.2
+        ]
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "3回目で4メートル！信号機の上まで軽く飛び越え、周りの人もドン引きです。",
+      "caption": [
+        {
+          "text": "3回目で ",
+          "accent": false
+        },
+        {
+          "text": "4m突破！",
+          "accent": "amber"
+        }
+      ],
+      "subCaption": "信号機を見下ろす高さ",
+      "sectionLabel": "3回目：街の異変",
+      "speedBadge": "▶▶ ×2",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "ジャンプ",
+        "text": "3回目"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "look_up",
+      "scale": "street",
+      "heroAction": "jump_try",
+      "heroBubble": "えっ高すぎ!?",
+      "shake": 0.15,
+      "intensity": 0.3,
+      "metric": {
+        "label": "最高到達点",
+        "num": 4,
+        "unit": "m",
+        "decimals": 0,
+        "color": "#fbbf24",
+        "sub": "信号機の上！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -1.8,
+          5.2,
+          17.5
+        ],
+        "lookAt": [
+          -8.6,
+          3.2,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          4,
+          8.2,
+          19.5
+        ],
+        "lookAt": [
+          -4.5,
+          4.2,
+          4.5
+        ]
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "7回目で64メートル！ビルの屋上をぶっちぎり、地面では全員が両手を挙げて大騒ぎ！",
+      "caption": [
+        {
+          "text": "7回目：",
+          "accent": "amber"
+        },
+        {
+          "text": "ビル屋上を突破！",
+          "accent": false
+        }
+      ],
+      "subCaption": "高さ64m、もう止められない",
+      "sectionLabel": "7回目：ビル超え",
+      "speedBadge": "▶▶ ×8",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "ジャンプ",
+        "text": "7回目"
+      },
+      "spaceBadge": "",
+      "vfx": "debris",
+      "npcReaction": "hands_up",
+      "scale": "city",
+      "heroAction": "panic_flail",
+      "heroBubble": "降り方わかんね!",
+      "shake": 0.35,
+      "intensity": 0.62,
+      "metric": {
+        "label": "最高到達点",
+        "num": 64,
+        "unit": "m",
+        "decimals": 0,
+        "color": "#f97316",
+        "sub": "20階ビル超え"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          14,
+          16,
+          26
+        ],
+        "lookAt": [
+          -2,
+          6,
+          2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          22,
+          28,
+          36
+        ],
+        "lookAt": [
+          0,
+          12,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "ここから早送り！13回目で4キロ超え、ついに富士山を見下ろす雲の上まで到達！",
+      "caption": [
+        {
+          "text": "早送りで ",
+          "accent": "amber"
+        },
+        {
+          "text": "富士山超え！",
+          "accent": false
+        }
+      ],
+      "subCaption": "13回目＝高度4,096m",
+      "sectionLabel": "13回目：雲を突破",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "ジャンプ",
+        "text": "13回目"
+      },
+      "spaceBadge": "富士山 3,776m 超",
+      "vfx": "trail",
+      "npcReaction": "cover_ears",
+      "scale": "sky",
+      "heroAction": "panic_flail",
+      "heroBubble": "",
+      "shake": 0.55,
+      "intensity": 0.88,
+      "metric": {
+        "label": "最高到達点",
+        "num": 4096,
+        "unit": "m",
+        "decimals": 0,
+        "color": "#f97316",
+        "sub": "富士山を突破！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          30,
+          56,
+          52
+        ],
+        "lookAt": [
+          0,
+          12,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          44,
+          86,
+          74
+        ],
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "そして21回目！高度2,097キロの宇宙へ！もう地球の丸さも月も丸見えです。",
+      "caption": [
+        {
+          "text": "21回目：",
+          "accent": "red"
+        },
+        {
+          "text": "宇宙空間へ到達！",
+          "accent": false
+        }
+      ],
+      "subCaption": "次は29回目で月まで届く",
+      "sectionLabel": "21回目：宇宙到達",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "ジャンプ",
+        "text": "21回目"
+      },
+      "spaceBadge": "月まで 38万km",
+      "vfx": "trail",
+      "npcReaction": "hands_up",
+      "scale": "space",
+      "heroAction": "panic_flail",
+      "heroBubble": "",
+      "shake": 0.25,
+      "intensity": 1,
+      "metric": {
+        "label": "最高到達点",
+        "num": 2097,
+        "unit": "km",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "国際宇宙基地の5倍"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          58,
+          120,
+          108
+        ],
+        "lookAt": [
+          6,
+          -18,
+          -10
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          76,
+          158,
+          134
+        ],
+        "lookAt": [
+          10,
+          -24,
+          -18
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "そして勢いのまま地球へ帰還。見事な着地でしたが、歩道に巨大な穴が空きました。",
+      "caption": [
+        {
+          "text": "着地成功！\n",
+          "accent": "emerald"
+        },
+        {
+          "text": "（※歩道に大穴）",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "あなたは何回目で止めたい？",
+      "sectionLabel": "最終結果",
+      "speedBadge": "END",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "最終着地",
+        "text": "クレーター"
+      },
+      "spaceBadge": "",
+      "vfx": "crater",
+      "npcReaction": "crouch_cover",
+      "scale": "street",
+      "heroAction": "punchline",
+      "heroBubble": "ごめん、弁償？",
+      "shake": 0.85,
+      "intensity": 0.15,
+      "metric": {
+        "label": "修繕費",
+        "num": 500,
+        "unit": "万円",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "自腹コース確定"
+      },
+      "endingCard": {
+        "badge": "シミュレーション結果",
+        "score": "記録：地球に大穴",
+        "scoreColor": "#fbbf24",
+        "comment": "5回目（16m）で止めるのが幸せ。"
+      },
+      "cameraStart": {
+        "pos": [
+          -1.5,
+          6.2,
+          18
+        ],
+        "lookAt": [
+          -8.5,
+          0.8,
+          9
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          2.5,
+          7.8,
+          20
+        ],
+        "lookAt": [
+          -8.5,
+          0.8,
+          9
+        ]
+      }
+    }
+  ]
+}

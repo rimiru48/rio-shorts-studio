@@ -115,14 +115,49 @@
     #top-title {
       width: 100%;
       text-align: center;
-      font-size: 40px;
-      line-height: 1.26;
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", "MS PMincho", Georgia, serif;
+      font-size: 42px;
+      line-height: 1.28;
       font-weight: 900;
-      letter-spacing: 0.01em;
+      letter-spacing: 0.02em;
       color: #ffffff;
-      -webkit-text-stroke: 2px rgba(2, 6, 23, 0.88);
+      -webkit-text-stroke: 2.5px rgba(2, 6, 23, 0.92);
       paint-order: stroke fill;
-      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.85);
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.88);
+    }
+
+    #space-pill {
+      display: none;
+      align-self: center;
+      padding: 6px 20px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1.5px solid rgba(56, 189, 248, 0.65);
+      color: #e0f2fe;
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    #rewind-banner {
+      position: absolute;
+      left: 50%;
+      top: 470px;
+      transform: translateX(-50%);
+      padding: 12px 32px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 2.5px solid #facc15;
+      color: #facc15;
+      font-size: 38px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      display: none;
+      pointer-events: none;
+      z-index: 8;
     }
 
     .hud-row {
@@ -204,6 +239,24 @@
       font-size: 20px;
       font-weight: 800;
       backdrop-filter: blur(8px);
+    }
+
+    .timer-disclaimer {
+      margin-top: 2px;
+      font-size: 14px;
+      font-weight: 700;
+      color: rgba(248, 250, 252, 0.68);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+    }
+
+    #metric-sub {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fde68a;
+      text-align: right;
+      margin-bottom: 4px;
+      min-height: 18px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.85);
     }
 
     /* Compact transparent top-right telemetry graph */
@@ -371,16 +424,21 @@
             <div class="timer-progress-fill" id="progress-fill"></div>
           </div>
           <div class="stage-pill" id="section-label"></div>
+          <div class="timer-disclaimer">※架空の思考実験</div>
         </div>
         <div id="telemetry-hud">
           <div class="tele-head">
             <span class="tele-label" id="metric-label">気温</span>
             <span class="tele-value" id="metric-value">20℃</span>
           </div>
+          <div id="metric-sub"></div>
           <canvas id="graph-canvas" width="266" height="84"></canvas>
         </div>
       </div>
+      <div id="space-pill"></div>
     </div>
+
+    <div id="rewind-banner">◀◀ 巻き戻し</div>
 
     <div id="ending-card">
       <div id="ending-badge">SIMULATION RESULT</div>
@@ -424,6 +482,11 @@
     let groundMesh = null;
     let waterMesh = null;
     let earthGroup = null;
+    let moonMesh = null;
+    let craterGroup = null;
+    let craterHole = null;
+    let debrisChunks = [];
+    let trailGroup = null;
     let starPoints = null;
     let particlePoints = null;
     let particleSeeds = [];
@@ -864,6 +927,81 @@
       earthGroup.visible = false;
       scene.add(earthGroup);
 
+      // 3D Moon visible during sky/space climax scales
+      const moonGeo = new THREE.SphereGeometry(18, 24, 18);
+      const moonMat = new THREE.MeshLambertMaterial({ color: 0xe2e8f0 });
+      moonMesh = new THREE.Mesh(moonGeo, moonMat);
+      moonMesh.position.set(36, 130, -85);
+      moonMesh.visible = false;
+      scene.add(moonMesh);
+
+      // Destruction VFX: Impact Crater + Radial Cracks + Ballistic Debris Chunks at foreground plaza
+      craterGroup = new THREE.Group();
+      craterGroup.position.set(-8.5, 0.21, 9.0);
+      craterHole = new THREE.Mesh(
+        new THREE.CircleGeometry(3.4, 24),
+        new THREE.MeshBasicMaterial({ color: 0x0b0f19 })
+      );
+      craterHole.rotation.x = -Math.PI / 2;
+      craterGroup.add(craterHole);
+
+      const crackMat = new THREE.MeshBasicMaterial({ color: 0x1f2937 });
+      for (let i = 0; i < 10; i++) {
+        const ang = (i / 10) * Math.PI * 2 + rand() * 0.2;
+        const len = 3.2 + rand() * 3.0;
+        const crack = new THREE.Mesh(new THREE.BoxGeometry(len, 0.04, 0.24), crackMat);
+        crack.rotation.y = -ang;
+        crack.position.set(Math.cos(ang) * (2.6 + len * 0.35), 0.02, Math.sin(ang) * (2.6 + len * 0.35));
+        craterGroup.add(crack);
+      }
+
+      const debrisMatA = new THREE.MeshLambertMaterial({ color: 0x64748b });
+      const debrisMatB = new THREE.MeshLambertMaterial({ color: 0x94a3b8 });
+      for (let i = 0; i < 28; i++) {
+        const ang = (i / 28) * Math.PI * 2 + rand() * 0.4;
+        const size = 0.28 + rand() * 0.55;
+        const chunk = new THREE.Mesh(
+          new THREE.BoxGeometry(size, size * 0.65, size),
+          i % 2 === 0 ? debrisMatA : debrisMatB
+        );
+        chunk.castShadow = true;
+        craterGroup.add(chunk);
+        debrisChunks.push({
+          mesh: chunk,
+          ang,
+          horizSpeed: 3.5 + rand() * 8.5,
+          upSpeed: 6.5 + rand() * 11.0,
+          spin: (rand() - 0.5) * 10
+        });
+      }
+      craterGroup.visible = false;
+      scene.add(craterGroup);
+
+      // Ascent Trail VFX: luminous vertical beam shooting toward orbit / Moon
+      trailGroup = new THREE.Group();
+      const beam = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 2.2, 220, 12, 1, true),
+        new THREE.MeshBasicMaterial({
+          color: 0xe0f2fe,
+          transparent: true,
+          opacity: 0.58,
+          side: THREE.DoubleSide
+        })
+      );
+      beam.position.set(0, 105, 0);
+      trailGroup.add(beam);
+      for (let r = 0; r < 6; r++) {
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(2.6 + r * 0.8, 0.22, 8, 24),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.72 })
+        );
+        ring.rotation.x = Math.PI / 2;
+        ring.position.y = r * 24 + 8;
+        trailGroup.add(ring);
+      }
+      trailGroup.visible = false;
+      scene.add(trailGroup);
+
       // 600 Space Stars
       const starGeo = new THREE.BufferGeometry();
       const sCount = 600;
@@ -971,9 +1109,10 @@
 
       const firstLabel = episodeData.beats[0]?.metric?.label;
       const uniformUnits = episodeData.beats.every((b) => (b.metric?.label || firstLabel) === firstLabel);
-      const values = episodeData.beats.map((b, i) =>
-        uniformUnits ? Number(b.metric?.num ?? 0) : Number(b.intensity ?? i / Math.max(1, totalBeats - 1)) * 100
-      );
+      const values = episodeData.beats.map((b, i) => {
+        if (b.isTeaser) return 0;
+        return uniformUnits ? Number(b.metric?.num ?? 0) : Number(b.intensity ?? i / Math.max(1, totalBeats - 1)) * 100;
+      });
       const minV = Math.min(...values);
       const maxV = Math.max(...values);
       const span = Math.max(0.01, maxV - minV);
@@ -1038,12 +1177,29 @@
       const metricLabel = document.getElementById("metric-label");
       const metricValue = document.getElementById("metric-value");
       const simTimer = document.getElementById("sim-timer");
+      const timerLabelEl = document.getElementById("timer-label");
+      const metricSub = document.getElementById("metric-sub");
+      const spacePill = document.getElementById("space-pill");
+      const rewindBanner = document.getElementById("rewind-banner");
       const endingCard = document.getElementById("ending-card");
 
-      const mins = String(Math.floor(timeSec / 60)).padStart(2, "0");
-      const wholeSecs = Math.floor(timeSec % 60);
-      const millis = String(Math.floor((timeSec % 1) * 1000)).padStart(3, "0");
-      simTimer.textContent = `${mins}:${String(wholeSecs).padStart(2, "0")}.${millis}`;
+      if (beat.leftMetric && beat.leftMetric.text) {
+        timerLabelEl.textContent = beat.leftMetric.label || "記録";
+        simTimer.textContent = beat.leftMetric.text;
+      } else {
+        timerLabelEl.textContent = episodeData.timerLabel || "シミュレーション経過";
+        const mins = String(Math.floor(timeSec / 60)).padStart(2, "0");
+        const wholeSecs = Math.floor(timeSec % 60);
+        const millis = String(Math.floor((timeSec % 1) * 1000)).padStart(3, "0");
+        simTimer.textContent = `${mins}:${String(wholeSecs).padStart(2, "0")}.${millis}`;
+      }
+
+      if (prevBeat?.isTeaser && beatProg < 0.20) {
+        rewindBanner.style.display = "block";
+        rewindBanner.style.opacity = String(1 - beatProg / 0.20);
+      } else {
+        rewindBanner.style.display = "none";
+      }
 
       const mPrev = prevBeat?.metric || beat.metric || { label: "指数", num: 0, unit: "", decimals: 0, color: "#fbbf24" };
       const mCur = beat.metric || { label: "指数", num: 0, unit: "", decimals: 0, color: "#fbbf24" };
@@ -1055,8 +1211,19 @@
       const activeColor = mCur.color || "#38bdf8";
 
       metricLabel.textContent = mCur.label;
-      metricValue.textContent = `${curNum.toFixed(decimals)}${mCur.unit || ""}`;
+      const formattedNum = decimals === 0 && Math.abs(curNum) >= 1000
+        ? Math.round(curNum).toLocaleString("en-US")
+        : curNum.toFixed(decimals);
+      metricValue.textContent = `${formattedNum}${mCur.unit || ""}`;
       metricValue.style.color = activeColor;
+      metricSub.textContent = mCur.sub || "";
+
+      if (beat.spaceBadge) {
+        spacePill.style.display = "inline-flex";
+        spacePill.textContent = beat.spaceBadge;
+      } else {
+        spacePill.style.display = "none";
+      }
 
       progressFill.style.width = `${clamp01(timeSec / timeline.totalDurationSec) * 100}%`;
       progressFill.style.background = activeColor;
@@ -1065,7 +1232,10 @@
       if (lastRenderedBeatId !== beat.id) {
         lastRenderedBeatId = beat.id;
         sectionLabel.textContent = beat.sectionLabel || "";
-        if (beat.speedBadge) {
+        if (beat.fastForward) {
+          speedBadge.style.display = "inline-flex";
+          speedBadge.textContent = "▶▶ 早送り";
+        } else if (beat.speedBadge) {
           speedBadge.style.display = "inline-flex";
           speedBadge.textContent = beat.speedBadge;
         } else {
@@ -1138,7 +1308,7 @@
       return "run_flee";
     }
 
-    function applyHeroBehavior(action, simMode, intensity, timeSec, beatProg) {
+    function applyHeroBehavior(action, simMode, intensity, timeSec, beatProg, scaleMode = "street") {
       const { leftLeg, rightLeg, leftArm, rightArm, headGroup, upperBody, mouth } = hero.userData;
 
       // Reset transforms cleanly
@@ -1256,7 +1426,7 @@
         rightLeg.rotation.x = -flail;
         mouth.scale.set(1.7, 2.4, 1);
       } else if (action === "punchline") {
-        if (simMode === "gravity_drop") {
+        if (simMode === "gravity_drop" && scaleMode === "space") {
           hx = 0;
           hy = 34 + Math.sin(timeSec * 1.5) * 2.5;
           hz = 0;
@@ -1327,6 +1497,7 @@
       // Space & Earth visibility: smoothly shrink cityGroup down onto curved Earth horizon
       if (scaleMode === "space") {
         earthGroup.visible = true;
+        moonMesh.visible = true;
         const shrinkT = easeOutCubic(clamp01(beatProg * 1.2));
         const cityScale = lerp(0.45, 0.14, shrinkT);
         cityGroup.scale.setScalar(cityScale);
@@ -1335,16 +1506,46 @@
         starPoints.material.opacity = 1.0;
       } else if (scaleMode === "sky") {
         earthGroup.visible = true;
+        moonMesh.visible = true;
         cityGroup.scale.setScalar(0.75);
         cityGroup.position.y = 0;
         groundMesh.material.opacity = 0.75;
         starPoints.material.opacity = 0.55;
       } else {
         earthGroup.visible = false;
+        moonMesh.visible = false;
         cityGroup.scale.setScalar(1.0);
         cityGroup.position.y = 0;
         groundMesh.material.opacity = 1.0;
         starPoints.material.opacity = 0.0;
+      }
+
+      // VFX: crater / debris burst / orbital ascent trail
+      const vfxMode = beat?.vfx || "none";
+      if ((vfxMode === "crater" || vfxMode === "debris") && scaleMode !== "space") {
+        craterGroup.visible = true;
+        craterHole.visible = vfxMode === "crater";
+        const bt = beatProg * 2.2;
+        debrisChunks.forEach((d) => {
+          const dx = Math.cos(d.ang) * d.horizSpeed * bt;
+          const dz = Math.sin(d.ang) * d.horizSpeed * bt;
+          const dy = Math.max(0.15, d.upSpeed * bt - 9.8 * bt * bt);
+          d.mesh.position.set(dx, dy, dz);
+          d.mesh.rotation.set(bt * d.spin, bt * d.spin * 0.7, 0);
+        });
+      } else {
+        craterGroup.visible = false;
+      }
+
+      if (vfxMode === "trail") {
+        trailGroup.visible = true;
+        trailGroup.children.forEach((ch, idx) => {
+          if (idx > 0) {
+            ch.position.y = ((idx * 24 + timeSec * 42) % 165) + 6;
+          }
+        });
+      } else {
+        trailGroup.visible = false;
       }
 
       // Sync 4 Traffic Lights to deterministic 8s cycle
@@ -1359,7 +1560,7 @@
 
       // Hero Protagonist behavior
       const heroAction = resolveHeroAction(beat, simMode, intensity);
-      applyHeroBehavior(heroAction, simMode, intensity, timeSec, beatProg);
+      applyHeroBehavior(heroAction, simMode, intensity, timeSec, beatProg, scaleMode);
 
       // 40 Reactive Crowd Citizens clamped strictly inside sidewalk quadrants
       const speedMult = simMode === "speed" ? 1 + intensity * 5.5 : simMode === "heat" ? Math.max(0.25, 1 - intensity * 0.65) : 1;
@@ -1371,9 +1572,11 @@
         return m > span ? minV + (p - m) : minV + m;
       };
 
+      const npcReact = beat?.npcReaction || "normal";
       citizens.forEach((c) => {
-        const lookingUp = intensity >= 0.18 && intensity < 0.45 && simMode !== "speed";
-        const moveScale = lookingUp ? 0.15 : intensity >= 0.45 ? 1.55 : 1.0;
+        const lookingUp = npcReact === "look_up" || (npcReact === "normal" && intensity >= 0.18 && intensity < 0.45 && simMode !== "speed");
+        const stopped = npcReact === "cover_ears" || npcReact === "hands_up" || npcReact === "crouch_cover" || lookingUp;
+        const moveScale = stopped ? 0.08 : (npcReact === "flee" || intensity >= 0.45) ? 1.65 : 1.0;
         const walkDist = timeSec * c.walkSpeed * speedMult * moveScale;
         let px = pingPong(c.baseX + Math.cos(c.dirAngle) * walkDist, c.minX, c.maxX);
         let pz = pingPong(c.baseZ + Math.sin(c.dirAngle) * walkDist, c.minZ, c.maxZ);
@@ -1382,10 +1585,10 @@
         let rx = 0;
         let rz = 0;
         let scaleY = 1;
-        const swing = lookingUp ? 0.05 : Math.sin(timeSec * 6.5 * speedMult * moveScale + c.phase) * 0.48;
+        const swing = stopped ? 0.02 : Math.sin(timeSec * 6.5 * speedMult * moveScale + c.phase) * 0.48;
 
         const { leftLeg, rightLeg, leftArm, rightArm, headGroup, upperBody } = c.mesh.userData;
-        headGroup.rotation.x = lookingUp ? -0.6 : 0;
+        headGroup.rotation.x = lookingUp ? -0.65 : 0;
         upperBody.rotation.set(0, 0, 0);
 
         if (simMode === "gravity_drop") {
@@ -1409,16 +1612,35 @@
           py = Math.max(0.16, waterH - 0.45 + Math.sin(timeSec * 3.5 + c.phase) * 0.18);
         }
 
+        if (npcReact === "crouch_cover") {
+          scaleY = Math.min(scaleY, 0.72);
+          upperBody.rotation.x = Math.max(upperBody.rotation.x, 0.72);
+        } else if (npcReact === "hands_up") {
+          upperBody.rotation.x = -0.15;
+        }
+
         c.mesh.position.set(px, py, pz);
         c.mesh.rotation.set(rx, c.dirAngle, rz);
         c.mesh.scale.set(1, scaleY, 1);
 
         leftLeg.rotation.x = swing;
         rightLeg.rotation.x = -swing;
-        if (intensity > 0.45 && simMode !== "speed") {
-          // Arms raised in panic!
-          leftArm.rotation.z = -2.2 + Math.sin(timeSec * 12 + c.phase) * 0.35;
-          rightArm.rotation.z = 2.2 - Math.sin(timeSec * 12 + c.phase) * 0.35;
+        if (npcReact === "cover_ears") {
+          leftArm.rotation.x = -2.3;
+          rightArm.rotation.x = -2.3;
+          leftArm.rotation.z = 0.48;
+          rightArm.rotation.z = -0.48;
+        } else if (npcReact === "crouch_cover") {
+          leftArm.rotation.x = -2.6;
+          rightArm.rotation.x = -2.6;
+          leftArm.rotation.z = 0.35;
+          rightArm.rotation.z = -0.35;
+        } else if (npcReact === "hands_up" || (intensity > 0.45 && simMode !== "speed")) {
+          // Arms raised in shock/panic!
+          leftArm.rotation.x = 0;
+          rightArm.rotation.x = 0;
+          leftArm.rotation.z = -2.4 + Math.sin(timeSec * 12 + c.phase) * 0.25;
+          rightArm.rotation.z = 2.4 - Math.sin(timeSec * 12 + c.phase) * 0.25;
         } else {
           leftArm.rotation.z = 0;
           rightArm.rotation.z = 0;

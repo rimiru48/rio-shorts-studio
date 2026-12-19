@@ -1,0 +1,527 @@
+{
+  "renderer": "moshimo",
+  "simMode": "gravity_heavy",
+  "slug": "moshimo_gravity_2x",
+  "title": "もし重力が3秒ごとに2倍になったら？15秒で人間パンケーキ！ #もしも #3D #雑学",
+  "topicBadge": "3D超重力テスト",
+  "topTitle": [
+    {
+      "text": "もし地球の ",
+      "accent": false
+    },
+    {
+      "text": "重力",
+      "accent": "amber"
+    },
+    {
+      "text": " が\n3秒ごとに2倍になったら？",
+      "accent": false
+    }
+  ],
+  "timerLabel": "経過秒数",
+  "tags": [
+    "もしも",
+    "3D",
+    "重力",
+    "雑学",
+    "シミュレーション",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "たった15秒後、あなたもアスファルトも完全にぺしゃんこになります。",
+      "caption": [
+        {
+          "text": "15秒後…\n",
+          "accent": false
+        },
+        {
+          "text": "人間パンケーキ確定！",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "重力が3秒ごとに2倍になると…",
+      "sectionLabel": "クライマックス先出し",
+      "speedBadge": "PREVIEW",
+      "isTeaser": true,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "15秒後"
+      },
+      "spaceBadge": "",
+      "vfx": "crater",
+      "npcReaction": "crouch_cover",
+      "scale": "street",
+      "heroAction": "punchline",
+      "heroBubble": "おこして…",
+      "shake": 0.65,
+      "intensity": 1,
+      "metric": {
+        "label": "重力",
+        "num": 16,
+        "unit": "G",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "軽自動車1台が背中に"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2.2,
+          4.6,
+          15.8
+        ],
+        "lookAt": [
+          -8.8,
+          1,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3.2,
+          5.4,
+          17
+        ],
+        "lookAt": [
+          -8.8,
+          1,
+          9.2
+        ]
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "スタートはいつも通りの1G。お気に入りのリュックが少し重く感じただけでした。",
+      "caption": [
+        {
+          "text": "1G：",
+          "accent": "cyan"
+        },
+        {
+          "text": "普通の重さ",
+          "accent": false
+        }
+      ],
+      "subCaption": "まだ元気にお散歩中",
+      "sectionLabel": "00:00 スタート",
+      "speedBadge": "▶ ×1.0",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "0秒"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "normal",
+      "scale": "street",
+      "heroAction": "walk",
+      "heroBubble": "ん？なんか重い",
+      "shake": 0,
+      "intensity": 0,
+      "metric": {
+        "label": "重力",
+        "num": 1,
+        "unit": "G",
+        "decimals": 0,
+        "color": "#38bdf8",
+        "sub": "地球の標準"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3,
+          4.4,
+          15.8
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "6秒で4G！ジェットコースターの最大負荷レベル。周りの人も一斉にしゃがみ込みます！",
+      "caption": [
+        {
+          "text": "4G：",
+          "accent": "amber"
+        },
+        {
+          "text": "コースター最大負荷",
+          "accent": false
+        }
+      ],
+      "subCaption": "腕を上げるのもキツい",
+      "sectionLabel": "6秒：急降下レベル",
+      "speedBadge": "▶▶ ×2",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "6秒"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "crouch_cover",
+      "scale": "street",
+      "heroAction": "brace",
+      "heroBubble": "ヒザが限界!!",
+      "shake": 0.25,
+      "intensity": 0.45,
+      "metric": {
+        "label": "重力",
+        "num": 4,
+        "unit": "G",
+        "decimals": 0,
+        "color": "#fbbf24",
+        "sub": "体重60kg→240kg"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2.2,
+          4,
+          15.6
+        ],
+        "lookAt": [
+          -8.8,
+          1.4,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          4,
+          7.2,
+          19
+        ],
+        "lookAt": [
+          -6,
+          1.5,
+          6
+        ]
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "9秒で8G！戦闘機パイロットが特殊スーツで耐える限界域で、街じゅうの地面にヒビが！",
+      "caption": [
+        {
+          "text": "8G：",
+          "accent": "red"
+        },
+        {
+          "text": "戦闘機の限界域！",
+          "accent": false
+        }
+      ],
+      "subCaption": "地面が耐えられず割れ始める",
+      "sectionLabel": "9秒：人類の限界",
+      "speedBadge": "▶▶ ×4",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "9秒"
+      },
+      "spaceBadge": "",
+      "vfx": "crater",
+      "npcReaction": "crouch_cover",
+      "scale": "city",
+      "heroAction": "brace",
+      "heroBubble": "うごけない!!",
+      "shake": 0.55,
+      "intensity": 0.78,
+      "metric": {
+        "label": "重力",
+        "num": 8,
+        "unit": "G",
+        "decimals": 0,
+        "color": "#f97316",
+        "sub": "体重60kg→480kg"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          12,
+          16,
+          26
+        ],
+        "lookAt": [
+          0,
+          2.5,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          20,
+          26,
+          34
+        ],
+        "lookAt": [
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "早送りで15秒、16G到達！体重60キロの背中に軽自動車1台が乗っているのと同じ重さ！",
+      "caption": [
+        {
+          "text": "16G：",
+          "accent": "red"
+        },
+        {
+          "text": "軽自動車1台の重さ！",
+          "accent": false
+        }
+      ],
+      "subCaption": "体感体重960kgの絶望",
+      "sectionLabel": "15秒：超重力地獄",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "経過",
+        "text": "15秒"
+      },
+      "spaceBadge": "体感 960kg",
+      "vfx": "crater",
+      "npcReaction": "crouch_cover",
+      "scale": "sky",
+      "heroAction": "brace",
+      "heroBubble": "",
+      "shake": 0.75,
+      "intensity": 1,
+      "metric": {
+        "label": "重力",
+        "num": 16,
+        "unit": "G",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "軽自動車1台ぶん！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          26,
+          46,
+          46
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          40,
+          72,
+          64
+        ],
+        "lookAt": [
+          0,
+          2,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "そして宇宙規模になると地球自身の重さも爆増！星ごとギュッと潰れ始めます。",
+      "caption": [
+        {
+          "text": "地球の重さも\n",
+          "accent": false
+        },
+        {
+          "text": "どんどん限界突破！",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "もう1Gには戻れない",
+      "sectionLabel": "21秒：惑星ピンチ",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "経過",
+        "text": "21秒"
+      },
+      "spaceBadge": "限界：5〜8G",
+      "vfx": "trail",
+      "npcReaction": "crouch_cover",
+      "scale": "space",
+      "heroAction": "punchline",
+      "heroBubble": "",
+      "shake": 0.4,
+      "intensity": 1,
+      "metric": {
+        "label": "重力",
+        "num": 64,
+        "unit": "G",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "構造物ぜんぶ崩壊"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          58,
+          126,
+          110
+        ],
+        "lookAt": [
+          0,
+          -24,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          76,
+          158,
+          134
+        ],
+        "lookAt": [
+          0,
+          -30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "はい、見事な人間パンケーキ完成です。明日からリュックが軽く感じるかも？",
+      "caption": [
+        {
+          "text": "最終形態：\n",
+          "accent": false
+        },
+        {
+          "text": "人間パンケーキ！",
+          "accent": "amber"
+        }
+      ],
+      "subCaption": "地球の1Gって神バランス",
+      "sectionLabel": "最終結果",
+      "speedBadge": "END",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "限界記録",
+        "text": "8G終了"
+      },
+      "spaceBadge": "",
+      "vfx": "crater",
+      "npcReaction": "crouch_cover",
+      "scale": "street",
+      "heroAction": "punchline",
+      "heroBubble": "ぺっちゃんこ…",
+      "shake": 0.1,
+      "intensity": 1,
+      "metric": {
+        "label": "生存確率",
+        "num": 1.5,
+        "unit": "%",
+        "decimals": 1,
+        "color": "#ff4d4f",
+        "sub": "16Gは耐えられない"
+      },
+      "endingCard": {
+        "badge": "シミュレーション結果",
+        "score": "記録：8Gで終了",
+        "scoreColor": "#fbbf24",
+        "comment": "16G＝軽自動車1台が乗る世界。"
+      },
+      "cameraStart": {
+        "pos": [
+          -2.2,
+          4.4,
+          15.6
+        ],
+        "lookAt": [
+          -8.8,
+          0.9,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3.2,
+          5.4,
+          16.8
+        ],
+        "lookAt": [
+          -8.8,
+          1,
+          9.2
+        ]
+      }
+    }
+  ]
+}

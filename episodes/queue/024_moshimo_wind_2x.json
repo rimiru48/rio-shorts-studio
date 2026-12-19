@@ -1,0 +1,527 @@
+{
+  "renderer": "moshimo",
+  "simMode": "wind",
+  "slug": "moshimo_wind_2x",
+  "title": "もし風速が3秒ごとに2倍になったら？30秒で時速500km超え！ #もしも #3D #雑学",
+  "topicBadge": "3D暴風テスト",
+  "topTitle": [
+    {
+      "text": "もし街の ",
+      "accent": false
+    },
+    {
+      "text": "風速",
+      "accent": "amber"
+    },
+    {
+      "text": " が\n3秒ごとに2倍になったら？",
+      "accent": false
+    }
+  ],
+  "timerLabel": "経過秒数",
+  "tags": [
+    "もしも",
+    "3D",
+    "暴風",
+    "雑学",
+    "シミュレーション",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "たった15秒後、あなたはこの街灯でこいのぼりになります。",
+      "caption": [
+        {
+          "text": "15秒後…\n",
+          "accent": false
+        },
+        {
+          "text": "街灯でこいのぼり！？",
+          "accent": "amber"
+        }
+      ],
+      "subCaption": "風速が3秒ごとに2倍になると…",
+      "sectionLabel": "クライマックス先出し",
+      "speedBadge": "PREVIEW",
+      "isTeaser": true,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "15秒後"
+      },
+      "spaceBadge": "",
+      "vfx": "debris",
+      "npcReaction": "cover_ears",
+      "scale": "street",
+      "heroAction": "cling_pole",
+      "heroBubble": "離せないいい!!",
+      "shake": 0.7,
+      "intensity": 0.85,
+      "metric": {
+        "label": "風速",
+        "num": 80,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "時速288km！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -1.8,
+          4.2,
+          15.2
+        ],
+        "lookAt": [
+          -7.5,
+          2,
+          8.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -2.8,
+          4.8,
+          16.5
+        ],
+        "lookAt": [
+          -7.5,
+          2,
+          8.2
+        ]
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "最初は気持ちいいそよ風。秒速2.5メートルでお散歩日和でした。",
+      "caption": [
+        {
+          "text": "最初は平和な\n",
+          "accent": false
+        },
+        {
+          "text": "そよ風 2.5m/s",
+          "accent": "cyan"
+        }
+      ],
+      "subCaption": "まだ全然ヨユー",
+      "sectionLabel": "00:00 スタート",
+      "speedBadge": "▶ ×1.0",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "0秒"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "normal",
+      "scale": "street",
+      "heroAction": "walk",
+      "heroBubble": "涼しくて最高〜",
+      "shake": 0,
+      "intensity": 0.05,
+      "metric": {
+        "label": "風速",
+        "num": 2.5,
+        "unit": "m/s",
+        "decimals": 1,
+        "color": "#38bdf8",
+        "sub": "やさしい風"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3,
+          4.5,
+          15.8
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "9秒で秒速20メートル！傘は一発でオシャカ、周りも爆音に耳をふさぎ始めます。",
+      "caption": [
+        {
+          "text": "20m/s：",
+          "accent": "amber"
+        },
+        {
+          "text": "爆音で耳ふさぎ！",
+          "accent": false
+        }
+      ],
+      "subCaption": "立ってるのがしんどい",
+      "sectionLabel": "9秒：台風レベル",
+      "speedBadge": "▶▶ ×3",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "9秒"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "cover_ears",
+      "scale": "street",
+      "heroAction": "brace",
+      "heroBubble": "前すすまない…!",
+      "shake": 0.25,
+      "intensity": 0.42,
+      "metric": {
+        "label": "風速",
+        "num": 20,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#fbbf24",
+        "sub": "時速72kmの風"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2.2,
+          4.6,
+          16.5
+        ],
+        "lookAt": [
+          -8.8,
+          1.8,
+          9.4
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          2,
+          6.4,
+          18
+        ],
+        "lookAt": [
+          -7,
+          2,
+          8.6
+        ]
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "15秒で秒速80メートル！破片が飛び交う中、街灯にしがみつくしかありません。",
+      "caption": [
+        {
+          "text": "80m/s：",
+          "accent": "red"
+        },
+        {
+          "text": "破片が飛び交う！",
+          "accent": false
+        }
+      ],
+      "subCaption": "握力テスト強制スタート",
+      "sectionLabel": "15秒：猛烈な暴風",
+      "speedBadge": "▶▶ ×8",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "15秒"
+      },
+      "spaceBadge": "",
+      "vfx": "debris",
+      "npcReaction": "crouch_cover",
+      "scale": "street",
+      "heroAction": "cling_pole",
+      "heroBubble": "握力がヤバい!!",
+      "shake": 0.65,
+      "intensity": 0.78,
+      "metric": {
+        "label": "風速",
+        "num": 80,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#f97316",
+        "sub": "時速288km！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -1.8,
+          4,
+          15
+        ],
+        "lookAt": [
+          -7.5,
+          2,
+          8.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          8,
+          12,
+          22
+        ],
+        "lookAt": [
+          -3,
+          3,
+          3
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "早送りで18秒、秒速160メートル！新幹線レベルの風が街全体を飲み込みます！",
+      "caption": [
+        {
+          "text": "160m/s：",
+          "accent": "red"
+        },
+        {
+          "text": "新幹線級の暴風！",
+          "accent": false
+        }
+      ],
+      "subCaption": "時速576km！外は絶対ムリ",
+      "sectionLabel": "18秒：街ごと崩壊",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "経過",
+        "text": "18秒"
+      },
+      "spaceBadge": "時速 576km",
+      "vfx": "debris",
+      "npcReaction": "flee",
+      "scale": "sky",
+      "heroAction": "panic_flail",
+      "heroBubble": "",
+      "shake": 0.85,
+      "intensity": 1,
+      "metric": {
+        "label": "風速",
+        "num": 160,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "リニア級の嵐！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          26,
+          48,
+          48
+        ],
+        "lookAt": [
+          0,
+          10,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          40,
+          76,
+          66
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "さらに上空へ拡大。地球の雲ごと吹き飛ばす規模の嵐が宇宙からでも見えます。",
+      "caption": [
+        {
+          "text": "宇宙から見える\n",
+          "accent": false
+        },
+        {
+          "text": "超巨大ハリケーン！",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "もう地球がもたない…",
+      "sectionLabel": "24秒：惑星規模",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "経過",
+        "text": "24秒"
+      },
+      "spaceBadge": "音速突破 340m/s超",
+      "vfx": "trail",
+      "npcReaction": "hands_up",
+      "scale": "space",
+      "heroAction": "panic_flail",
+      "heroBubble": "",
+      "shake": 0.35,
+      "intensity": 1,
+      "metric": {
+        "label": "風速",
+        "num": 340,
+        "unit": "m/s",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "ついに音速の壁！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          60,
+          128,
+          112
+        ],
+        "lookAt": [
+          0,
+          -24,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          76,
+          158,
+          134
+        ],
+        "lookAt": [
+          0,
+          -30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "結果、髪型だけ爆発した状態で街灯ごと無事生還。秒速何mまで外出できる？",
+      "caption": [
+        {
+          "text": "結論：",
+          "accent": "amber"
+        },
+        {
+          "text": "髪型だけボンバー",
+          "accent": false
+        }
+      ],
+      "subCaption": "風の強い日は家にいよう！",
+      "sectionLabel": "最終結果",
+      "speedBadge": "END",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "握力残量",
+        "text": "0%"
+      },
+      "spaceBadge": "",
+      "vfx": "crater",
+      "npcReaction": "crouch_cover",
+      "scale": "street",
+      "heroAction": "punchline",
+      "heroBubble": "街灯さん、感謝…",
+      "shake": 0.1,
+      "intensity": 0.25,
+      "metric": {
+        "label": "生存確率",
+        "num": 3.1,
+        "unit": "%",
+        "decimals": 1,
+        "color": "#ff4d4f",
+        "sub": "握力カンスト勢のみ"
+      },
+      "endingCard": {
+        "badge": "シミュレーション結果",
+        "score": "生存確率 3.1%",
+        "scoreColor": "#ff4d4f",
+        "comment": "時速576kmに人類は勝てない。"
+      },
+      "cameraStart": {
+        "pos": [
+          -2,
+          5.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          3,
+          7,
+          18.8
+        ],
+        "lookAt": [
+          -8,
+          1.8,
+          8.5
+        ]
+      }
+    }
+  ]
+}

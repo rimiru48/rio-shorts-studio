@@ -1,0 +1,527 @@
+{
+  "renderer": "moshimo",
+  "simMode": "speed",
+  "slug": "moshimo_speed_2x",
+  "title": "もし歩く速さが3秒ごとに2倍になったら？遅刻回避と引き換えに靴消滅！ #もしも #3D",
+  "topicBadge": "3D超加速テスト",
+  "topTitle": [
+    {
+      "text": "もし ",
+      "accent": false
+    },
+    {
+      "text": "歩く速さ",
+      "accent": "emerald"
+    },
+    {
+      "text": " が\n3秒ごとに2倍になったら？",
+      "accent": false
+    }
+  ],
+  "timerLabel": "経過秒数",
+  "tags": [
+    "もしも",
+    "3D",
+    "スピード",
+    "雑学",
+    "シミュレーション",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 8,
+        "voicevoxName": "VOICEVOX:春日部つむぎ",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+16%",
+        "edgePitch": "+2Hz",
+        "label": "シミュレーション"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.14
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "Three.js Procedural Low-Poly 3D City (Original Code)",
+      "url": "https://threejs.org",
+      "license": "MIT",
+      "attribution": "3D Engine: Three.js (MIT)"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "text": "学校に遅刻しそうなあなた、15秒後には靴が燃えて歩道に穴を開けます。",
+      "caption": [
+        {
+          "text": "遅刻回避の結果\n",
+          "accent": false
+        },
+        {
+          "text": "歩道が大爆発！？",
+          "accent": "amber"
+        }
+      ],
+      "subCaption": "歩く速さが3秒ごとに2倍になると…",
+      "sectionLabel": "クライマックス先出し",
+      "speedBadge": "PREVIEW",
+      "isTeaser": true,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "15秒後"
+      },
+      "spaceBadge": "",
+      "vfx": "crater",
+      "npcReaction": "cover_ears",
+      "scale": "street",
+      "heroAction": "run_flee",
+      "heroBubble": "止まれないいい!",
+      "shake": 0.75,
+      "intensity": 0.95,
+      "metric": {
+        "label": "歩行速度",
+        "num": 160,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "新幹線クラス！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -1.8,
+          5.2,
+          17.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.4,
+          9
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          2.2,
+          6.8,
+          19.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.4,
+          9
+        ]
+      }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "text": "スタートはいつもの時速5キロ。今日は1限に絶対遅れたくない朝でした。",
+      "caption": [
+        {
+          "text": "時速5km：\n",
+          "accent": false
+        },
+        {
+          "text": "1限ギリギリ！",
+          "accent": "emerald"
+        }
+      ],
+      "subCaption": "まだ普通に通学中",
+      "sectionLabel": "00:00 スタート",
+      "speedBadge": "▶ ×1.0",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "0秒"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "normal",
+      "scale": "street",
+      "heroAction": "walk",
+      "heroBubble": "1限おくれる!",
+      "shake": 0,
+      "intensity": 0.05,
+      "metric": {
+        "label": "歩行速度",
+        "num": 5,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#34d399",
+        "sub": "ふつうの徒歩"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          -3,
+          4.5,
+          15.8
+        ],
+        "lookAt": [
+          -8.5,
+          1.8,
+          9.2
+        ]
+      }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "text": "6秒で時速20キロ！歩いてるだけなのに自転車をぶち抜いて周りの人も両手挙げて仰天！",
+      "caption": [
+        {
+          "text": "20km/h：",
+          "accent": "emerald"
+        },
+        {
+          "text": "徒歩でチャリ超え！",
+          "accent": false
+        }
+      ],
+      "subCaption": "通学が秒で終わる最高タイム",
+      "sectionLabel": "6秒：爆速徒歩",
+      "speedBadge": "▶▶ ×4",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "6秒"
+      },
+      "spaceBadge": "",
+      "vfx": "none",
+      "npcReaction": "hands_up",
+      "scale": "street",
+      "heroAction": "run_flee",
+      "heroBubble": "神スピードきた!",
+      "shake": 0.15,
+      "intensity": 0.3,
+      "metric": {
+        "label": "歩行速度",
+        "num": 20,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#34d399",
+        "sub": "ママチャリ全開"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          -2,
+          4.8,
+          17
+        ],
+        "lookAt": [
+          -9,
+          1.8,
+          9.5
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          4,
+          7.2,
+          19.5
+        ],
+        "lookAt": [
+          -5,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "text": "12秒で時速80キロ！街の車を置き去りにし、衝撃波で住民が耳を押さえます！",
+      "caption": [
+        {
+          "text": "80km/h：",
+          "accent": "amber"
+        },
+        {
+          "text": "車を置き去り！",
+          "accent": false
+        }
+      ],
+      "subCaption": "信号も角も曲がれない",
+      "sectionLabel": "12秒：高速道路級",
+      "speedBadge": "▶▶ ×16",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "経過",
+        "text": "12秒"
+      },
+      "spaceBadge": "",
+      "vfx": "debris",
+      "npcReaction": "cover_ears",
+      "scale": "city",
+      "heroAction": "run_flee",
+      "heroBubble": "ブレーキどこ!?",
+      "shake": 0.45,
+      "intensity": 0.68,
+      "metric": {
+        "label": "歩行速度",
+        "num": 80,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#fbbf24",
+        "sub": "高速道路の車並み"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          12,
+          14,
+          24
+        ],
+        "lookAt": [
+          0,
+          2,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          20,
+          24,
+          34
+        ],
+        "lookAt": [
+          0,
+          3,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "text": "早送りで18秒、時速320キロ！ついに新幹線の最高速度に到達し街中がカオスに！",
+      "caption": [
+        {
+          "text": "320km/h：",
+          "accent": "red"
+        },
+        {
+          "text": "人間新幹線が誕生！",
+          "accent": false
+        }
+      ],
+      "subCaption": "東京〜大阪が徒歩1時間半",
+      "sectionLabel": "18秒：新幹線突破",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "経過",
+        "text": "18秒"
+      },
+      "spaceBadge": "東京→大阪 1.5時間",
+      "vfx": "debris",
+      "npcReaction": "flee",
+      "scale": "sky",
+      "heroAction": "run_flee",
+      "heroBubble": "",
+      "shake": 0.75,
+      "intensity": 1,
+      "metric": {
+        "label": "歩行速度",
+        "num": 320,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "のぞみ最高速度！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          26,
+          48,
+          46
+        ],
+        "lookAt": [
+          0,
+          4,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          40,
+          76,
+          66
+        ],
+        "lookAt": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "text": "さらに倍増して宇宙スケール！そのまま地球の円周を駆け抜ける軌道へ突入！",
+      "caption": [
+        {
+          "text": "ついには地球を\n",
+          "accent": false
+        },
+        {
+          "text": "1周する勢い！？",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "摩擦でスニーカーが蒸発",
+      "sectionLabel": "24秒：限界突破",
+      "speedBadge": "▶▶ 早送り",
+      "isTeaser": false,
+      "fastForward": true,
+      "leftMetric": {
+        "label": "経過",
+        "text": "24秒"
+      },
+      "spaceBadge": "摩擦熱 1,000℃超",
+      "vfx": "trail",
+      "npcReaction": "hands_up",
+      "scale": "space",
+      "heroAction": "panic_flail",
+      "heroBubble": "",
+      "shake": 0.35,
+      "intensity": 1,
+      "metric": {
+        "label": "歩行速度",
+        "num": 1280,
+        "unit": "km/h",
+        "decimals": 0,
+        "color": "#ff4d4f",
+        "sub": "音速を突破！"
+      },
+      "endingCard": null,
+      "cameraStart": {
+        "pos": [
+          58,
+          125,
+          110
+        ],
+        "lookAt": [
+          0,
+          -24,
+          0
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          76,
+          158,
+          134
+        ],
+        "lookAt": [
+          0,
+          -30,
+          0
+        ]
+      }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "text": "結果、1限には間に合いましたが靴が消滅して素足で登校しました。何キロで止めたい？",
+      "caption": [
+        {
+          "text": "遅刻は回避！\n",
+          "accent": "emerald"
+        },
+        {
+          "text": "（※靴が消滅）",
+          "accent": "red"
+        }
+      ],
+      "subCaption": "やっぱり20km/hがベスト？",
+      "sectionLabel": "最終結果",
+      "speedBadge": "END",
+      "isTeaser": false,
+      "fastForward": false,
+      "leftMetric": {
+        "label": "靴の寿命",
+        "text": "10秒"
+      },
+      "spaceBadge": "",
+      "vfx": "crater",
+      "npcReaction": "look_up",
+      "scale": "street",
+      "heroAction": "punchline",
+      "heroBubble": "出席だけとって…",
+      "shake": 0.1,
+      "intensity": 0.25,
+      "metric": {
+        "label": "遅刻判定",
+        "num": 0,
+        "unit": "分遅れ",
+        "decimals": 0,
+        "color": "#34d399",
+        "sub": "代償：靴と歩道"
+      },
+      "endingCard": {
+        "badge": "シミュレーション結果",
+        "score": "遅刻回避（靴消滅）",
+        "scoreColor": "#34d399",
+        "comment": "時速20kmで止めるのが一番幸せ。"
+      },
+      "cameraStart": {
+        "pos": [
+          -2,
+          5.2,
+          16.5
+        ],
+        "lookAt": [
+          -8.5,
+          1.4,
+          9
+        ]
+      },
+      "cameraEnd": {
+        "pos": [
+          3,
+          6.8,
+          18.8
+        ],
+        "lookAt": [
+          -8.5,
+          1.4,
+          9
+        ]
+      }
+    }
+  ]
+}
