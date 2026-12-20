@@ -179,6 +179,15 @@
       "kind": "map",
       "source": "queue",
       "generatedAt": "2026-12-20T01:54:32.967Z"
+    },
+    {
+      "id": "20261220_18_moshimo_speed_2x",
+      "slug": "moshimo_speed_2x",
+      "title": "もし歩く速さが3秒ごとに2倍になったら？遅刻回避と引き換えに靴消滅！ #もしも #3D",
+      "topicBadge": "3D超加速テスト",
+      "kind": "moshimo",
+      "source": "queue",
+      "generatedAt": "2026-12-20T09:31:32.492Z"
     }
   ]
 }
