@@ -197,6 +197,15 @@
       "kind": "map",
       "source": "queue",
       "generatedAt": "2026-12-20T12:16:00.120Z"
+    },
+    {
+      "id": "20261221_00_moshimo_gravity_2x",
+      "slug": "moshimo_gravity_2x",
+      "title": "もし重力が3秒ごとに2倍になったら？15秒で人間パンケーキ！ #もしも #3D #雑学",
+      "topicBadge": "3D超重力テスト",
+      "kind": "moshimo",
+      "source": "queue",
+      "generatedAt": "2026-12-20T15:18:20.369Z"
     }
   ]
 }
