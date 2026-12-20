@@ -65,8 +65,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-5.61, 36.00],
-        "to": [-5.48, 35.91],
+        "from": [
+          -5.61,
+          36
+        ],
+        "to": [
+          -5.48,
+          35.91
+        ],
         "color": "#FF4D4F",
         "arcLiftDeg": 1,
         "label": "最短幅 約14.3km！"
@@ -79,7 +85,7 @@
           "name": "スペイン（欧州）",
           "sub": "タリファ岬",
           "lng": -5.61,
-          "lat": 36.00,
+          "lat": 36,
           "color": "#38BDF8"
         },
         {
@@ -93,12 +99,34 @@
       ],
       "text": "ヨーロッパとアフリカって別世界に見えますが、実はたった14キロしか離れてないって知ってましたか？",
       "caption": [
-        { "text": "欧州とアフリカの距離\nなんと", "accent": false },
-        { "text": "たった14.3km！", "accent": "amber" }
+        {
+          "text": "欧州とアフリカの距離\nなんと",
+          "accent": false
+        },
+        {
+          "text": "たった14.3km！",
+          "accent": "amber"
+        }
       ],
       "sectionLabel": "肉眼で見える別大陸",
-      "cameraStart": { "center": [-5.55, 35.96], "zoom": 5.5, "pitch": 34, "bearing": 0 },
-      "cameraEnd": { "center": [-5.55, 35.96], "zoom": 7.8, "pitch": 46, "bearing": 8 }
+      "cameraStart": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 5.5,
+        "pitch": 34,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 7.8,
+        "pitch": 46,
+        "bearing": 8
+      }
     },
     {
       "id": "b02",
@@ -107,8 +135,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-5.61, 36.00],
-        "to": [-5.48, 35.91],
+        "from": [
+          -5.61,
+          36
+        ],
+        "to": [
+          -5.48,
+          35.91
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 1,
         "label": "東京駅〜横浜駅の約半分！"
@@ -116,8 +150,16 @@
       "metricCard": {
         "title": "14.3kmってどれくらい？",
         "items": [
-          { "label": "東京〜横浜", "value": "約 27km", "color": "#38BDF8" },
-          { "label": "欧州〜アフリカ", "value": "約 14.3km！", "color": "#FF4D4F" }
+          {
+            "label": "東京〜横浜",
+            "value": "約 27km",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "欧州〜アフリカ",
+            "value": "約 14.3km！",
+            "color": "#FF4D4F"
+          }
         ]
       },
       "chart": null,
@@ -127,7 +169,7 @@
           "name": "スペイン・タリファ",
           "sub": "晴れると対岸がクッキリ",
           "lng": -5.61,
-          "lat": 36.00,
+          "lat": 36,
           "color": "#38BDF8"
         },
         {
@@ -141,13 +183,38 @@
       ],
       "text": "場所はスペインとモロッコの間のジブラルタル海峡。東京駅から横浜駅までの半分ほどで、晴れた日は対岸が見えます。",
       "caption": [
-        { "text": "東京〜横浜の", "accent": false },
-        { "text": "約半分！", "accent": "amber" },
-        { "text": "\n晴れると肉眼で見える", "accent": "cyan" }
+        {
+          "text": "東京〜横浜の",
+          "accent": false
+        },
+        {
+          "text": "約半分！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n晴れると肉眼で見える",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "ジブラルタル海峡",
-      "cameraStart": { "center": [-5.55, 35.96], "zoom": 7.8, "pitch": 46, "bearing": 8 },
-      "cameraEnd": { "center": [-5.55, 35.96], "zoom": 6.8, "pitch": 40, "bearing": -6 }
+      "cameraStart": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 7.8,
+        "pitch": 46,
+        "bearing": 8
+      },
+      "cameraEnd": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 6.8,
+        "pitch": 40,
+        "bearing": -6
+      }
     },
     {
       "id": "b03",
@@ -156,8 +223,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-6.0, 36.1],
-        "to": [-5.3, 35.85],
+        "from": [
+          -6,
+          36.1
+        ],
+        "to": [
+          -5.3,
+          35.85
+        ],
         "color": "#34D399",
         "arcLiftDeg": 1,
         "label": "船なら日帰りできる距離"
@@ -177,20 +250,45 @@
           "id": "tangier",
           "name": "タンジェ・メド港",
           "sub": "モロッコ側へ高速船",
-          "lng": -5.50,
+          "lng": -5.5,
           "lat": 35.88,
           "color": "#34D399"
         }
       ],
       "text": "実際に高速フェリーに乗れば1時間足らずでヨーロッパからアフリカへ上陸。日帰り旅行までできる距離なんです。",
       "caption": [
-        { "text": "高速フェリーで", "accent": false },
-        { "text": "約1時間！", "accent": "emerald" },
-        { "text": "\n日帰りで別大陸へ", "accent": false }
+        {
+          "text": "高速フェリーで",
+          "accent": false
+        },
+        {
+          "text": "約1時間！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\n日帰りで別大陸へ",
+          "accent": false
+        }
       ],
       "sectionLabel": "1時間で別大陸へ",
-      "cameraStart": { "center": [-5.48, 36.02], "zoom": 7.6, "pitch": 42, "bearing": -6 },
-      "cameraEnd": { "center": [-5.48, 35.95], "zoom": 8.0, "pitch": 48, "bearing": 4 }
+      "cameraStart": {
+        "center": [
+          -5.48,
+          36.02
+        ],
+        "zoom": 7.6,
+        "pitch": 42,
+        "bearing": -6
+      },
+      "cameraEnd": {
+        "center": [
+          -5.48,
+          35.95
+        ],
+        "zoom": 8,
+        "pitch": 48,
+        "bearing": 4
+      }
     },
     {
       "id": "b04",
@@ -199,8 +297,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-8.0, 35.96],
-        "to": [2.0, 36.5],
+        "from": [
+          -8,
+          35.96
+        ],
+        "to": [
+          2,
+          36.5
+        ],
         "color": "#38BDF8",
         "arcLiftDeg": 3,
         "label": "大西洋の水が地中海へ猛スピード流入"
@@ -213,7 +317,7 @@
           "name": "大西洋側",
           "sub": "海水を供給",
           "lng": -8.2,
-          "lat": 36.0,
+          "lat": 36,
           "color": "#38BDF8"
         },
         {
@@ -227,12 +331,34 @@
       ],
       "text": "でも本当にヤバいのは海の下！この狭い14キロの隙間に、大西洋から猛スピードで海水が流れ込み続けています。",
       "caption": [
-        { "text": "でも本当にヤバいのは海の中！\n", "accent": "amber" },
-        { "text": "大西洋から猛烈な海流", "accent": "cyan" }
+        {
+          "text": "でも本当にヤバいのは海の中！\n",
+          "accent": "amber"
+        },
+        {
+          "text": "大西洋から猛烈な海流",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "なぜ橋やトンネルがない？",
-      "cameraStart": { "center": [-5.5, 36.0], "zoom": 5.2, "pitch": 32, "bearing": 0 },
-      "cameraEnd": { "center": [-2.0, 36.2], "zoom": 4.2, "pitch": 26, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -5.5,
+          36
+        ],
+        "zoom": 5.2,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -2,
+          36.2
+        ],
+        "zoom": 4.2,
+        "pitch": 26,
+        "bearing": 0
+      }
     },
     {
       "id": "b05",
@@ -246,9 +372,24 @@
         "title": "世界の主な海峡・海底トンネル比較",
         "subtitle": "短いのにジブラルタルは水深が桁違いに深い",
         "bars": [
-          { "city": "ジブラルタル海峡（水深）", "value": 900, "statText": "最深 約900m（幅14.3km）", "color": "#FF4D4F" },
-          { "city": "青函トンネル（津軽海峡）", "value": 140, "statText": "最大水深 約140m（長さ53.9km）", "color": "#38BDF8" },
-          { "city": "ドーバー海峡（英仏）", "value": 60, "statText": "最大水深 約60m（幅34km）", "color": "#34D399" }
+          {
+            "city": "ジブラルタル海峡（水深）",
+            "value": 900,
+            "statText": "最深 約900m（幅14.3km）",
+            "color": "#FF4D4F"
+          },
+          {
+            "city": "青函トンネル（津軽海峡）",
+            "value": 140,
+            "statText": "最大水深 約140m（長さ53.9km）",
+            "color": "#38BDF8"
+          },
+          {
+            "city": "ドーバー海峡（英仏）",
+            "value": 60,
+            "statText": "最大水深 約60m（幅34km）",
+            "color": "#34D399"
+          }
         ]
       },
       "pins": [
@@ -263,13 +404,38 @@
       ],
       "text": "実は幅14キロしかないのに水深は300〜900メートルもあって、日本の青函トンネルよりはるかに深く掘るのが超難関なんです。",
       "caption": [
-        { "text": "幅14kmなのに水深", "accent": false },
-        { "text": "300〜900m！", "accent": "amber" },
-        { "text": "\n橋もトンネルも激ムズ", "accent": "cyan" }
+        {
+          "text": "幅14kmなのに水深",
+          "accent": false
+        },
+        {
+          "text": "300〜900m！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n橋もトンネルも激ムズ",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "水深の壁",
-      "cameraStart": { "center": [-5.55, 35.96], "zoom": 5.5, "pitch": 34, "bearing": 0 },
-      "cameraEnd": { "center": [-5.55, 35.96], "zoom": 6.4, "pitch": 40, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 5.5,
+        "pitch": 34,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 6.4,
+        "pitch": 40,
+        "bearing": 0
+      }
     },
     {
       "id": "b06",
@@ -278,8 +444,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-5.61, 36.00],
-        "to": [-5.48, 35.91],
+        "from": [
+          -5.61,
+          36
+        ],
+        "to": [
+          -5.48,
+          35.91
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 2,
         "label": "海底トンネル構想も調査中"
@@ -287,8 +459,16 @@
       "metricCard": {
         "title": "海底の超難関条件",
         "items": [
-          { "label": "地殻の動き", "value": "プレート境界", "color": "#FF4D4F" },
-          { "label": "もし塞がると", "value": "地中海が干上がる", "color": "#F59E0B" }
+          {
+            "label": "地殻の動き",
+            "value": "プレート境界",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "もし塞がると",
+            "value": "地中海が干上がる",
+            "color": "#F59E0B"
+          }
         ]
       },
       "chart": null,
@@ -312,13 +492,38 @@
       ],
       "text": "しかもここはプレートの境界で断層だらけ。約530万年前までは本当に陸続きで、地中海は干上がっていた時期もあるんです。",
       "caption": [
-        { "text": "約530万年前は", "accent": false },
-        { "text": "本当に陸続き！", "accent": "amber" },
-        { "text": "\n今はプレート境界で難工事", "accent": "cyan" }
+        {
+          "text": "約530万年前は",
+          "accent": false
+        },
+        {
+          "text": "本当に陸続き！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n今はプレート境界で難工事",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "太古の海とプレート",
-      "cameraStart": { "center": [-5.55, 35.96], "zoom": 6.4, "pitch": 40, "bearing": 0 },
-      "cameraEnd": { "center": [-4.5, 36.2], "zoom": 4.4, "pitch": 28, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 6.4,
+        "pitch": 40,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -4.5,
+          36.2
+        ],
+        "zoom": 4.4,
+        "pitch": 28,
+        "bearing": 0
+      }
     },
     {
       "id": "b07",
@@ -327,8 +532,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-5.61, 36.00],
-        "to": [-5.48, 35.91],
+        "from": [
+          -5.61,
+          36
+        ],
+        "to": [
+          -5.48,
+          35.91
+        ],
         "color": "#FF4D4F",
         "arcLiftDeg": 1,
         "label": "たった14.3kmの2大陸"
@@ -341,7 +552,7 @@
           "name": "スペイン（欧州）",
           "sub": "最短 14.3km",
           "lng": -5.61,
-          "lat": 36.00,
+          "lat": 36,
           "color": "#38BDF8"
         },
         {
@@ -355,13 +566,39 @@
       ],
       "text": "東京〜横浜の半分で別大陸に渡れるジブラルタル海峡。いつか海底トンネルができたら電車で行ってみたいですよね！",
       "caption": [
-        { "text": "欧州とアフリカは", "accent": false },
-        { "text": "わずか14km！", "accent": "amber" },
-        { "text": "\n電車で渡ってみたい？", "accent": "cyan" }
+        {
+          "text": "欧州とアフリカは",
+          "accent": false
+        },
+        {
+          "text": "わずか14km！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n電車で渡ってみたい？",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "まとめ",
-      "cameraStart": { "center": [-5.55, 35.96], "zoom": 5.8, "pitch": 34, "bearing": 0 },
-      "cameraEnd": { "center": [-5.55, 35.96], "zoom": 4.2, "pitch": 24, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 5.8,
+        "pitch": 34,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -5.55,
+          35.96
+        ],
+        "zoom": 4.2,
+        "pitch": 24,
+        "bearing": 0
+      }
     }
-  ]
+  ],
+  "id": "20261220_10_spain_morocco_14km_africa"
 }
