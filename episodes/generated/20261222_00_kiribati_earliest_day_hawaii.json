@@ -65,8 +65,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-157.86, 21.31],
-        "to": [-157.36, 1.87],
+        "from": [
+          -157.86,
+          21.31
+        ],
+        "to": [
+          -157.36,
+          1.87
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 0,
         "label": "同じ経度なのに丸1日ズレ！"
@@ -93,13 +99,38 @@
       ],
       "text": "ハワイと全く同じ縦ライン上にあるのに、時計が丸々『24時間』も進んでいる不思議な島があるって知ってましたか？",
       "caption": [
-        { "text": "ハワイの真南なのに\n日付が", "accent": false },
-        { "text": "丸1日（24時間）", "accent": "amber" },
-        { "text": "進んだ島！？", "accent": false }
+        {
+          "text": "ハワイの真南なのに\n日付が",
+          "accent": false
+        },
+        {
+          "text": "丸1日（24時間）",
+          "accent": "amber"
+        },
+        {
+          "text": "進んだ島！？",
+          "accent": false
+        }
       ],
       "sectionLabel": "地球の時計バグ",
-      "cameraStart": { "center": [-157.6, 12.0], "zoom": 2.6, "pitch": 20, "bearing": 0 },
-      "cameraEnd": { "center": [-157.6, 10.0], "zoom": 3.0, "pitch": 26, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -157.6,
+          12
+        ],
+        "zoom": 2.6,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -157.6,
+          10
+        ],
+        "zoom": 3,
+        "pitch": 26,
+        "bearing": 0
+      }
     },
     {
       "id": "b02",
@@ -108,8 +139,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-157.86, 21.31],
-        "to": [-157.36, 1.87],
+        "from": [
+          -157.86,
+          21.31
+        ],
+        "to": [
+          -157.36,
+          1.87
+        ],
         "color": "#FF4D4F",
         "arcLiftDeg": 0,
         "label": "ハワイ 12:00 → キリバス 翌日の12:00！"
@@ -117,8 +154,16 @@
       "metricCard": {
         "title": "同じ瞬間の時刻と日付",
         "items": [
-          { "label": "ハワイ（ホノルル）", "value": "1月1日 12:00", "color": "#38BDF8" },
-          { "label": "クリスマス島", "value": "1月2日 12:00！", "color": "#FF4D4F" }
+          {
+            "label": "ハワイ（ホノルル）",
+            "value": "1月1日 12:00",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "クリスマス島",
+            "value": "1月2日 12:00！",
+            "color": "#FF4D4F"
+          }
         ]
       },
       "chart": null,
@@ -142,12 +187,34 @@
       ],
       "text": "ハワイの真南、太平洋の島国キリバスのクリスマス島です。時刻は同じ正午12時でも、カレンダーだけが丸1日先なんです！",
       "caption": [
-        { "text": "時刻は同じ12時でも\n", "accent": false },
-        { "text": "日付だけが丸1日未来！", "accent": "amber" }
+        {
+          "text": "時刻は同じ12時でも\n",
+          "accent": false
+        },
+        {
+          "text": "日付だけが丸1日未来！",
+          "accent": "amber"
+        }
       ],
       "sectionLabel": "世界で一番早い朝",
-      "cameraStart": { "center": [-157.6, 10.0], "zoom": 3.0, "pitch": 26, "bearing": 0 },
-      "cameraEnd": { "center": [-157.36, 2.5], "zoom": 3.8, "pitch": 32, "bearing": 4 }
+      "cameraStart": {
+        "center": [
+          -157.6,
+          10
+        ],
+        "zoom": 3,
+        "pitch": 26,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -157.36,
+          2.5
+        ],
+        "zoom": 3.8,
+        "pitch": 32,
+        "bearing": 4
+      }
     },
     {
       "id": "b03",
@@ -156,8 +223,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [172.98, 1.33],
-        "to": [-157.36, 1.87],
+        "from": [
+          172.98,
+          1.33
+        ],
+        "to": [
+          -157.36,
+          1.87
+        ],
         "color": "#34D399",
         "arcLiftDeg": 4,
         "label": "東西約3,900kmに広がる島国"
@@ -184,12 +257,34 @@
       ],
       "text": "なぜこんなことが起きたのか？昔はキリバスの領土のど真ん中を、日付変更線が真っ二つに貫いていたからです。",
       "caption": [
-        { "text": "昔は1つの国の中を\n", "accent": false },
-        { "text": "日付変更線が真っ二つ！", "accent": "cyan" }
+        {
+          "text": "昔は1つの国の中を\n",
+          "accent": false
+        },
+        {
+          "text": "日付変更線が真っ二つ！",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "同じ国で曜日が違う悲劇",
-      "cameraStart": { "center": [-172.0, 2.0], "zoom": 2.6, "pitch": 20, "bearing": 0 },
-      "cameraEnd": { "center": [-175.0, 2.0], "zoom": 2.3, "pitch": 18, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -172,
+          2
+        ],
+        "zoom": 2.6,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -175,
+          2
+        ],
+        "zoom": 2.3,
+        "pitch": 18,
+        "bearing": 0
+      }
     },
     {
       "id": "b04",
@@ -198,8 +293,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [172.98, 1.33],
-        "to": [-157.36, 1.87],
+        "from": [
+          172.98,
+          1.33
+        ],
+        "to": [
+          -157.36,
+          1.87
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 5,
         "label": "1995年 日付変更線を大きく東へ曲げた！"
@@ -226,12 +327,34 @@
       ],
       "text": "同じ国なのに西と東で曜日が違うと役所や銀行が動かないため、1995年にキリバスは日付変更線を東へグイッと曲げたんです！",
       "caption": [
-        { "text": "でも不便すぎて1995年\n", "accent": "amber" },
-        { "text": "日付変更線を東へ大移動！", "accent": "cyan" }
+        {
+          "text": "でも不便すぎて1995年\n",
+          "accent": "amber"
+        },
+        {
+          "text": "日付変更線を東へ大移動！",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "1995年の大胆な変更",
-      "cameraStart": { "center": [-175.0, 2.0], "zoom": 2.4, "pitch": 18, "bearing": 0 },
-      "cameraEnd": { "center": [-166.0, 2.0], "zoom": 2.5, "pitch": 20, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -175,
+          2
+        ],
+        "zoom": 2.4,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -166,
+          2
+        ],
+        "zoom": 2.5,
+        "pitch": 20,
+        "bearing": 0
+      }
     },
     {
       "id": "b05",
@@ -245,9 +368,24 @@
         "title": "世界の新年カウントダウン最速順",
         "subtitle": "日本より5時間も早く新年がやって来る",
         "bars": [
-          { "city": "キリバス・クリスマス島", "value": 14, "statText": "UTC+14（日本より+5時間）", "color": "#FF4D4F" },
-          { "city": "日本（東京）", "value": 9, "statText": "UTC+9（基準）", "color": "#34D399" },
-          { "city": "ハワイ（ホノルル）", "value": 0, "statText": "UTC-10（-19時間）", "color": "#38BDF8" }
+          {
+            "city": "キリバス・クリスマス島",
+            "value": 14,
+            "statText": "UTC+14（日本より+5時間）",
+            "color": "#FF4D4F"
+          },
+          {
+            "city": "日本（東京）",
+            "value": 9,
+            "statText": "UTC+9（基準）",
+            "color": "#34D399"
+          },
+          {
+            "city": "ハワイ（ホノルル）",
+            "value": 0,
+            "statText": "UTC-10（-19時間）",
+            "color": "#38BDF8"
+          }
         ]
       },
       "pins": [
@@ -270,14 +408,42 @@
       ],
       "text": "その結果、世界で最も進んだ『UTCプラス14』が誕生！実は日本の夜7時には、クリスマス島はもう元日なんです。",
       "caption": [
-        { "text": "大晦日の日本", "accent": false },
-        { "text": "夜7時", "accent": "amber" },
-        { "text": "には\nキリバスはもう", "accent": false },
-        { "text": "新年スタート！", "accent": "cyan" }
+        {
+          "text": "大晦日の日本",
+          "accent": false
+        },
+        {
+          "text": "夜7時",
+          "accent": "amber"
+        },
+        {
+          "text": "には\nキリバスはもう",
+          "accent": false
+        },
+        {
+          "text": "新年スタート！",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "UTC+14の衝撃",
-      "cameraStart": { "center": [175.0, 18.0], "zoom": 1.8, "pitch": 14, "bearing": 0 },
-      "cameraEnd": { "center": [-170.0, 12.0], "zoom": 1.9, "pitch": 14, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          175,
+          18
+        ],
+        "zoom": 1.8,
+        "pitch": 14,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -170,
+          12
+        ],
+        "zoom": 1.9,
+        "pitch": 14,
+        "bearing": 0
+      }
     },
     {
       "id": "b06",
@@ -286,8 +452,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-157.36, 1.87],
-        "to": [-170.70, -14.27],
+        "from": [
+          -157.36,
+          1.87
+        ],
+        "to": [
+          -170.7,
+          -14.27
+        ],
         "color": "#38BDF8",
         "arcLiftDeg": 4,
         "label": "地球上の最大時差 25時間！"
@@ -295,8 +467,16 @@
       "metricCard": {
         "title": "地球に存在する最大タイムラグ",
         "items": [
-          { "label": "最速 UTC+14", "value": "キリバス東部", "color": "#FF4D4F" },
-          { "label": "最遅 UTC-11", "value": "米領サモア", "color": "#38BDF8" }
+          {
+            "label": "最速 UTC+14",
+            "value": "キリバス東部",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "最遅 UTC-11",
+            "value": "米領サモア",
+            "color": "#38BDF8"
+          }
         ]
       },
       "chart": null,
@@ -313,19 +493,41 @@
           "id": "samoa",
           "name": "UTC-11 米領サモア",
           "sub": "最遅（差25時間！）",
-          "lng": -170.70,
+          "lng": -170.7,
           "lat": -14.27,
           "color": "#38BDF8"
         }
       ],
       "text": "おかげで地球上の『時差の最大値』は24時間じゃなく25時間。同じ太平洋に25時間差の島が並んでいるんです。",
       "caption": [
-        { "text": "地球の最大時差は24時間じゃなく\n", "accent": false },
-        { "text": "まさかの25時間差！", "accent": "amber" }
+        {
+          "text": "地球の最大時差は24時間じゃなく\n",
+          "accent": false
+        },
+        {
+          "text": "まさかの25時間差！",
+          "accent": "amber"
+        }
       ],
       "sectionLabel": "地球の最大時差は25時間",
-      "cameraStart": { "center": [-164.0, -5.0], "zoom": 2.9, "pitch": 22, "bearing": 0 },
-      "cameraEnd": { "center": [-164.0, -6.0], "zoom": 3.3, "pitch": 26, "bearing": 4 }
+      "cameraStart": {
+        "center": [
+          -164,
+          -5
+        ],
+        "zoom": 2.9,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -164,
+          -6
+        ],
+        "zoom": 3.3,
+        "pitch": 26,
+        "bearing": 4
+      }
     },
     {
       "id": "b07",
@@ -334,8 +536,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-157.86, 21.31],
-        "to": [-157.36, 1.87],
+        "from": [
+          -157.86,
+          21.31
+        ],
+        "to": [
+          -157.36,
+          1.87
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 0,
         "label": "ハワイの真南で丸1日未来！"
@@ -362,13 +570,39 @@
       ],
       "text": "ハワイと経度が同じなのに丸1日未来にいるキリバス。世界で一番早く新年を迎えたいならここ一択ですね！",
       "caption": [
-        { "text": "ハワイと同じ縦ラインで", "accent": false },
-        { "text": "丸1日未来！", "accent": "amber" },
-        { "text": "\n世界最速の島、知ってた？", "accent": "cyan" }
+        {
+          "text": "ハワイと同じ縦ラインで",
+          "accent": false
+        },
+        {
+          "text": "丸1日未来！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n世界最速の島、知ってた？",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "まとめ",
-      "cameraStart": { "center": [-157.6, 11.0], "zoom": 2.9, "pitch": 22, "bearing": 0 },
-      "cameraEnd": { "center": [-157.6, 11.0], "zoom": 2.4, "pitch": 16, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -157.6,
+          11
+        ],
+        "zoom": 2.9,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -157.6,
+          11
+        ],
+        "zoom": 2.4,
+        "pitch": 16,
+        "bearing": 0
+      }
     }
-  ]
+  ],
+  "id": "20261222_00_kiribati_earliest_day_hawaii"
 }
