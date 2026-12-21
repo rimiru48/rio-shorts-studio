@@ -87,15 +87,46 @@
       ],
       "text": "日本の約2.6倍もある広いエジプト、実は国民の約95%が国土のたった5%にギュウギュウ詰めで住んでいます！",
       "caption": [
-        { "text": "エジプト国民の", "accent": false },
-        { "text": "約95%", "accent": "amber" },
-        { "text": "が\n国土の", "accent": false },
-        { "text": "たった5%", "accent": "emerald" },
-        { "text": "に密集！", "accent": false }
+        {
+          "text": "エジプト国民の",
+          "accent": false
+        },
+        {
+          "text": "約95%",
+          "accent": "amber"
+        },
+        {
+          "text": "が\n国土の",
+          "accent": false
+        },
+        {
+          "text": "たった5%",
+          "accent": "emerald"
+        },
+        {
+          "text": "に密集！",
+          "accent": false
+        }
       ],
       "sectionLabel": "衛星写真が語る衝撃",
-      "cameraStart": { "center": [30.0, 27.0], "zoom": 4.2, "pitch": 28, "bearing": 0 },
-      "cameraEnd": { "center": [30.5, 28.0], "zoom": 5.0, "pitch": 36, "bearing": 4 }
+      "cameraStart": {
+        "center": [
+          30,
+          27
+        ],
+        "zoom": 4.2,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          30.5,
+          28
+        ],
+        "zoom": 5,
+        "pitch": 36,
+        "bearing": 4
+      }
     },
     {
       "id": "b02",
@@ -104,8 +135,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [32.90, 24.09],
-        "to": [31.24, 30.04],
+        "from": [
+          32.9,
+          24.09
+        ],
+        "to": [
+          31.24,
+          30.04
+        ],
         "color": "#34D399",
         "arcLiftDeg": 1,
         "label": "ナイル川沿い幅20kmの緑のベルト"
@@ -113,8 +150,16 @@
       "metricCard": {
         "title": "エジプトの面積と人口の偏り",
         "items": [
-          { "label": "総人口（約1.1億人）", "value": "95%がナイル沿い", "color": "#34D399" },
-          { "label": "残りの95%の国土", "value": "広大な砂漠", "color": "#F59E0B" }
+          {
+            "label": "総人口（約1.1億人）",
+            "value": "95%がナイル沿い",
+            "color": "#34D399"
+          },
+          {
+            "label": "残りの95%の国土",
+            "value": "広大な砂漠",
+            "color": "#F59E0B"
+          }
         ]
       },
       "chart": null,
@@ -123,7 +168,7 @@
           "id": "aswan",
           "name": "アスワン",
           "sub": "上流の砂漠地帯",
-          "lng": 32.90,
+          "lng": 32.9,
           "lat": 24.09,
           "color": "#F59E0B"
         },
@@ -138,13 +183,38 @@
       ],
       "text": "宇宙から衛星写真を見ると一発でわかります。茶色い砂漠の真ん中を貫く、細い緑の『ナイル川沿い』だけに人が集中してるんです。",
       "caption": [
-        { "text": "衛星写真で見ると一目瞭然！\n", "accent": false },
-        { "text": "細い緑のナイル川沿い", "accent": "emerald" },
-        { "text": "だけに集中", "accent": false }
+        {
+          "text": "衛星写真で見ると一目瞭然！\n",
+          "accent": false
+        },
+        {
+          "text": "細い緑のナイル川沿い",
+          "accent": "emerald"
+        },
+        {
+          "text": "だけに集中",
+          "accent": false
+        }
       ],
       "sectionLabel": "緑の細い1本道",
-      "cameraStart": { "center": [31.5, 27.0], "zoom": 5.0, "pitch": 36, "bearing": 4 },
-      "cameraEnd": { "center": [31.2, 29.5], "zoom": 5.9, "pitch": 44, "bearing": -4 }
+      "cameraStart": {
+        "center": [
+          31.5,
+          27
+        ],
+        "zoom": 5,
+        "pitch": 36,
+        "bearing": 4
+      },
+      "cameraEnd": {
+        "center": [
+          31.2,
+          29.5
+        ],
+        "zoom": 5.9,
+        "pitch": 44,
+        "bearing": -4
+      }
     },
     {
       "id": "b03",
@@ -160,7 +230,7 @@
           "id": "delta",
           "name": "ナイル・デルタ",
           "sub": "肥沃な三角地帯",
-          "lng": 31.0,
+          "lng": 31,
           "lat": 30.9,
           "color": "#34D399"
         },
@@ -169,19 +239,44 @@
           "name": "アレクサンドリア",
           "sub": "地中海沿いの大都市",
           "lng": 29.92,
-          "lat": 31.20,
+          "lat": 31.2,
           "color": "#38BDF8"
         }
       ],
       "text": "カイロから地中海へ広がる扇形の三角州と川沿いの幅わずか数キロに、およそ1億人以上が暮らしています。",
       "caption": [
-        { "text": "三角州と川沿いの狭い帯に\n", "accent": false },
-        { "text": "1億人以上", "accent": "amber" },
-        { "text": "が暮らしている！", "accent": false }
+        {
+          "text": "三角州と川沿いの狭い帯に\n",
+          "accent": false
+        },
+        {
+          "text": "1億人以上",
+          "accent": "amber"
+        },
+        {
+          "text": "が暮らしている！",
+          "accent": false
+        }
       ],
       "sectionLabel": "扇形のナイル・デルタ",
-      "cameraStart": { "center": [31.0, 30.6], "zoom": 6.4, "pitch": 42, "bearing": -4 },
-      "cameraEnd": { "center": [30.8, 30.8], "zoom": 7.2, "pitch": 46, "bearing": 4 }
+      "cameraStart": {
+        "center": [
+          31,
+          30.6
+        ],
+        "zoom": 6.4,
+        "pitch": 42,
+        "bearing": -4
+      },
+      "cameraEnd": {
+        "center": [
+          30.8,
+          30.8
+        ],
+        "zoom": 7.2,
+        "pitch": 46,
+        "bearing": 4
+      }
     },
     {
       "id": "b04",
@@ -195,8 +290,18 @@
         "title": "エジプトの国土面積 vs 実際の居住エリア",
         "subtitle": "ほぼ同じ人口の日本より狭い帯に密集",
         "bars": [
-          { "city": "エジプト全土（日本の2.6倍）", "value": 100, "statText": "約100万 km²（ほぼ砂漠）", "color": "#F59E0B" },
-          { "city": "人口の95%が住む範囲", "value": 5, "statText": "わずか約5%（九州＋四国ほど）", "color": "#34D399" }
+          {
+            "city": "エジプト全土（日本の2.6倍）",
+            "value": 100,
+            "statText": "約100万 km²（ほぼ砂漠）",
+            "color": "#F59E0B"
+          },
+          {
+            "city": "人口の95%が住む範囲",
+            "value": 5,
+            "statText": "わずか約5%（九州＋四国ほど）",
+            "color": "#34D399"
+          }
         ]
       },
       "pins": [
@@ -211,13 +316,38 @@
       ],
       "text": "エジプトの面積は100万平方キロなのに、人が住むのは九州と四国を合わせた程度のスペース。日本の関東平野以上の激混みなんです！",
       "caption": [
-        { "text": "住めるのはわずか", "accent": false },
-        { "text": "九州＋四国サイズ！", "accent": "amber" },
-        { "text": "\nそこに1億人超え", "accent": "cyan" }
+        {
+          "text": "住めるのはわずか",
+          "accent": false
+        },
+        {
+          "text": "九州＋四国サイズ！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nそこに1億人超え",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "実質サイズで比較",
-      "cameraStart": { "center": [30.0, 27.5], "zoom": 4.4, "pitch": 28, "bearing": 0 },
-      "cameraEnd": { "center": [30.0, 27.0], "zoom": 4.2, "pitch": 24, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          30,
+          27.5
+        ],
+        "zoom": 4.4,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          30,
+          27
+        ],
+        "zoom": 4.2,
+        "pitch": 24,
+        "bearing": 0
+      }
     },
     {
       "id": "b05",
@@ -226,8 +356,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [32.5, 15.6],
-        "to": [31.24, 30.04],
+        "from": [
+          32.5,
+          15.6
+        ],
+        "to": [
+          31.24,
+          30.04
+        ],
         "color": "#38BDF8",
         "arcLiftDeg": 3,
         "label": "数千km南の雨が川になって届く"
@@ -248,19 +384,44 @@
           "name": "上流（エチオピア方面）",
           "sub": "豊富な雨を運ぶ",
           "lng": 32.55,
-          "lat": 15.50,
+          "lat": 15.5,
           "color": "#38BDF8"
         }
       ],
       "text": "なぜそこまで川沿いにしがみつくのか？実はカイロの年間雨量はたった約25ミリ。東京の60分の1しか雨が降らないんです。",
       "caption": [
-        { "text": "実はカイロの年間雨量は\n東京の", "accent": false },
-        { "text": "わずか1/60！", "accent": "amber" },
-        { "text": "\n水がすべて川頼み", "accent": "cyan" }
+        {
+          "text": "実はカイロの年間雨量は\n東京の",
+          "accent": false
+        },
+        {
+          "text": "わずか1/60！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n水がすべて川頼み",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "雨ほぼゼロの大地",
-      "cameraStart": { "center": [31.5, 25.0], "zoom": 3.8, "pitch": 26, "bearing": 0 },
-      "cameraEnd": { "center": [32.0, 21.0], "zoom": 3.4, "pitch": 24, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          31.5,
+          25
+        ],
+        "zoom": 3.8,
+        "pitch": 26,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          32,
+          21
+        ],
+        "zoom": 3.4,
+        "pitch": 24,
+        "bearing": 0
+      }
     },
     {
       "id": "b06",
@@ -272,8 +433,16 @@
       "metricCard": {
         "title": "過密を逃れる巨大プロジェクト",
         "items": [
-          { "label": "新行政首都", "value": "カイロ東45km", "color": "#38BDF8" },
-          { "label": "目標", "value": "砂漠へ人口分散", "color": "#34D399" }
+          {
+            "label": "新行政首都",
+            "value": "カイロ東45km",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "目標",
+            "value": "砂漠へ人口分散",
+            "color": "#34D399"
+          }
         ]
       },
       "chart": null,
@@ -297,12 +466,34 @@
       ],
       "text": "ナイル川沿いがパンク寸前のため、エジプト政府は今、カイロの東45キロの砂漠に丸ごと『新首都』を作っています。",
       "caption": [
-        { "text": "川沿いが限界のため\n砂漠の中に", "accent": false },
-        { "text": "『新首都』を建設中！", "accent": "cyan" }
+        {
+          "text": "川沿いが限界のため\n砂漠の中に",
+          "accent": false
+        },
+        {
+          "text": "『新首都』を建設中！",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "砂漠への大移動",
-      "cameraStart": { "center": [31.3, 30.04], "zoom": 6.8, "pitch": 42, "bearing": 0 },
-      "cameraEnd": { "center": [31.55, 30.03], "zoom": 8.0, "pitch": 48, "bearing": 8 }
+      "cameraStart": {
+        "center": [
+          31.3,
+          30.04
+        ],
+        "zoom": 6.8,
+        "pitch": 42,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          31.55,
+          30.03
+        ],
+        "zoom": 8,
+        "pitch": 48,
+        "bearing": 8
+      }
     },
     {
       "id": "b07",
@@ -311,8 +502,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [32.90, 24.09],
-        "to": [31.24, 30.04],
+        "from": [
+          32.9,
+          24.09
+        ],
+        "to": [
+          31.24,
+          30.04
+        ],
         "color": "#34D399",
         "arcLiftDeg": 1,
         "label": "ナイル川＝文字通り国の命綱"
@@ -331,13 +528,39 @@
       ],
       "text": "『エジプトはナイルの賜物』は今もガチだったんですね。宇宙から見た夜景も川の形そのままの光になるんですよ！",
       "caption": [
-        { "text": "国土5%に人口95%！\n", "accent": false },
-        { "text": "エジプトは今もナイル一強", "accent": "emerald" },
-        { "text": "\n知ってた？", "accent": "cyan" }
+        {
+          "text": "国土5%に人口95%！\n",
+          "accent": false
+        },
+        {
+          "text": "エジプトは今もナイル一強",
+          "accent": "emerald"
+        },
+        {
+          "text": "\n知ってた？",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "まとめ",
-      "cameraStart": { "center": [31.2, 28.5], "zoom": 5.5, "pitch": 36, "bearing": 4 },
-      "cameraEnd": { "center": [30.5, 27.5], "zoom": 4.2, "pitch": 24, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          31.2,
+          28.5
+        ],
+        "zoom": 5.5,
+        "pitch": 36,
+        "bearing": 4
+      },
+      "cameraEnd": {
+        "center": [
+          30.5,
+          27.5
+        ],
+        "zoom": 4.2,
+        "pitch": 24,
+        "bearing": 0
+      }
     }
-  ]
+  ],
+  "id": "20261221_11_egypt_nile_95_percent"
 }
