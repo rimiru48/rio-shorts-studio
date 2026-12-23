@@ -65,8 +65,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-70.31, -18.48],
-        "to": [-67.27, -55.98],
+        "from": [
+          -70.31,
+          -18.48
+        ],
+        "to": [
+          -67.27,
+          -55.98
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 3,
         "label": "南北なんと約4,270km！"
@@ -93,14 +99,42 @@
       ],
       "text": "世界地図でひときわ細長い国、チリ。実は南北4,270キロもあるのに、横幅は東京〜静岡ほどしかないって知ってましたか？",
       "caption": [
-        { "text": "チリは南北", "accent": false },
-        { "text": "4,270km", "accent": "amber" },
-        { "text": "なのに\n横幅は", "accent": false },
-        { "text": "東京〜静岡レベル！", "accent": "cyan" }
+        {
+          "text": "チリは南北",
+          "accent": false
+        },
+        {
+          "text": "4,270km",
+          "accent": "amber"
+        },
+        {
+          "text": "なのに\n横幅は",
+          "accent": false
+        },
+        {
+          "text": "東京〜静岡レベル！",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "地球イチ細長い国",
-      "cameraStart": { "center": [-70.0, -36.0], "zoom": 2.4, "pitch": 18, "bearing": 0 },
-      "cameraEnd": { "center": [-70.0, -37.0], "zoom": 2.8, "pitch": 24, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -70,
+          -36
+        ],
+        "zoom": 2.4,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -70,
+          -37
+        ],
+        "zoom": 2.8,
+        "pitch": 24,
+        "bearing": 0
+      }
     },
     {
       "id": "b02",
@@ -109,8 +143,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-70.31, -18.48],
-        "to": [-67.27, -55.98],
+        "from": [
+          -70.31,
+          -18.48
+        ],
+        "to": [
+          -67.27,
+          -55.98
+        ],
         "color": "#38BDF8",
         "arcLiftDeg": 4,
         "label": "北海道〜沖縄の約1.4倍の長さ！"
@@ -118,8 +158,16 @@
       "metricCard": {
         "title": "チリの異常な縦横比",
         "items": [
-          { "label": "南北の長さ", "value": "約 4,270km", "color": "#F59E0B" },
-          { "label": "平均の横幅", "value": "わずか 177km", "color": "#38BDF8" }
+          {
+            "label": "南北の長さ",
+            "value": "約 4,270km",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "平均の横幅",
+            "value": "わずか 177km",
+            "color": "#38BDF8"
+          }
         ]
       },
       "chart": null,
@@ -135,14 +183,42 @@
       ],
       "text": "南北の長さは北海道の端から沖縄の端の約1.4倍！それなのに平均の幅はたった177キロ、なんと縦が横の24倍もあるんです。",
       "caption": [
-        { "text": "長さは日本列島の", "accent": false },
-        { "text": "約1.4倍！", "accent": "amber" },
-        { "text": "\nでも平均幅は", "accent": false },
-        { "text": "177km（縦横24:1）", "accent": "cyan" }
+        {
+          "text": "長さは日本列島の",
+          "accent": false
+        },
+        {
+          "text": "約1.4倍！",
+          "accent": "amber"
+        },
+        {
+          "text": "\nでも平均幅は",
+          "accent": false
+        },
+        {
+          "text": "177km（縦横24:1）",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "縦横比 24対1",
-      "cameraStart": { "center": [-70.5, -34.0], "zoom": 3.0, "pitch": 26, "bearing": 0 },
-      "cameraEnd": { "center": [-71.0, -32.0], "zoom": 4.2, "pitch": 34, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -70.5,
+          -34
+        ],
+        "zoom": 3,
+        "pitch": 26,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -71,
+          -32
+        ],
+        "zoom": 4.2,
+        "pitch": 34,
+        "bearing": 0
+      }
     },
     {
       "id": "b03",
@@ -165,13 +241,38 @@
       ],
       "text": "特に真ん中のイリャペル付近では、太平洋からアルゼンチン国境までわずか約90キロ。車で1時間半で国を横断できちゃいます。",
       "caption": [
-        { "text": "最も狭い場所は", "accent": false },
-        { "text": "わずか約90km！", "accent": "amber" },
-        { "text": "\n車で1時間半で横断可能", "accent": false }
+        {
+          "text": "最も狭い場所は",
+          "accent": false
+        },
+        {
+          "text": "わずか約90km！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n車で1時間半で横断可能",
+          "accent": false
+        }
       ],
       "sectionLabel": "90kmで国境から海へ",
-      "cameraStart": { "center": [-71.17, -31.62], "zoom": 5.5, "pitch": 38, "bearing": 0 },
-      "cameraEnd": { "center": [-71.17, -31.62], "zoom": 6.8, "pitch": 44, "bearing": 8 }
+      "cameraStart": {
+        "center": [
+          -71.17,
+          -31.62
+        ],
+        "zoom": 5.5,
+        "pitch": 38,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -71.17,
+          -31.62
+        ],
+        "zoom": 6.8,
+        "pitch": 44,
+        "bearing": 8
+      }
     },
     {
       "id": "b04",
@@ -195,20 +296,45 @@
           "id": "pacific",
           "name": "太平洋",
           "sub": "目の前が超深海",
-          "lng": -72.0,
+          "lng": -72,
           "lat": -32.6,
           "color": "#38BDF8"
         }
       ],
       "text": "なんでこんな形になったのか？理由は『海』と『6,000メートル級のアンデス山脈』のわずか200キロの隙間にできた国だからです！",
       "caption": [
-        { "text": "理由は", "accent": false },
-        { "text": "海とアンデス山脈", "accent": "amber" },
-        { "text": "の\n狭い隙間にできたから！", "accent": false }
+        {
+          "text": "理由は",
+          "accent": false
+        },
+        {
+          "text": "海とアンデス山脈",
+          "accent": "amber"
+        },
+        {
+          "text": "の\n狭い隙間にできたから！",
+          "accent": false
+        }
       ],
       "sectionLabel": "6,000mの山脈が壁に",
-      "cameraStart": { "center": [-70.8, -32.6], "zoom": 6.2, "pitch": 44, "bearing": 8 },
-      "cameraEnd": { "center": [-70.5, -33.0], "zoom": 5.2, "pitch": 40, "bearing": -6 }
+      "cameraStart": {
+        "center": [
+          -70.8,
+          -32.6
+        ],
+        "zoom": 6.2,
+        "pitch": 44,
+        "bearing": 8
+      },
+      "cameraEnd": {
+        "center": [
+          -70.5,
+          -33
+        ],
+        "zoom": 5.2,
+        "pitch": 40,
+        "bearing": -6
+      }
     },
     {
       "id": "b05",
@@ -222,9 +348,24 @@
         "title": "チリの南北長 vs 他の国・移動距離",
         "subtitle": "細長いのに総面積は日本の約2倍もある",
         "bars": [
-          { "city": "チリの南北長", "value": 4270, "statText": "約 4,270 km", "color": "#F59E0B" },
-          { "city": "東京 〜 バンコク直行", "value": 4600, "statText": "約 4,600 km", "color": "#38BDF8" },
-          { "city": "チリの平均横幅", "value": 177, "statText": "わずか 177 km", "color": "#FF4D4F" }
+          {
+            "city": "チリの南北長",
+            "value": 4270,
+            "statText": "約 4,270 km",
+            "color": "#F59E0B"
+          },
+          {
+            "city": "東京 〜 バンコク直行",
+            "value": 4600,
+            "statText": "約 4,600 km",
+            "color": "#38BDF8"
+          },
+          {
+            "city": "チリの平均横幅",
+            "value": 177,
+            "statText": "わずか 177 km",
+            "color": "#FF4D4F"
+          }
         ]
       },
       "pins": [
@@ -240,20 +381,45 @@
           "id": "patagonia_s",
           "name": "南部・氷河",
           "sub": "南極圏の風",
-          "lng": -73.0,
-          "lat": -50.0,
+          "lng": -73,
+          "lat": -50,
           "color": "#38BDF8"
         }
       ],
       "text": "でも実は、縦に長すぎるおかげで1つの国の中に『世界一乾いた砂漠』も『巨大な氷河』も両方あるんです。",
       "caption": [
-        { "text": "でも実は縦長すぎて\n", "accent": "amber" },
-        { "text": "世界一の砂漠と巨大氷河", "accent": "cyan" },
-        { "text": "が共存！", "accent": false }
+        {
+          "text": "でも実は縦長すぎて\n",
+          "accent": "amber"
+        },
+        {
+          "text": "世界一の砂漠と巨大氷河",
+          "accent": "cyan"
+        },
+        {
+          "text": "が共存！",
+          "accent": false
+        }
       ],
       "sectionLabel": "長さが生んだ気候の全部乗せ",
-      "cameraStart": { "center": [-70.5, -36.0], "zoom": 2.8, "pitch": 22, "bearing": 0 },
-      "cameraEnd": { "center": [-71.0, -40.0], "zoom": 2.6, "pitch": 20, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -70.5,
+          -36
+        ],
+        "zoom": 2.8,
+        "pitch": 22,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -71,
+          -40
+        ],
+        "zoom": 2.6,
+        "pitch": 20,
+        "bearing": 0
+      }
     },
     {
       "id": "b06",
@@ -265,8 +431,16 @@
       "metricCard": {
         "title": "南米の『細長国家』実測",
         "items": [
-          { "label": "面積（日本の比）", "value": "約 2.0倍", "color": "#34D399" },
-          { "label": "国内の時差", "value": "縦長なのでゼロ", "color": "#38BDF8" }
+          {
+            "label": "面積（日本の比）",
+            "value": "約 2.0倍",
+            "color": "#34D399"
+          },
+          {
+            "label": "国内の時差",
+            "value": "縦長なのでゼロ",
+            "color": "#38BDF8"
+          }
         ]
       },
       "chart": null,
@@ -283,21 +457,49 @@
           "id": "puerto",
           "name": "プエルト・ナタレス",
           "sub": "南部フィヨルド帯",
-          "lng": -72.50,
+          "lng": -72.5,
           "lat": -51.73,
           "color": "#38BDF8"
         }
       ],
       "text": "しかもこれだけ長いのに『縦方向』に伸びているから、北端から南端まで国内の時差はゼロ。面積も実は日本の2倍あるんです。",
       "caption": [
-        { "text": "縦長だから", "accent": false },
-        { "text": "時差はゼロ！", "accent": "emerald" },
-        { "text": "\n面積も日本の", "accent": false },
-        { "text": "約2倍", "accent": "amber" }
+        {
+          "text": "縦長だから",
+          "accent": false
+        },
+        {
+          "text": "時差はゼロ！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\n面積も日本の",
+          "accent": false
+        },
+        {
+          "text": "約2倍",
+          "accent": "amber"
+        }
       ],
       "sectionLabel": "面積は実は日本の2倍",
-      "cameraStart": { "center": [-71.5, -42.0], "zoom": 3.0, "pitch": 24, "bearing": 0 },
-      "cameraEnd": { "center": [-70.5, -36.0], "zoom": 2.6, "pitch": 18, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -71.5,
+          -42
+        ],
+        "zoom": 3,
+        "pitch": 24,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -70.5,
+          -36
+        ],
+        "zoom": 2.6,
+        "pitch": 18,
+        "bearing": 0
+      }
     },
     {
       "id": "b07",
@@ -306,8 +508,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-70.31, -18.48],
-        "to": [-67.27, -55.98],
+        "from": [
+          -70.31,
+          -18.48
+        ],
+        "to": [
+          -67.27,
+          -55.98
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 3,
         "label": "縦4,270km × 平均幅177km"
@@ -326,13 +534,39 @@
       ],
       "text": "朝はアンデス山脈でスキーをして、午後は車で90キロ走って太平洋のビーチへ。チリって地図を見るほど不思議ですよね！",
       "caption": [
-        { "text": "縦4,270km×幅177kmの", "accent": false },
-        { "text": "チリ！", "accent": "amber" },
-        { "text": "\n山も海も1時間半、行ってみたい？", "accent": "cyan" }
+        {
+          "text": "縦4,270km×幅177kmの",
+          "accent": false
+        },
+        {
+          "text": "チリ！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n山も海も1時間半、行ってみたい？",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "まとめ",
-      "cameraStart": { "center": [-70.0, -36.0], "zoom": 2.6, "pitch": 20, "bearing": 0 },
-      "cameraEnd": { "center": [-69.0, -36.0], "zoom": 2.2, "pitch": 14, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -70,
+          -36
+        ],
+        "zoom": 2.6,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -69,
+          -36
+        ],
+        "zoom": 2.2,
+        "pitch": 14,
+        "bearing": 0
+      }
     }
-  ]
+  ],
+  "id": "20261224_03_chile_extreme_length_width"
 }
