@@ -26,3 +26,29 @@
 
 ### 検証
 - `node --check` による `scripts/*.mjs` および `renderer/index.html` インラインスクリプトの構文検証、`episodes/queue/*.json` のJSON整合性・重複チェックを実施。
+
+## 2026-12-23
+### 参照トレンド・分析
+- **Google Drive トレンドログ（`YouTubeKids_自動投稿/トレンドログ/20261216_trend.md`）** および **Web検索（2026年 YouTube Shorts / Instagram Reels 地理・雑学バズ型）** を再確認：
+  - **冒頭1〜3秒「認知のズレ」フック：** 常識逆転・身近な尺度換算（山手線・東京ディズニーランド・東京〜品川等）＋即ズームインがスクロール停止に有効。
+  - **無音視聴・テンポ維持：** 3〜5秒ごとの視角・情報変化、進行度が見えるセグメントバー、VS対比カード、文節ごとの強調ハイライトが離脱防止・再視聴に効く。
+
+### 実装した改善（`renderer/index.html`）
+1. **ビート分割プログレスバー（`#progress-segments`）＋ VS対比カード（`metricCard`）：**
+   - 単一バーをビート数に応じた分割セグメントバーへ刷新し、現在の節と残りのテンポを直感的に視認できるように改善。
+   - 2項目比較の `metricCard` に中央 `VS` バッジと左右スタッガード入場（高さを増やさずセーフゾーンを維持）を追加。
+2. **プログレッシブ字幕ハイライト（レイアウトシフトなし）：**
+   - 各ビートの `caption` セグメント文字数比率に応じて `beatProgress`（`0..0.78`）を割り当て、未読部分を `opacity: 0.62`、発話到達部分を `1.0`＋強調色ブライトネス強調へ滑らかに遷移（`inline-block` を使わず日本語改行位置を維持）。
+   - ピン＆ラインラベルの完全非重なりエンジン（`placeNonOverlappingBox` / `drawLeaderStem`）および `body.ci-fast` / GAS 45MB 制限を厳守。
+
+### キュー補充（`episodes/queue/`：6本補充、計6本）
+`git pull --rebase origin main` 時点でキュー残数が 0本（10本未満）だったため、`episodes/history.json` と重複しない事実・実座標検証済みの7ビート地図雑学JSONを6本補充：
+- `027_netherlands_france_border_caribbean.json` — フランスとオランダはカリブ海のセント・マーチン島（16km国境）で陸続きのお隣さん
+- `028_chile_extreme_length_width.json` — チリは南北約4,270kmなのに平均幅177km（最狭約90km）の縦横比24:1国家
+- `029_kinshasa_brazzaville_closest_capitals.json` — 川を挟んで約2〜4kmの首都キンシャサとブラザビル（水深200m超のコンゴ川に橋がない理由）
+- `030_eurasia_pole_of_inaccessibility.json` — 海から地球で一番遠い陸地「ユーラシア到達不能極」（新疆・約2,645km）
+- `031_pheasant_island_changes_country.json` — 半年ごとにスペイン領とフランス領が交代するフェザント島（1659年ピレネー条約）
+- `032_vatican_smaller_than_disneyland.json` — 東京ディズニーランド（約0.51km²）より小さい独立国家バチカン市国（約0.44km²・国境3.2km）
+
+### 検証
+- `node --check` による `scripts/*.mjs` および `renderer/index.html` インラインスクリプトの構文検証、`episodes/queue/*.json` 全6本のJSON整合性・7ビート・チャート上限・`history.json` 重複チェックを実施。

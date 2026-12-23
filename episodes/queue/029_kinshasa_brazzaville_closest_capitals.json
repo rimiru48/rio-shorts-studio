@@ -1,0 +1,341 @@
+{
+  "slug": "kinshasa_brazzaville_closest_capitals",
+  "title": "川を挟んで『たった2km』なのに橋が1本もない！世界一近い2つの国の首都 #雑学 #地理 #アフリカ",
+  "topicBadge": "隣り合う2つの首都",
+  "tags": [
+    "雑学",
+    "地理",
+    "アフリカ",
+    "首都",
+    "世界地図",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    },
+    {
+      "asset": "AfDB / Congo River Geographic Data",
+      "url": "https://www.afdb.org/",
+      "license": "公的地理データ",
+      "attribution": "出典：アフリカ開発銀行（AfDB）・地理統計"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [15.27, -4.27],
+        "to": [15.31, -4.32],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 0.4,
+        "label": "川の向こうが別の国の首都！"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "brazza",
+          "name": "ブラザビル",
+          "sub": "コンゴ共和国の首都",
+          "lng": 15.27,
+          "lat": -4.27,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "kinshasa",
+          "name": "キンシャサ",
+          "sub": "コンゴ民主共和国の首都",
+          "lng": 15.31,
+          "lat": -4.32,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "川の向こう岸に別の国の首都が丸見えなのに、橋が1本も架かっていない街がアフリカにあります！",
+      "caption": [
+        { "text": "川を挟んで", "accent": false },
+        { "text": "別の国の首都！", "accent": "amber" },
+        { "text": "\nなのに橋がゼロな街", "accent": "cyan" }
+      ],
+      "sectionLabel": "世界一近い首都どうし",
+      "cameraStart": { "center": [15.29, -4.30], "zoom": 5.2, "pitch": 30, "bearing": 0 },
+      "cameraEnd": { "center": [15.29, -4.30], "zoom": 8.0, "pitch": 44, "bearing": 8 }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [15.27, -4.27],
+        "to": [15.31, -4.32],
+        "color": "#F59E0B",
+        "arcLiftDeg": 0.3,
+        "label": "最接近エリアはわずか約2〜4km！"
+      },
+      "metricCard": {
+        "title": "対岸どうしの2つの首都",
+        "items": [
+          { "label": "キンシャサ", "value": "人口 約1,700万人", "color": "#FF4D4F" },
+          { "label": "ブラザビル", "value": "人口 約250万人", "color": "#38BDF8" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "brazza",
+          "name": "北岸：ブラザビル",
+          "sub": "コンゴ共和国",
+          "lng": 15.27,
+          "lat": -4.27,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "kinshasa",
+          "name": "南岸：キンシャサ",
+          "sub": "コンゴ民主共和国",
+          "lng": 15.31,
+          "lat": -4.32,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "コンゴ共和国の首都ブラザビルと、コンゴ民主共和国の首都キンシャサ。狭いところではわずか約2〜4キロしか離れていません。",
+      "caption": [
+        { "text": "2つの首都の距離は\nなんと", "accent": false },
+        { "text": "約2〜4km！", "accent": "amber" },
+        { "text": "\n東京〜品川より近い", "accent": false }
+      ],
+      "sectionLabel": "ローマ＆バチカンに次ぐ近さ",
+      "cameraStart": { "center": [15.29, -4.30], "zoom": 8.0, "pitch": 44, "bearing": 8 },
+      "cameraEnd": { "center": [15.30, -4.28], "zoom": 8.5, "pitch": 48, "bearing": -6 }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "ferry",
+          "name": "船＆パスポート必須",
+          "sub": "隣のビルが見えるのに出国審査",
+          "lng": 15.29,
+          "lat": -4.29,
+          "color": "#34D399"
+        }
+      ],
+      "text": "ビル街が目の前に見えているのに、行き来するには毎回フェリーや高速ボートに乗ってパスポート審査を受ける必要があるんです。",
+      "caption": [
+        { "text": "目の前の街へ行くのに\n", "accent": false },
+        { "text": "フェリー＋出国審査", "accent": "cyan" },
+        { "text": "が必須！", "accent": false }
+      ],
+      "sectionLabel": "すぐそこなのに船で出国",
+      "cameraStart": { "center": [15.30, -4.28], "zoom": 8.5, "pitch": 48, "bearing": -6 },
+      "cameraEnd": { "center": [15.36, -4.24], "zoom": 7.8, "pitch": 40, "bearing": 0 }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "congo_river",
+          "name": "コンゴ川",
+          "sub": "最大水深200m超・世界一深い川",
+          "lng": 15.38,
+          "lat": -4.22,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "rapids",
+          "name": "リビングストン滝",
+          "sub": "下流は凄まじい急流",
+          "lng": 15.10,
+          "lat": -4.38,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "でもなんでこんな大都市どうしに橋がないのか？実はコンゴ川は水深が200メートルを超える『世界で一番深い川』で流れも猛烈なんです！",
+      "caption": [
+        { "text": "実はコンゴ川は水深", "accent": false },
+        { "text": "200m超！", "accent": "amber" },
+        { "text": "\n世界で一番深い川だった", "accent": "cyan" }
+      ],
+      "sectionLabel": "橋を拒む世界最深の川",
+      "cameraStart": { "center": [15.30, -4.28], "zoom": 7.6, "pitch": 38, "bearing": 0 },
+      "cameraEnd": { "center": [15.22, -4.32], "zoom": 7.0, "pitch": 34, "bearing": 0 }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "世界の主な大河の最大水深比較",
+        "subtitle": "コンゴ川はアマゾン川の約2倍の深さを記録",
+        "bars": [
+          { "city": "コンゴ川（アフリカ）", "value": 220, "statText": "220m超（世界最深）", "color": "#FF4D4F" },
+          { "city": "アマゾン川（南米）", "value": 100, "statText": "約 100m", "color": "#38BDF8" },
+          { "city": "ミシシッピ川（北米）", "value": 61, "statText": "約 61m", "color": "#34D399" }
+        ]
+      },
+      "pins": [
+        {
+          "id": "congo",
+          "name": "コンゴ川（マレボ湖付近）",
+          "sub": "川幅が広がり水圧も巨大",
+          "lng": 15.40,
+          "lat": -4.22,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "しかも両岸の政治的な対立や巨額の建設費も重なって、何十年も前から計画されながら橋が実現してきませんでした。",
+      "caption": [
+        { "text": "川が深すぎるうえ\n", "accent": false },
+        { "text": "巨額費用＆政治的理由", "accent": "amber" },
+        { "text": "で長年見送り", "accent": false }
+      ],
+      "sectionLabel": "深さと歴史の壁",
+      "cameraStart": { "center": [15.35, -4.25], "zoom": 6.4, "pitch": 32, "bearing": 0 },
+      "cameraEnd": { "center": [15.30, -4.28], "zoom": 6.0, "pitch": 28, "bearing": 0 }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [15.27, -4.27],
+        "to": [15.31, -4.32],
+        "color": "#34D399",
+        "arcLiftDeg": 0.3,
+        "label": "鉄道・道路併用橋の建設計画が進行中"
+      },
+      "metricCard": {
+        "title": "ついに動き出した架橋計画",
+        "items": [
+          { "label": "橋の長さ", "value": "約 1.6km級", "color": "#34D399" },
+          { "label": "つながる経済圏", "value": "約 2,000万人", "color": "#F59E0B" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "bridge_site",
+          "name": "架橋予定エリア",
+          "sub": "アフリカ開発銀行などが支援",
+          "lng": 15.29,
+          "lat": -4.29,
+          "color": "#34D399"
+        }
+      ],
+      "text": "そんな2つの大都市にもついに転機が！近年、国際支援で鉄道と道路が通る巨大な橋の建設計画が本格的に進んでいます。",
+      "caption": [
+        { "text": "ついに", "accent": false },
+        { "text": "鉄道＆道路の巨大橋", "accent": "emerald" },
+        { "text": "計画が\n本格始動している！", "accent": false }
+      ],
+      "sectionLabel": "2,000万人を結ぶ未来",
+      "cameraStart": { "center": [15.29, -4.29], "zoom": 7.0, "pitch": 36, "bearing": 0 },
+      "cameraEnd": { "center": [15.29, -4.29], "zoom": 7.8, "pitch": 42, "bearing": 6 }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [15.27, -4.27],
+        "to": [15.31, -4.32],
+        "color": "#FF4D4F",
+        "arcLiftDeg": 0.4,
+        "label": "たった数km離れた2つの首都"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "brazza",
+          "name": "ブラザビル",
+          "sub": "コンゴ共和国",
+          "lng": 15.27,
+          "lat": -4.27,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "kinshasa",
+          "name": "キンシャサ",
+          "sub": "コンゴ民主共和国",
+          "lng": 15.31,
+          "lat": -4.32,
+          "color": "#FF4D4F"
+        }
+      ],
+      "text": "川幅たった数キロなのに今まで船でしか渡れなかったキンシャサとブラザビル。もし橋ができたら街の景色が一変しそうですよね！",
+      "caption": [
+        { "text": "世界一近い対岸の首都\n", "accent": false },
+        { "text": "キンシャサ×ブラザビル！", "accent": "amber" },
+        { "text": "\n知ってた？", "accent": "cyan" }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": { "center": [15.29, -4.29], "zoom": 7.4, "pitch": 38, "bearing": 4 },
+      "cameraEnd": { "center": [15.29, -4.29], "zoom": 4.8, "pitch": 22, "bearing": 0 }
+    }
+  ]
+}

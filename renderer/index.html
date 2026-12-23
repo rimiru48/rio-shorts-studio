@@ -63,15 +63,21 @@
       pointer-events: none;
     }
 
-    .progress-track {
+    .progress-segments {
       width: 100%;
+      display: flex;
+      gap: 8px;
+    }
+
+    .progress-seg {
+      flex: 1;
       height: 7px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.18);
       overflow: hidden;
     }
 
-    .progress-fill {
+    .progress-seg-fill {
       height: 100%;
       width: 0%;
       border-radius: 999px;
@@ -187,17 +193,36 @@
 
     .metric-grid {
       display: flex;
-      gap: 16px;
+      align-items: center;
+      gap: 14px;
       margin-top: 14px;
     }
 
     .metric-item {
       flex: 1;
+      align-self: stretch;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
       border: 1px solid rgba(255, 255, 255, 0.09);
       border-radius: 18px;
       padding: 16px 18px;
       border-top: 4px solid #38bdf8;
+    }
+
+    .vs-badge {
+      flex-shrink: 0;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #fef3c7;
+      background: linear-gradient(135deg, rgba(251, 191, 36, 0.28), rgba(255, 77, 79, 0.28));
+      border: 2px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
     }
 
     .metric-label {
@@ -367,7 +392,7 @@
     <canvas id="overlay-canvas" width="1080" height="1920"></canvas>
 
     <div id="top-bar">
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <div class="progress-segments" id="progress-segments"></div>
       <div class="top-meta-row">
         <div class="topic-pill"><span class="topic-dot"></span><span id="topic-badge">地理パラドックス検証</span></div>
         <div class="section-pill" id="section-label"></div>
@@ -419,6 +444,10 @@
       episodeData = ep;
       timeline = tl;
       document.getElementById("topic-badge").textContent = ep.topicBadge || "地理検証";
+      const segWrap = document.getElementById("progress-segments");
+      segWrap.innerHTML = ep.beats
+        .map((_, idx) => `<div class="progress-seg"><div class="progress-seg-fill" id="progress-seg-${idx}"></div></div>`)
+        .join("");
       if (isFastCI) {
         document.body.classList.add("ci-fast");
       }
@@ -530,7 +559,6 @@
     };
 
     function updateBeatDOM(beat, beatProgress) {
-      const progressFill = document.getElementById("progress-fill");
       const sectionLabel = document.getElementById("section-label");
       const speakerTag = document.getElementById("speaker-tag");
       const captionEl = document.getElementById("caption-text");
@@ -546,14 +574,22 @@
         speakerTag.style.color = beat.speaker === "host" ? "#fde68a" : "#bae6fd";
 
         captionEl.innerHTML = "";
-        for (const seg of beat.caption) {
+        const segLengths = beat.caption.map((seg) => Math.max(1, String(seg.text || "").replace(/\s+/g, "").length));
+        const totalChars = Math.max(1, segLengths.reduce((a, b) => a + b, 0));
+        let charCursor = 0;
+        beat.caption.forEach((seg, idx) => {
           const span = document.createElement("span");
           span.textContent = seg.text;
+          const startFrac = charCursor / totalChars;
+          charCursor += segLengths[idx];
+          const endFrac = charCursor / totalChars;
+          span.dataset.start = String(startFrac);
+          span.dataset.end = String(endFrac);
           if (seg.accent === "amber") span.className = "accent-amber";
           else if (seg.accent === "cyan") span.className = "accent-cyan";
           else if (seg.accent === "emerald") span.className = "accent-emerald";
           captionEl.appendChild(span);
-        }
+        });
 
         // Build data panel HTML if needed
         if (beat.chart) {
@@ -595,19 +631,25 @@
             </div>
           `;
         } else if (beat.metricCard) {
+          const isVs = beat.metricCard.items.length === 2;
           const itemsHtml = beat.metricCard.items
-            .map((it) => `
-              <div class="metric-item" style="border-top-color:${it.color}">
+            .map((it, idx) => {
+              const itemHtml = `
+              <div class="metric-item" id="metric-item-${idx}" style="border-top-color:${it.color}">
                 <div class="metric-label">${it.label}</div>
                 <div class="metric-value">${it.value}</div>
-              </div>
-            `)
+              </div>`;
+              if (isVs && idx === 0) {
+                return `${itemHtml}<div class="vs-badge" id="vs-badge">VS</div>`;
+              }
+              return itemHtml;
+            })
             .join("");
           panelEl.innerHTML = `
             <div class="glass-card">
               <div class="card-header-row">
                 <div class="card-title">${beat.metricCard.title}</div>
-                <span class="card-tag">${beat.metricCard.items.length >= 2 ? "COMPARE" : "FACT"}</span>
+                <span class="card-tag">${isVs ? "VS COMPARE" : beat.metricCard.items.length >= 2 ? "COMPARE" : "FACT"}</span>
               </div>
               <div class="metric-grid">${itemsHtml}</div>
             </div>
@@ -633,19 +675,47 @@
               el.style.width = `${target * barProg}%`;
             }
           });
+        } else if (beat.metricCard && beat.metricCard.items.length === 2) {
+          const leftEl = document.getElementById("metric-item-0");
+          const rightEl = document.getElementById("metric-item-1");
+          const vsEl = document.getElementById("vs-badge");
+          const tLeft = easeOutCubic(clamp01(beatProgress / 0.14));
+          const tRight = easeOutCubic(clamp01((beatProgress - 0.06) / 0.16));
+          if (leftEl) {
+            leftEl.style.opacity = String(tLeft);
+            leftEl.style.transform = `translateY(${(1 - tLeft) * 14}px)`;
+          }
+          if (rightEl) {
+            rightEl.style.opacity = String(tRight);
+            rightEl.style.transform = `translateY(${(1 - tRight) * 14}px)`;
+          }
+          if (vsEl) {
+            const tVs = easeOutCubic(clamp01((beatProgress - 0.03) / 0.14));
+            vsEl.style.opacity = String(tVs);
+            vsEl.style.transform = `scale(${lerp(0.75, 1, tVs)})`;
+          }
         }
       } else {
         panelEl.style.opacity = "0";
       }
 
-      // Kinetic caption pop-in
+      // Kinetic caption pop-in + progressive beat-synced highlight
       const capEnter = easeOutCubic(clamp01(beatProgress / 0.09));
       const capScale = lerp(0.93, 1.0, capEnter);
       const capWrap = document.getElementById("caption-wrap");
       capWrap.style.opacity = String(capEnter);
       capWrap.style.transform = `translateY(${(1 - capEnter) * 16}px) scale(${capScale})`;
 
-      return progressFill;
+      const speechProg = clamp01(beatProgress / 0.78);
+      for (const span of captionEl.children) {
+        const s = parseFloat(span.dataset.start || "0");
+        const e = parseFloat(span.dataset.end || "1");
+        const segT = clamp01((speechProg - s) / Math.max(0.08, e - s));
+        span.style.opacity = String(lerp(0.62, 1.0, easeOutCubic(segT)));
+        if (span.className) {
+          span.style.filter = segT > 0.15 ? "brightness(1.18)" : "none";
+        }
+      }
     }
 
     function computeOverlapArea(a, b, pad = 10) {
@@ -1128,8 +1198,13 @@
       // Wait 1 rAF so MapLibre commits the WebGL frame cleanly without double-rendering
       await new Promise((r) => requestAnimationFrame(r));
 
-      const progressFill = updateBeatDOM(epBeat, beatProg);
-      progressFill.style.width = `${clamp01(t / totalDuration) * 100}%`;
+      updateBeatDOM(epBeat, beatProg);
+      for (let i = 0; i < episodeData.beats.length; i++) {
+        const segEl = document.getElementById(`progress-seg-${i}`);
+        if (!segEl) continue;
+        const pct = i < beatIdx ? 100 : i === beatIdx ? beatProg * 100 : 0;
+        segEl.style.width = `${pct}%`;
+      }
 
       drawOverlay(epBeat, beatProg, t, centerLng, centerLat);
     };

@@ -1,0 +1,336 @@
+{
+  "slug": "netherlands_france_border_caribbean",
+  "title": "オランダとフランスは実は『陸で国境を接するお隣さん』！場所はまさかのカリブ海 #雑学 #地理",
+  "topicBadge": "海外の意外な国境",
+  "tags": [
+    "雑学",
+    "地理",
+    "フランス",
+    "オランダ",
+    "世界地図",
+    "Shorts"
+  ],
+  "tts": {
+    "provider": "auto",
+    "speakers": {
+      "host": {
+        "voicevoxSpeakerId": 3,
+        "voicevoxName": "VOICEVOX:ずんだもん",
+        "edgeVoice": "ja-JP-NanamiNeural",
+        "edgeRate": "+14%",
+        "edgePitch": "+2Hz",
+        "label": "ナレーター"
+      },
+      "partner": {
+        "voicevoxSpeakerId": 10,
+        "voicevoxName": "VOICEVOX:雨晴はう",
+        "edgeVoice": "ja-JP-KeitaNeural",
+        "edgeRate": "+12%",
+        "edgePitch": "+0Hz",
+        "label": "解説"
+      }
+    },
+    "pauseBetweenBeatsSec": 0.16
+  },
+  "video": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "licenses": [
+    {
+      "asset": "EOX Sentinel-2 Cloudless 2021 Satellite Tiles",
+      "url": "https://s2maps.eu",
+      "license": "CC BY 4.0",
+      "attribution": "Sentinel-2 cloudless - https://s2maps.eu by EOX IT Services GmbH (Contains modified Copernicus Sentinel data)"
+    },
+    {
+      "asset": "MapLibre GL JS",
+      "url": "https://maplibre.org",
+      "license": "BSD-3-Clause",
+      "attribution": "MapLibre GL JS"
+    },
+    {
+      "asset": "INSEE / CBS Netherlands Caribbean Data",
+      "url": "https://www.insee.fr/",
+      "license": "公的統計データ",
+      "attribution": "出典：フランス国立統計経済研究所（INSEE）・オランダ統計局"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b01",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "paris",
+          "name": "フランス",
+          "sub": "ヨーロッパ西端",
+          "lng": 2.35,
+          "lat": 48.86,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "amsterdam",
+          "name": "オランダ",
+          "sub": "間にベルギーがあるはず…",
+          "lng": 4.90,
+          "lat": 52.37,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "フランスとオランダ、間にベルギーがあって離れて見えますが、実は『陸で国境を接するお隣さん』って知ってましたか？",
+      "caption": [
+        { "text": "フランスとオランダは\n実は", "accent": false },
+        { "text": "陸続きのお隣さん！", "accent": "amber" }
+      ],
+      "sectionLabel": "欧州地図の違和感を検証",
+      "cameraStart": { "center": [3.5, 50.5], "zoom": 4.8, "pitch": 30, "bearing": 0 },
+      "cameraEnd": { "center": [4.0, 50.6], "zoom": 5.5, "pitch": 36, "bearing": 5 }
+    },
+    {
+      "id": "b02",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [3.5, 50.5],
+        "to": [-63.05, 18.07],
+        "color": "#38BDF8",
+        "arcLiftDeg": 10,
+        "label": "ヨーロッパから約6,700km西！"
+      },
+      "metricCard": {
+        "title": "小さな島が2国に分割",
+        "items": [
+          { "label": "北半分（仏領）", "value": "約 53km²", "color": "#38BDF8" },
+          { "label": "南半分（蘭領）", "value": "約 34km²", "color": "#F59E0B" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "stmartin",
+          "name": "サン・マルタン",
+          "sub": "フランス領（北側）",
+          "lng": -63.06,
+          "lat": 18.09,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "sintmaarten",
+          "name": "シント・マールテン",
+          "sub": "オランダ王国（南側）",
+          "lng": -63.05,
+          "lat": 18.03,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "ヨーロッパではなく大西洋を越えたカリブ海！セント・マーチン島という小さな島の北半分がフランス、南半分がオランダなんです。",
+      "caption": [
+        { "text": "場所はまさかの", "accent": false },
+        { "text": "カリブ海！", "accent": "cyan" },
+        { "text": "\n小さな島を", "accent": false },
+        { "text": "北と南で半分こ", "accent": "amber" }
+      ],
+      "sectionLabel": "カリブ海の小さな島へ",
+      "cameraStart": { "center": [-30.0, 36.0], "zoom": 2.0, "pitch": 16, "bearing": 0 },
+      "cameraEnd": { "center": [-63.05, 18.07], "zoom": 6.2, "pitch": 38, "bearing": 0 }
+    },
+    {
+      "id": "b03",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "island",
+          "name": "セント・マーチン島",
+          "sub": "山手線の内側(約63km²)より少し大きい",
+          "lng": -63.05,
+          "lat": 18.07,
+          "color": "#34D399"
+        }
+      ],
+      "text": "島全体の面積はわずか約87平方キロ、東京の山手線の内側とほぼ同じサイズ。その中に16キロの国境線が走っています。",
+      "caption": [
+        { "text": "島の広さは", "accent": false },
+        { "text": "山手線の内側級", "accent": "emerald" },
+        { "text": "\nそこに約16kmの国境！", "accent": false }
+      ],
+      "sectionLabel": "山手線サイズの島に国境",
+      "cameraStart": { "center": [-63.05, 18.07], "zoom": 7.6, "pitch": 42, "bearing": 0 },
+      "cameraEnd": { "center": [-63.05, 18.07], "zoom": 8.4, "pitch": 48, "bearing": 10 }
+    },
+    {
+      "id": "b04",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "border",
+          "name": "パスポート検査なし",
+          "sub": "標識だけの自由往来",
+          "lng": -63.06,
+          "lat": 18.06,
+          "color": "#34D399"
+        },
+        {
+          "id": "airport",
+          "name": "マホ・ビーチ横の空港",
+          "sub": "オランダ側の玄関口",
+          "lng": -63.11,
+          "lat": 18.04,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "でも本当に面白いのがここから！なんとこの島には出入国ゲートが一切なく、車でたった5分でフランスからオランダへ行けるんです。",
+      "caption": [
+        { "text": "でもヤバいのはここから！\n検問ゼロで", "accent": false },
+        { "text": "車で5分", "accent": "amber" },
+        { "text": "で国境通過", "accent": false }
+      ],
+      "sectionLabel": "検問ゼロの超ゆる国境",
+      "cameraStart": { "center": [-63.08, 18.05], "zoom": 8.4, "pitch": 48, "bearing": 10 },
+      "cameraEnd": { "center": [-63.05, 18.06], "zoom": 8.0, "pitch": 44, "bearing": -8 }
+    },
+    {
+      "id": "b05",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": null,
+      "chart": {
+        "title": "フランスとオランダ領の面積・人口比",
+        "subtitle": "同じ島なのに言語・通貨・コンセントまで変わる",
+        "bars": [
+          { "city": "仏領サン・マルタン", "value": 53, "statText": "53 km² ／ 通貨ユーロ", "color": "#38BDF8" },
+          { "city": "蘭領シント・マールテン", "value": 34, "statText": "34 km² ／ ギルダー・ドル", "color": "#F59E0B" }
+        ]
+      },
+      "pins": [
+        {
+          "id": "fr",
+          "name": "北：フランス語＆ユーロ",
+          "sub": "電圧220V",
+          "lng": -63.05,
+          "lat": 18.09,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "nl",
+          "name": "南：オランダ・英語＆ドル",
+          "sub": "電圧110V",
+          "lng": -63.06,
+          "lat": 18.03,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "しかも看板を1つまたいだ瞬間、言葉はフランス語から英語とオランダ語に、通貨はユーロからドルにガラッと変わります。",
+      "caption": [
+        { "text": "道路を1本越えるだけで\n", "accent": false },
+        { "text": "言語・通貨・電源", "accent": "amber" },
+        { "text": "まで一変！", "accent": false }
+      ],
+      "sectionLabel": "島の中で2カ国生活",
+      "cameraStart": { "center": [-63.05, 18.06], "zoom": 7.8, "pitch": 40, "bearing": 0 },
+      "cameraEnd": { "center": [-63.05, 18.06], "zoom": 7.4, "pitch": 36, "bearing": 0 }
+    },
+    {
+      "id": "b06",
+      "speaker": "partner",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": null,
+      "metricCard": {
+        "title": "1648年コンコルディア条約",
+        "items": [
+          { "label": "共同領有の歴史", "value": "370年以上平和", "color": "#34D399" },
+          { "label": "最小の分割島", "value": "世界最小クラス", "color": "#38BDF8" }
+        ]
+      },
+      "chart": null,
+      "pins": [
+        {
+          "id": "concordia",
+          "name": "コンコルディアの丘",
+          "sub": "1648年に平和分割",
+          "lng": -63.06,
+          "lat": 18.06,
+          "color": "#34D399"
+        }
+      ],
+      "text": "1648年の条約で2国が仲良く分け合って以来、370年以上も平和に共有されている『2国分割の島』として世界最小クラスなんです。",
+      "caption": [
+        { "text": "1648年から", "accent": false },
+        { "text": "370年以上平和に共有", "accent": "emerald" },
+        { "text": "\n世界で最も小さな分割島級", "accent": false }
+      ],
+      "sectionLabel": "370年以上続く平和国境",
+      "cameraStart": { "center": [-63.05, 18.06], "zoom": 7.4, "pitch": 36, "bearing": 0 },
+      "cameraEnd": { "center": [-63.05, 18.06], "zoom": 6.0, "pitch": 28, "bearing": 0 }
+    },
+    {
+      "id": "b07",
+      "speaker": "host",
+      "projection": "globe",
+      "latitudeLine": null,
+      "windFlow": null,
+      "routeArc": {
+        "from": [4.0, 50.6],
+        "to": [-63.05, 18.07],
+        "color": "#F59E0B",
+        "arcLiftDeg": 10,
+        "label": "フランス×オランダの意外な国境"
+      },
+      "metricCard": null,
+      "chart": null,
+      "pins": [
+        {
+          "id": "eu",
+          "name": "欧州本土",
+          "sub": "直接は接していない",
+          "lng": 4.0,
+          "lat": 50.6,
+          "color": "#38BDF8"
+        },
+        {
+          "id": "carib",
+          "name": "カリブ海の島",
+          "sub": "16kmの陸地国境！",
+          "lng": -63.05,
+          "lat": 18.07,
+          "color": "#F59E0B"
+        }
+      ],
+      "text": "ヨーロッパじゃなくカリブ海で隣り合うフランスとオランダ。ちょっと行ってみたくなりますよね。知ってましたか？",
+      "caption": [
+        { "text": "仏と蘭はカリブ海で", "accent": false },
+        { "text": "お隣さん！", "accent": "amber" },
+        { "text": "\nあなたは知ってた？", "accent": "cyan" }
+      ],
+      "sectionLabel": "まとめ",
+      "cameraStart": { "center": [-35.0, 34.0], "zoom": 2.2, "pitch": 18, "bearing": 0 },
+      "cameraEnd": { "center": [-28.0, 34.0], "zoom": 1.9, "pitch": 14, "bearing": 0 }
+    }
+  ]
+}
