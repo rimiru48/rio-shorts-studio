@@ -79,13 +79,38 @@
       ],
       "text": "日本に住んでいると海はすぐそばですが、地球上で『海から一番遠い陸地』ってどこにあるか知っていますか？",
       "caption": [
-        { "text": "地球上で", "accent": false },
-        { "text": "海から一番遠い場所", "accent": "amber" },
-        { "text": "\nどこにあるか知ってる？", "accent": false }
+        {
+          "text": "地球上で",
+          "accent": false
+        },
+        {
+          "text": "海から一番遠い場所",
+          "accent": "amber"
+        },
+        {
+          "text": "\nどこにあるか知ってる？",
+          "accent": false
+        }
       ],
       "sectionLabel": "陸の到達不能極",
-      "cameraStart": { "center": [86.67, 46.28], "zoom": 2.4, "pitch": 18, "bearing": 0 },
-      "cameraEnd": { "center": [86.67, 46.28], "zoom": 3.5, "pitch": 28, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 2.4,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 3.5,
+        "pitch": 28,
+        "bearing": 0
+      }
     },
     {
       "id": "b02",
@@ -94,8 +119,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [86.67, 46.28],
-        "to": [67.0, 24.8],
+        "from": [
+          86.67,
+          46.28
+        ],
+        "to": [
+          67,
+          24.8
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 6,
         "label": "一番近い海まで約2,645km！"
@@ -103,8 +134,16 @@
       "metricCard": {
         "title": "最寄りの海までの距離",
         "items": [
-          { "label": "東京〜沖縄（参考）", "value": "約 1,550km", "color": "#38BDF8" },
-          { "label": "ここから海まで", "value": "約 2,645km！", "color": "#FF4D4F" }
+          {
+            "label": "東京〜沖縄（参考）",
+            "value": "約 1,550km",
+            "color": "#38BDF8"
+          },
+          {
+            "label": "ここから海まで",
+            "value": "約 2,645km！",
+            "color": "#FF4D4F"
+          }
         ]
       },
       "chart": null,
@@ -121,22 +160,53 @@
           "id": "arabian_sea",
           "name": "アラビア海方面",
           "sub": "パキスタン沿岸",
-          "lng": 67.0,
+          "lng": 67,
           "lat": 24.8,
           "color": "#F59E0B"
         }
       ],
       "text": "正解は中国・新疆ウイグル自治区の砂漠！どの方向へ歩いても、一番近い外海までおよそ2,645キロも離れているんです。",
       "caption": [
-        { "text": "正解は", "accent": false },
-        { "text": "中国北西部の砂漠！", "accent": "amber" },
-        { "text": "\n海まで", "accent": false },
-        { "text": "約2,645km", "accent": "cyan" },
-        { "text": "の孤立地点", "accent": false }
+        {
+          "text": "正解は",
+          "accent": false
+        },
+        {
+          "text": "中国北西部の砂漠！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n海まで",
+          "accent": false
+        },
+        {
+          "text": "約2,645km",
+          "accent": "cyan"
+        },
+        {
+          "text": "の孤立地点",
+          "accent": false
+        }
       ],
       "sectionLabel": "どの海からも2,500km超",
-      "cameraStart": { "center": [82.0, 42.0], "zoom": 3.0, "pitch": 24, "bearing": 0 },
-      "cameraEnd": { "center": [78.0, 36.0], "zoom": 2.6, "pitch": 20, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          82,
+          42
+        ],
+        "zoom": 3,
+        "pitch": 24,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          78,
+          36
+        ],
+        "zoom": 2.6,
+        "pitch": 20,
+        "bearing": 0
+      }
     },
     {
       "id": "b03",
@@ -145,8 +215,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [86.67, 46.28],
-        "to": [117.7, 39.0],
+        "from": [
+          86.67,
+          46.28
+        ],
+        "to": [
+          117.7,
+          39
+        ],
         "color": "#38BDF8",
         "arcLiftDeg": 6,
         "label": "東の渤海までも約2,600km"
@@ -167,18 +243,40 @@
           "name": "渤海（中国東岸）",
           "sub": "2,600km以上の彼方",
           "lng": 119.5,
-          "lat": 39.0,
+          "lat": 39,
           "color": "#38BDF8"
         }
       ],
       "text": "ピンと来ないなら東京基準で言うと、沖縄よりずっと遠い『東京から台湾を越えてフィリピン付近』まで全部が陸地なイメージです。",
       "caption": [
-        { "text": "東京〜フィリピン級", "accent": "amber" },
-        { "text": "を走って\nようやく海が見えてくる！", "accent": false }
+        {
+          "text": "東京〜フィリピン級",
+          "accent": "amber"
+        },
+        {
+          "text": "を走って\nようやく海が見えてくる！",
+          "accent": false
+        }
       ],
       "sectionLabel": "日本列島が丸ごと入る陸",
-      "cameraStart": { "center": [98.0, 42.0], "zoom": 2.5, "pitch": 20, "bearing": 0 },
-      "cameraEnd": { "center": [102.0, 41.0], "zoom": 2.6, "pitch": 22, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          98,
+          42
+        ],
+        "zoom": 2.5,
+        "pitch": 20,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          102,
+          41
+        ],
+        "zoom": 2.6,
+        "pitch": 22,
+        "bearing": 0
+      }
     },
     {
       "id": "b04",
@@ -187,8 +285,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [86.67, 46.28],
-        "to": [73.5, 68.5],
+        "from": [
+          86.67,
+          46.28
+        ],
+        "to": [
+          73.5,
+          68.5
+        ],
         "color": "#34D399",
         "arcLiftDeg": 6,
         "label": "北のオビ湾を入れるかで位置が微妙に変化"
@@ -215,13 +319,38 @@
       ],
       "text": "実は最新のGPS解析で北極海の湾を海とみなすか調べても、結局この新疆の同じ砂漠エリア（約2,510キロ）が地球1位のままなんです！",
       "caption": [
-        { "text": "最新GPS解析でも", "accent": false },
-        { "text": "約2,510km", "accent": "emerald" },
-        { "text": "で\nやっぱりこの砂漠が地球1位！", "accent": false }
+        {
+          "text": "最新GPS解析でも",
+          "accent": false
+        },
+        {
+          "text": "約2,510km",
+          "accent": "emerald"
+        },
+        {
+          "text": "で\nやっぱりこの砂漠が地球1位！",
+          "accent": false
+        }
       ],
       "sectionLabel": "なぜこんな砂漠になった？",
-      "cameraStart": { "center": [82.0, 56.0], "zoom": 2.4, "pitch": 18, "bearing": 0 },
-      "cameraEnd": { "center": [86.67, 46.28], "zoom": 4.0, "pitch": 30, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          82,
+          56
+        ],
+        "zoom": 2.4,
+        "pitch": 18,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 4,
+        "pitch": 30,
+        "bearing": 0
+      }
     },
     {
       "id": "b05",
@@ -235,9 +364,24 @@
         "title": "各大陸で「海から一番遠い」距離",
         "subtitle": "ユーラシア大陸は他大陸より圧倒的に奥深い",
         "bars": [
-          { "city": "ユーラシア（中国・新疆）", "value": 2645, "statText": "約 2,645 km", "color": "#FF4D4F" },
-          { "city": "アフリカ（中央アフリカ付近）", "value": 1814, "statText": "約 1,814 km", "color": "#F59E0B" },
-          { "city": "北アメリカ（サウスダコタ）", "value": 1650, "statText": "約 1,650 km", "color": "#38BDF8" }
+          {
+            "city": "ユーラシア（中国・新疆）",
+            "value": 2645,
+            "statText": "約 2,645 km",
+            "color": "#FF4D4F"
+          },
+          {
+            "city": "アフリカ（中央アフリカ付近）",
+            "value": 1814,
+            "statText": "約 1,814 km",
+            "color": "#F59E0B"
+          },
+          {
+            "city": "北アメリカ（サウスダコタ）",
+            "value": 1650,
+            "statText": "約 1,650 km",
+            "color": "#38BDF8"
+          }
         ]
       },
       "pins": [
@@ -252,15 +396,46 @@
       ],
       "text": "海が遠すぎるせいで湿った空気が届かず、夏は40度超え・冬は氷点下30度以下という極端な気候になるんです。",
       "caption": [
-        { "text": "海風が来ないため\n夏", "accent": false },
-        { "text": "+40℃", "accent": "amber" },
-        { "text": "・冬", "accent": false },
-        { "text": "-30℃以下", "accent": "cyan" },
-        { "text": "の超極端気候", "accent": false }
+        {
+          "text": "海風が来ないため\n夏",
+          "accent": false
+        },
+        {
+          "text": "+40℃",
+          "accent": "amber"
+        },
+        {
+          "text": "・冬",
+          "accent": false
+        },
+        {
+          "text": "-30℃以下",
+          "accent": "cyan"
+        },
+        {
+          "text": "の超極端気候",
+          "accent": false
+        }
       ],
       "sectionLabel": "海がないと気候がバグる",
-      "cameraStart": { "center": [86.67, 46.28], "zoom": 4.2, "pitch": 32, "bearing": 0 },
-      "cameraEnd": { "center": [86.67, 46.28], "zoom": 4.8, "pitch": 36, "bearing": 6 }
+      "cameraStart": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 4.2,
+        "pitch": 32,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 4.8,
+        "pitch": 36,
+        "bearing": 6
+      }
     },
     {
       "id": "b06",
@@ -272,8 +447,16 @@
       "metricCard": {
         "title": "地球で最も極端な2つの極",
         "items": [
-          { "label": "海から最遠の陸", "value": "新疆 約2,645km", "color": "#FF4D4F" },
-          { "label": "陸から最遠の海", "value": "ネモ 約2,688km", "color": "#38BDF8" }
+          {
+            "label": "海から最遠の陸",
+            "value": "新疆 約2,645km",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "陸から最遠の海",
+            "value": "ネモ 約2,688km",
+            "color": "#38BDF8"
+          }
         ]
       },
       "chart": null,
@@ -289,15 +472,46 @@
       ],
       "text": "面白いのが、太平洋の『陸から一番遠い海（ポイント・ネモ）』の2,688キロと、距離がほぼ同じ約2,600キロ台で対になっていること！",
       "caption": [
-        { "text": "陸の最奥 ", "accent": false },
-        { "text": "2,645km", "accent": "amber" },
-        { "text": " vs\n海の最奥 ", "accent": false },
-        { "text": "2,688km", "accent": "cyan" },
-        { "text": " でほぼ同じ！", "accent": false }
+        {
+          "text": "陸の最奥 ",
+          "accent": false
+        },
+        {
+          "text": "2,645km",
+          "accent": "amber"
+        },
+        {
+          "text": " vs\n海の最奥 ",
+          "accent": false
+        },
+        {
+          "text": "2,688km",
+          "accent": "cyan"
+        },
+        {
+          "text": " でほぼ同じ！",
+          "accent": false
+        }
       ],
       "sectionLabel": "地球の対称バランス",
-      "cameraStart": { "center": [86.67, 46.28], "zoom": 4.0, "pitch": 30, "bearing": 6 },
-      "cameraEnd": { "center": [86.67, 46.28], "zoom": 2.8, "pitch": 20, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 4,
+        "pitch": 30,
+        "bearing": 6
+      },
+      "cameraEnd": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 2.8,
+        "pitch": 20,
+        "bearing": 0
+      }
     },
     {
       "id": "b07",
@@ -320,13 +534,39 @@
       ],
       "text": "どの海からも2,645キロ離れた中国の砂漠。海に囲まれた日本から見ると、想像がつかない世界ですよね！",
       "caption": [
-        { "text": "海まで最短", "accent": false },
-        { "text": "2,645km", "accent": "amber" },
-        { "text": "の陸地！\n1週間は海が見られない？", "accent": "cyan" }
+        {
+          "text": "海まで最短",
+          "accent": false
+        },
+        {
+          "text": "2,645km",
+          "accent": "amber"
+        },
+        {
+          "text": "の陸地！\n1週間は海が見られない？",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "まとめ",
-      "cameraStart": { "center": [86.67, 46.28], "zoom": 3.2, "pitch": 24, "bearing": 0 },
-      "cameraEnd": { "center": [86.67, 46.28], "zoom": 2.2, "pitch": 14, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 3.2,
+        "pitch": 24,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          86.67,
+          46.28
+        ],
+        "zoom": 2.2,
+        "pitch": 14,
+        "bearing": 0
+      }
     }
-  ]
+  ],
+  "id": "20261224_22_eurasia_pole_of_inaccessibility"
 }
