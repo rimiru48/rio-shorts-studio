@@ -79,13 +79,38 @@
       ],
       "text": "半年ごとに『スペイン領』と『フランス領』が入れ替わる、世にも不思議な島がヨーロッパに実在するって知ってましたか？",
       "caption": [
-        { "text": "半年ごとに", "accent": false },
-        { "text": "所属する国が変わる", "accent": "amber" },
-        { "text": "\n不思議な島が実在！", "accent": false }
+        {
+          "text": "半年ごとに",
+          "accent": false
+        },
+        {
+          "text": "所属する国が変わる",
+          "accent": "amber"
+        },
+        {
+          "text": "\n不思議な島が実在！",
+          "accent": false
+        }
       ],
       "sectionLabel": "世界で唯一の交代制の島",
-      "cameraStart": { "center": [-1.766, 43.343], "zoom": 4.2, "pitch": 28, "bearing": 0 },
-      "cameraEnd": { "center": [-1.766, 43.343], "zoom": 6.8, "pitch": 42, "bearing": 8 }
+      "cameraStart": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 4.2,
+        "pitch": 28,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 6.8,
+        "pitch": 42,
+        "bearing": 8
+      }
     },
     {
       "id": "b02",
@@ -97,8 +122,16 @@
       "metricCard": {
         "title": "6カ月ごとの交代カレンダー",
         "items": [
-          { "label": "2月1日〜7月31日", "value": "スペイン領", "color": "#F59E0B" },
-          { "label": "8月1日〜1月31日", "value": "フランス領", "color": "#38BDF8" }
+          {
+            "label": "2月1日〜7月31日",
+            "value": "スペイン領",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "8月1日〜1月31日",
+            "value": "フランス領",
+            "color": "#38BDF8"
+          }
         ]
       },
       "chart": null,
@@ -122,15 +155,46 @@
       ],
       "text": "スペインとフランスの国境を流れるビダソア川に浮かぶ『フェザント島』。2月〜7月はスペイン、8月〜1月はフランスが管理します。",
       "caption": [
-        { "text": "2〜7月は", "accent": false },
-        { "text": "スペイン", "accent": "amber" },
-        { "text": "、8〜1月は", "accent": false },
-        { "text": "フランス！", "accent": "cyan" },
-        { "text": "\n国境の川に浮かぶ島", "accent": false }
+        {
+          "text": "2〜7月は",
+          "accent": false
+        },
+        {
+          "text": "スペイン",
+          "accent": "amber"
+        },
+        {
+          "text": "、8〜1月は",
+          "accent": false
+        },
+        {
+          "text": "フランス！",
+          "accent": "cyan"
+        },
+        {
+          "text": "\n国境の川に浮かぶ島",
+          "accent": false
+        }
       ],
       "sectionLabel": "ビダソア川の小さな島",
-      "cameraStart": { "center": [-1.766, 43.343], "zoom": 7.5, "pitch": 44, "bearing": 8 },
-      "cameraEnd": { "center": [-1.766, 43.343], "zoom": 8.3, "pitch": 48, "bearing": -5 }
+      "cameraStart": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 7.5,
+        "pitch": 44,
+        "bearing": 8
+      },
+      "cameraEnd": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 8.3,
+        "pitch": 48,
+        "bearing": -5
+      }
     },
     {
       "id": "b03",
@@ -153,15 +217,46 @@
       ],
       "text": "島の大きさは長さ約200メートル、幅約40メートルと学校のグラウンドほどの無人島。なのに両国の海軍が儀式で引き継ぎます。",
       "caption": [
-        { "text": "長さ200mの", "accent": false },
-        { "text": "小さな無人島", "accent": "emerald" },
-        { "text": "なのに\n両国の海軍が", "accent": false },
-        { "text": "交代式", "accent": "amber" },
-        { "text": "を実施！", "accent": false }
+        {
+          "text": "長さ200mの",
+          "accent": false
+        },
+        {
+          "text": "小さな無人島",
+          "accent": "emerald"
+        },
+        {
+          "text": "なのに\n両国の海軍が",
+          "accent": false
+        },
+        {
+          "text": "交代式",
+          "accent": "amber"
+        },
+        {
+          "text": "を実施！",
+          "accent": false
+        }
       ],
       "sectionLabel": "年2回のガチ引き継ぎ式",
-      "cameraStart": { "center": [-1.766, 43.343], "zoom": 8.3, "pitch": 48, "bearing": -5 },
-      "cameraEnd": { "center": [-1.766, 43.343], "zoom": 8.5, "pitch": 50, "bearing": 4 }
+      "cameraStart": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 8.3,
+        "pitch": 48,
+        "bearing": -5
+      },
+      "cameraEnd": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 8.5,
+        "pitch": 50,
+        "bearing": 4
+      }
     },
     {
       "id": "b04",
@@ -170,8 +265,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [-3.70, 40.42],
-        "to": [2.35, 48.86],
+        "from": [
+          -3.7,
+          40.42
+        ],
+        "to": [
+          2.35,
+          48.86
+        ],
         "color": "#F59E0B",
         "arcLiftDeg": 4,
         "label": "1659年 ピレネー条約の舞台に！"
@@ -190,13 +291,38 @@
       ],
       "text": "でもなんでこんな面倒なルールに？実は1659年、24年間も続いたスペインとフランスの大戦争を終わらせる平和会議の場所だったんです！",
       "caption": [
-        { "text": "なぜこんなルールに？\n", "accent": "amber" },
-        { "text": "1659年の平和条約", "accent": "cyan" },
-        { "text": "がカギ！", "accent": false }
+        {
+          "text": "なぜこんなルールに？\n",
+          "accent": "amber"
+        },
+        {
+          "text": "1659年の平和条約",
+          "accent": "cyan"
+        },
+        {
+          "text": "がカギ！",
+          "accent": false
+        }
       ],
       "sectionLabel": "360年以上前の大戦争",
-      "cameraStart": { "center": [-1.766, 43.343], "zoom": 6.0, "pitch": 36, "bearing": 4 },
-      "cameraEnd": { "center": [-0.5, 44.0], "zoom": 4.2, "pitch": 26, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 6,
+        "pitch": 36,
+        "bearing": 4
+      },
+      "cameraEnd": {
+        "center": [
+          -0.5,
+          44
+        ],
+        "zoom": 4.2,
+        "pitch": 26,
+        "bearing": 0
+      }
     },
     {
       "id": "b05",
@@ -210,9 +336,24 @@
         "title": "フェザント島の交代ルール実績",
         "subtitle": "1659年の平和の象徴として現在まで一度も途絶えず継続",
         "bars": [
-          { "city": "平和共有の歴史", "value": 367, "statText": "約367年継続（1659〜）", "color": "#34D399" },
-          { "city": "スペイン管理期間", "value": 181, "statText": "毎年 2月〜7月（6カ月）", "color": "#F59E0B" },
-          { "city": "フランス管理期間", "value": 184, "statText": "毎年 8月〜1月（6カ月）", "color": "#38BDF8" }
+          {
+            "city": "平和共有の歴史",
+            "value": 367,
+            "statText": "約367年継続（1659〜）",
+            "color": "#34D399"
+          },
+          {
+            "city": "スペイン管理期間",
+            "value": 181,
+            "statText": "毎年 2月〜7月（6カ月）",
+            "color": "#F59E0B"
+          },
+          {
+            "city": "フランス管理期間",
+            "value": 184,
+            "statText": "毎年 8月〜1月（6カ月）",
+            "color": "#38BDF8"
+          }
         ]
       },
       "pins": [
@@ -227,13 +368,38 @@
       ],
       "text": "どちらの国にも偏らない中立地で平和条約を結び、『この島は永遠に2国で平等に分け合おう』と決めて360年以上も続いています。",
       "caption": [
-        { "text": "平和の象徴として\n", "accent": false },
-        { "text": "360年以上", "accent": "emerald" },
-        { "text": "ずっと交代が続く！", "accent": false }
+        {
+          "text": "平和の象徴として\n",
+          "accent": false
+        },
+        {
+          "text": "360年以上",
+          "accent": "emerald"
+        },
+        {
+          "text": "ずっと交代が続く！",
+          "accent": false
+        }
       ],
       "sectionLabel": "世界で最も平和な交代制",
-      "cameraStart": { "center": [-1.766, 43.343], "zoom": 5.8, "pitch": 34, "bearing": 0 },
-      "cameraEnd": { "center": [-1.766, 43.343], "zoom": 6.8, "pitch": 40, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 5.8,
+        "pitch": 34,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 6.8,
+        "pitch": 40,
+        "bearing": 0
+      }
     },
     {
       "id": "b06",
@@ -245,8 +411,16 @@
       "metricCard": {
         "title": "フェザント島の豆知識",
         "items": [
-          { "label": "普段の立ち入り", "value": "原則 立入禁止", "color": "#FF4D4F" },
-          { "label": "見られる場所", "value": "川沿いの遊歩道", "color": "#38BDF8" }
+          {
+            "label": "普段の立ち入り",
+            "value": "原則 立入禁止",
+            "color": "#FF4D4F"
+          },
+          {
+            "label": "見られる場所",
+            "value": "川沿いの遊歩道",
+            "color": "#38BDF8"
+          }
         ]
       },
       "chart": null,
@@ -262,13 +436,38 @@
       ],
       "text": "ちなみに普段は一般の人は上陸できませんが、交代はすでに700回以上！12月の今はフランスが管理するターンなんです。",
       "caption": [
-        { "text": "交代回数はすでに", "accent": false },
-        { "text": "700回超え！", "accent": "amber" },
-        { "text": "\n12月の今はフランス側", "accent": "cyan" }
+        {
+          "text": "交代回数はすでに",
+          "accent": false
+        },
+        {
+          "text": "700回超え！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n12月の今はフランス側",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "今月はどっちの国？",
-      "cameraStart": { "center": [-1.766, 43.343], "zoom": 7.6, "pitch": 44, "bearing": 0 },
-      "cameraEnd": { "center": [-1.766, 43.343], "zoom": 6.4, "pitch": 36, "bearing": -6 }
+      "cameraStart": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 7.6,
+        "pitch": 44,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 6.4,
+        "pitch": 36,
+        "bearing": -6
+      }
     },
     {
       "id": "b07",
@@ -291,13 +490,39 @@
       ],
       "text": "半年ごとに国が変わるフェザント島。平和のために360年続くルールって素敵ですよね。あなたは知ってましたか？",
       "caption": [
-        { "text": "半年ごとに国が変わる\n", "accent": false },
-        { "text": "フェザント島！", "accent": "amber" },
-        { "text": " あなたは知ってた？", "accent": "cyan" }
+        {
+          "text": "半年ごとに国が変わる\n",
+          "accent": false
+        },
+        {
+          "text": "フェザント島！",
+          "accent": "amber"
+        },
+        {
+          "text": " あなたは知ってた？",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "まとめ",
-      "cameraStart": { "center": [-1.766, 43.343], "zoom": 6.0, "pitch": 32, "bearing": -4 },
-      "cameraEnd": { "center": [-1.766, 43.343], "zoom": 4.2, "pitch": 20, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 6,
+        "pitch": 32,
+        "bearing": -4
+      },
+      "cameraEnd": {
+        "center": [
+          -1.766,
+          43.343
+        ],
+        "zoom": 4.2,
+        "pitch": 20,
+        "bearing": 0
+      }
     }
-  ]
+  ],
+  "id": "20261225_03_pheasant_island_changes_country"
 }
