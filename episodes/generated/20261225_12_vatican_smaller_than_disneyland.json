@@ -80,20 +80,45 @@
           "id": "rome",
           "name": "イタリア・ローマ",
           "sub": "周囲をぐるっと包囲",
-          "lng": 12.50,
-          "lat": 41.90,
+          "lng": 12.5,
+          "lat": 41.9,
           "color": "#38BDF8"
         }
       ],
       "text": "東京ディズニーランドより敷地が狭いのに、ちゃんと国連にも認められた『独立国家』があるって知ってましたか？",
       "caption": [
-        { "text": "東京ディズニーランドより", "accent": false },
-        { "text": "小さい国", "accent": "amber" },
-        { "text": "が\n本当に実在する！？", "accent": false }
+        {
+          "text": "東京ディズニーランドより",
+          "accent": false
+        },
+        {
+          "text": "小さい国",
+          "accent": "amber"
+        },
+        {
+          "text": "が\n本当に実在する！？",
+          "accent": false
+        }
       ],
       "sectionLabel": "世界で一番小さい国",
-      "cameraStart": { "center": [12.47, 41.90], "zoom": 5.5, "pitch": 34, "bearing": 0 },
-      "cameraEnd": { "center": [12.453, 41.903], "zoom": 8.0, "pitch": 46, "bearing": 8 }
+      "cameraStart": {
+        "center": [
+          12.47,
+          41.9
+        ],
+        "zoom": 5.5,
+        "pitch": 34,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 8,
+        "pitch": 46,
+        "bearing": 8
+      }
     },
     {
       "id": "b02",
@@ -102,8 +127,14 @@
       "latitudeLine": null,
       "windFlow": null,
       "routeArc": {
-        "from": [139.881, 35.633],
-        "to": [12.453, 41.903],
+        "from": [
+          139.881,
+          35.633
+        ],
+        "to": [
+          12.453,
+          41.903
+        ],
         "color": "#38BDF8",
         "arcLiftDeg": 10,
         "label": "ローマの街の中にある国！"
@@ -111,8 +142,16 @@
       "metricCard": {
         "title": "ディズニーランドと広さ対決",
         "items": [
-          { "label": "バチカン市国", "value": "約 0.44km²", "color": "#F59E0B" },
-          { "label": "東京ディズニーランド", "value": "約 0.51km²", "color": "#38BDF8" }
+          {
+            "label": "バチカン市国",
+            "value": "約 0.44km²",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "東京ディズニーランド",
+            "value": "約 0.51km²",
+            "color": "#38BDF8"
+          }
         ]
       },
       "chart": null,
@@ -128,14 +167,42 @@
       ],
       "text": "イタリアの首都ローマのど真ん中にある『バチカン市国』。面積はわずか0.44平方キロで、ディズニーランド約0.51平方キロより小さいんです。",
       "caption": [
-        { "text": "バチカン ", "accent": false },
-        { "text": "0.44km²", "accent": "amber" },
-        { "text": " vs\nディズニー ", "accent": false },
-        { "text": "0.51km²！", "accent": "cyan" }
+        {
+          "text": "バチカン ",
+          "accent": false
+        },
+        {
+          "text": "0.44km²",
+          "accent": "amber"
+        },
+        {
+          "text": " vs\nディズニー ",
+          "accent": false
+        },
+        {
+          "text": "0.51km²！",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "テーマパーク以下の国土",
-      "cameraStart": { "center": [12.453, 41.903], "zoom": 8.0, "pitch": 46, "bearing": 8 },
-      "cameraEnd": { "center": [12.453, 41.903], "zoom": 8.5, "pitch": 50, "bearing": -6 }
+      "cameraStart": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 8,
+        "pitch": 46,
+        "bearing": 8
+      },
+      "cameraEnd": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 8.5,
+        "pitch": 50,
+        "bearing": -6
+      }
     },
     {
       "id": "b03",
@@ -158,13 +225,38 @@
       ],
       "text": "国境の長さも1周たったの約3.2キロ！ジョギングなら15分、普通に歩いても40分ちょっとで1つの国をグルッと1周できちゃいます。",
       "caption": [
-        { "text": "国境1周わずか", "accent": false },
-        { "text": "3.2km！", "accent": "emerald" },
-        { "text": "\n徒歩40分で国を1周できる", "accent": false }
+        {
+          "text": "国境1周わずか",
+          "accent": false
+        },
+        {
+          "text": "3.2km！",
+          "accent": "emerald"
+        },
+        {
+          "text": "\n徒歩40分で国を1周できる",
+          "accent": false
+        }
       ],
       "sectionLabel": "走れば15分で国境1周",
-      "cameraStart": { "center": [12.453, 41.903], "zoom": 8.5, "pitch": 50, "bearing": -6 },
-      "cameraEnd": { "center": [12.453, 41.903], "zoom": 8.2, "pitch": 44, "bearing": 4 }
+      "cameraStart": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 8.5,
+        "pitch": 50,
+        "bearing": -6
+      },
+      "cameraEnd": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 8.2,
+        "pitch": 44,
+        "bearing": 4
+      }
     },
     {
       "id": "b04",
@@ -187,13 +279,38 @@
       ],
       "text": "でも驚くのは大きさだけじゃないんです！人口は約800〜900人しかいないのに、独自の切手もユーロ硬貨も鉄道駅も全部あるんです。",
       "caption": [
-        { "text": "でも凄いのはここから！\n人口約800人で", "accent": false },
-        { "text": "駅・通貨・郵便", "accent": "amber" },
-        { "text": "も完備", "accent": false }
+        {
+          "text": "でも凄いのはここから！\n人口約800人で",
+          "accent": false
+        },
+        {
+          "text": "駅・通貨・郵便",
+          "accent": "amber"
+        },
+        {
+          "text": "も完備",
+          "accent": false
+        }
       ],
       "sectionLabel": "小さくても機能はフル装備",
-      "cameraStart": { "center": [12.457, 41.902], "zoom": 8.2, "pitch": 44, "bearing": 4 },
-      "cameraEnd": { "center": [12.453, 41.903], "zoom": 7.6, "pitch": 38, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          12.457,
+          41.902
+        ],
+        "zoom": 8.2,
+        "pitch": 44,
+        "bearing": 4
+      },
+      "cameraEnd": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 7.6,
+        "pitch": 38,
+        "bearing": 0
+      }
     },
     {
       "id": "b05",
@@ -207,9 +324,24 @@
         "title": "世界のミニ国家・施設 面積比較",
         "subtitle": "2位のモナコと比べてもバチカンは約4.5分の1",
         "bars": [
-          { "city": "モナコ（世界2位）", "value": 202, "statText": "約 2.02 km²", "color": "#38BDF8" },
-          { "city": "東京ディズニーランド", "value": 51, "statText": "約 0.51 km²", "color": "#34D399" },
-          { "city": "バチカン市国（世界1位）", "value": 44, "statText": "約 0.44 km²", "color": "#F59E0B" }
+          {
+            "city": "モナコ（世界2位）",
+            "value": 202,
+            "statText": "約 2.02 km²",
+            "color": "#38BDF8"
+          },
+          {
+            "city": "東京ディズニーランド",
+            "value": 51,
+            "statText": "約 0.51 km²",
+            "color": "#34D399"
+          },
+          {
+            "city": "バチカン市国（世界1位）",
+            "value": 44,
+            "statText": "約 0.44 km²",
+            "color": "#F59E0B"
+          }
         ]
       },
       "pins": [
@@ -232,14 +364,42 @@
       ],
       "text": "世界で2番目に小さいモナコでさえバチカンの4.5倍。さらに国全体が丸ごと世界遺産に登録されているのは地球でここだけです。",
       "caption": [
-        { "text": "2位モナコの", "accent": false },
-        { "text": "約4.5分の1！", "accent": "amber" },
-        { "text": "\n国全体が", "accent": false },
-        { "text": "丸ごと世界遺産", "accent": "emerald" }
+        {
+          "text": "2位モナコの",
+          "accent": false
+        },
+        {
+          "text": "約4.5分の1！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n国全体が",
+          "accent": false
+        },
+        {
+          "text": "丸ごと世界遺産",
+          "accent": "emerald"
+        }
       ],
       "sectionLabel": "国全体が丸ごと世界遺産",
-      "cameraStart": { "center": [10.0, 42.8], "zoom": 4.8, "pitch": 30, "bearing": 0 },
-      "cameraEnd": { "center": [12.453, 41.903], "zoom": 6.4, "pitch": 36, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          10,
+          42.8
+        ],
+        "zoom": 4.8,
+        "pitch": 30,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 6.4,
+        "pitch": 36,
+        "bearing": 0
+      }
     },
     {
       "id": "b06",
@@ -251,8 +411,16 @@
       "metricCard": {
         "title": "バチカン市国の特殊ルール",
         "items": [
-          { "label": "領土の誕生", "value": "1929年条約", "color": "#F59E0B" },
-          { "label": "犯罪発生率", "value": "統計上ほぼ世界一", "color": "#FF4D4F" }
+          {
+            "label": "領土の誕生",
+            "value": "1929年条約",
+            "color": "#F59E0B"
+          },
+          {
+            "label": "犯罪発生率",
+            "value": "統計上ほぼ世界一",
+            "color": "#FF4D4F"
+          }
         ]
       },
       "chart": null,
@@ -268,13 +436,38 @@
       ],
       "text": "ちなみに住民が800人しかいないのに年間数百万人の観光客が来るため、1人あたりのスリなどの件数が跳ね上がる珍現象も起きます。",
       "caption": [
-        { "text": "住民800人に対し", "accent": false },
-        { "text": "観光客数百万！", "accent": "amber" },
-        { "text": "\n1人あたり統計がバグる国", "accent": "cyan" }
+        {
+          "text": "住民800人に対し",
+          "accent": false
+        },
+        {
+          "text": "観光客数百万！",
+          "accent": "amber"
+        },
+        {
+          "text": "\n1人あたり統計がバグる国",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "住民少なすぎて統計バグ",
-      "cameraStart": { "center": [12.453, 41.903], "zoom": 7.2, "pitch": 40, "bearing": 0 },
-      "cameraEnd": { "center": [12.453, 41.903], "zoom": 7.8, "pitch": 44, "bearing": 6 }
+      "cameraStart": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 7.2,
+        "pitch": 40,
+        "bearing": 0
+      },
+      "cameraEnd": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 7.8,
+        "pitch": 44,
+        "bearing": 6
+      }
     },
     {
       "id": "b07",
@@ -297,13 +490,39 @@
       ],
       "text": "ディズニーランドより小さいのに世界中から人が集まるバチカン市国。歩いて1周できる国、ちょっと行ってみたいですよね！",
       "caption": [
-        { "text": "歩いて40分で1周できる\n", "accent": false },
-        { "text": "バチカン市国！", "accent": "amber" },
-        { "text": " 行ってみたい？", "accent": "cyan" }
+        {
+          "text": "歩いて40分で1周できる\n",
+          "accent": false
+        },
+        {
+          "text": "バチカン市国！",
+          "accent": "amber"
+        },
+        {
+          "text": " 行ってみたい？",
+          "accent": "cyan"
+        }
       ],
       "sectionLabel": "まとめ",
-      "cameraStart": { "center": [12.453, 41.903], "zoom": 7.4, "pitch": 38, "bearing": 4 },
-      "cameraEnd": { "center": [12.47, 41.90], "zoom": 5.0, "pitch": 22, "bearing": 0 }
+      "cameraStart": {
+        "center": [
+          12.453,
+          41.903
+        ],
+        "zoom": 7.4,
+        "pitch": 38,
+        "bearing": 4
+      },
+      "cameraEnd": {
+        "center": [
+          12.47,
+          41.9
+        ],
+        "zoom": 5,
+        "pitch": 22,
+        "bearing": 0
+      }
     }
-  ]
+  ],
+  "id": "20261225_12_vatican_smaller_than_disneyland"
 }
